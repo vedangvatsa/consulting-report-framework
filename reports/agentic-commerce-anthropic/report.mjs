@@ -525,6 +525,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Token efficiency for buyers.</strong> Agent platforms save 8x to 15x in LLM inference tokens per transaction when calling structured JSON tools rather than parsing screenshots.</p>
         <p class="anthropic-p"><strong>Reduced cart abandonment.</strong> Deterministic tax, shipping, and inventory locks eliminate surprise fees at checkout, the leading cause of both human and agent session drops.</p>
         <p class="anthropic-p"><strong>Chargeback reduction.</strong> Cryptographically signed Closed Mandates and network tokens reduce friendly-fraud disputes and manual compliance review overhead.</p>
+        <p class="anthropic-p"><strong>Inventory reservation accuracy.</strong> Real-time stock locks via MCP prevent race conditions where multiple agents attempt to purchase the last unit of a high-demand SKU simultaneously.</p>
+        <p class="anthropic-p"><strong>Multi-currency settlement.</strong> Programmatic FX quoting inside ACP and AP2 eliminates hidden cross-border conversion markups that otherwise trigger spend-cap rejections.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -539,6 +541,8 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>ROI payback window.</strong> Mid-market and enterprise merchants deploying JSON-LD feeds and ACP/MCP endpoints typically recover integration engineering costs within two quarters through higher conversion and lower origin load.</p>
         <p class="anthropic-p"><strong>CDN and WAF cost avoidance.</strong> Routing verified purchasing agents to lightweight edge-cached JSON endpoints prevents bot traffic spikes from degrading human storefront latency during peak retail events.</p>
+        <p class="anthropic-p"><strong>Support ticket deflection.</strong> Structured order-status and return-label endpoints let buyer agents resolve post-purchase inquiries autonomously, cutting human customer-service volume.</p>
+        <p class="anthropic-p"><strong>Long-tail SKU discovery.</strong> Clean semantic attributes surface niche, high-margin catalog items that human shoppers rarely find through traditional keyword search.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Economic Invariant</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP interfaces simultaneously cut origin bandwidth by 99% and more than double autonomous checkout conversion.</div>
