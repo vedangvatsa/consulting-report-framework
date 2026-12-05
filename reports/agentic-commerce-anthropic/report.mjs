@@ -25,7 +25,7 @@ export async function generateReport() {
     renderToc({
       items: [
         { title: 'Foreword', page: 3 },
-        { title: '1. The shift to autonomous buyers', page: 4 },
+        { title: '1. The rise of autonomous buyers', page: 4 },
         { title: '2. Protocols, identity, and settlement', page: 8 },
         { title: '3. Empirical web readiness across 100,000 domains', page: 11 },
         { title: '4. Security, catalog engineering, and governance', page: 14 },
@@ -46,7 +46,7 @@ export async function generateReport() {
 
     renderChapterDivider({
       chapterNum: 1,
-      title: 'The shift to autonomous buyers',
+      title: 'The rise of autonomous buyers',
       bgColor: 'var(--anthropic-lavender)',
       iconType: 'globe',
       pageNum: 4,
@@ -535,7 +535,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Token efficiency for buyers.</strong> Agent platforms save 8x to 15x in LLM inference tokens per transaction when calling structured JSON tools rather than parsing screenshots.</p>
         <p class="anthropic-p"><strong>Reduced cart abandonment.</strong> Deterministic tax, shipping, and inventory locks eliminate surprise fees at checkout, the leading cause of both human and agent session drops.</p>
         <p class="anthropic-p"><strong>Chargeback reduction.</strong> Cryptographically signed Closed Mandates and network tokens reduce friendly-fraud disputes and manual compliance review overhead.</p>
-        <p class="anthropic-p"><strong>Inventory reservation accuracy.</strong> Real-time stock locks via MCP prevent race conditions where multiple agents attempt to purchase the last unit of a high-demand SKU simultaneously.</p>
+        <p class="anthropic-p"><strong>Inventory reservation accuracy.</strong> Real-time stock locks via MCP prevent race conditions where multiple agents attempt to purchase the last unit of a high-demand SKU at the same time.</p>
         <p class="anthropic-p"><strong>Multi-currency settlement.</strong> Programmatic FX quoting inside ACP and AP2 eliminates hidden cross-border conversion markups that otherwise trigger spend-cap rejections.</p>
       `,
       rightHtml: `
@@ -555,7 +555,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Long-tail SKU discovery.</strong> Clean semantic attributes surface niche, high-margin catalog items that human shoppers rarely find through traditional keyword search.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Economic Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP interfaces simultaneously cut origin bandwidth by 99% and more than double autonomous checkout conversion.</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP interfaces at the same time cut origin bandwidth by 99% and more than double autonomous checkout conversion.</div>
         </div>
       `,
       pageNum: 19,
