@@ -18,7 +18,7 @@ export async function generateReport() {
   const pages = [
     renderCover({
       title: 'Agentic Commerce',
-      subtitle: 'How leading enterprises are rebuilding around autonomous buyers',
+      subtitle: 'How leading enterprises are rebuilding catalog infrastructure, identity controls, and payment rails around autonomous software buyers',
       brandName: 'Hashtag Web3',
     }),
 
