@@ -25,10 +25,11 @@ export async function generateReport() {
     renderToc({
       items: [
         { title: 'Foreword', page: 3 },
-        { title: '1. The macro outlook and delegation gap', page: 4 },
-        { title: '2. Protocols, identity, and settlement', page: 7 },
-        { title: '3. Empirical web readiness across 100,000 domains', page: 10 },
-        { title: '4. Security, catalog engineering, and governance', page: 13 },
+        { title: '1. The shift to autonomous buyers', page: 4 },
+        { title: '2. Protocols, identity, and settlement', page: 8 },
+        { title: '3. Empirical web readiness across 100,000 domains', page: 11 },
+        { title: '4. Security, catalog engineering, and governance', page: 14 },
+        { title: '5. Market dynamics, unit economics, and readiness', page: 17 },
       ],
       pageNum: 2,
     }),
@@ -36,7 +37,7 @@ export async function generateReport() {
     renderForeword({
       paragraphs: [
         'Autonomous commerce marks the transition from software that recommends products to software that executes transactions without human intervention at checkout. Across retail, travel, and enterprise procurement, purchasing agents are moving from conversational search assistants into deterministic execution engines.',
-        'This report synthesizes empirical measurements from a 100,000-domain public web crawl (Zenodo record 24121071), institutional research from nine global consultancies and payment networks, and academic agent benchmark suites including CMU WebArena, Stanford VisualWebArena, and Tool-Lab MCP.',
+        'This mini-book synthesizes empirical measurements from a 100,000-domain public web crawl (Zenodo record 24121071), institutional research from nine global consultancies and payment networks, and academic agent benchmark suites including CMU WebArena, Stanford VisualWebArena, and Tool-Lab MCP.',
         'The central finding across all datasets is a persistent delegation gap. While consumers readily use AI for product discovery and price comparison, they withhold unconstrained payment authority until merchants and card networks enforce hard spend caps, cryptographic mandates, and reliable state machines.',
         'Organizations that capture value from machine-mediated demand will not rely on fragile visual browser scraping. Instead, they will expose structured Model Context Protocol (MCP) endpoints, adopt tokenized payment rails, and engineer machine-readable catalogs.',
       ],
@@ -45,7 +46,7 @@ export async function generateReport() {
 
     renderChapterDivider({
       chapterNum: 1,
-      title: 'The macro outlook and delegation gap',
+      title: 'The shift to autonomous buyers',
       bgColor: 'var(--anthropic-lavender)',
       iconType: 'globe',
       pageNum: 4,
@@ -61,8 +62,8 @@ export async function generateReport() {
           steps: [
             { label: 'Discovery', desc: 'Conversational search and price comparison', bg: '#FFFFFF', height: 64 },
             { label: 'Cart assembly', desc: 'Multi-vendor SKU matching and tax checks', bg: '#DFDDD3', height: 86 },
-            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#CCFBF1', height: 110 },
-            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#0F766E', height: 134 },
+            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#DBEAFE', height: 110 },
+            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#1E3A8A', height: 134 },
           ],
         })}
         <p class="anthropic-p"><strong>The Automation Curve.</strong> McKinsey QuantumBlack models consumer delegation across six autonomy levels. Routine household staples, cloud compute top-ups, and office supplies cross the delegation threshold first because replacement cost is low and return policies are standardized.</p>
@@ -98,11 +99,11 @@ export async function generateReport() {
           <div class="anthropic-diagram-title">The consumer delegation gap (Okta &amp; Auth0 2026)</div>
           <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
             <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Use AI for research</text>
-            <rect x="145" y="13" width="210" height="15" rx="3" fill="#0F766E"/>
+            <rect x="145" y="13" width="210" height="15" rx="3" fill="#1E3A8A"/>
             <text x="362" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">64%</text>
 
             <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow cart assembly</text>
-            <rect x="145" y="45" width="138" height="15" rx="3" fill="#CCFBF1"/>
+            <rect x="145" y="45" width="138" height="15" rx="3" fill="#DBEAFE"/>
             <text x="290" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">42%</text>
 
             <text x="4" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow auto-payment</text>
@@ -139,12 +140,44 @@ export async function generateReport() {
       pageNum: 6,
     }),
 
+    renderContentSpread({
+      chapterNum: 1,
+      title: 'Primary literature synthesis (2024-2026)',
+      leftHtml: `
+        <p class="anthropic-p"><strong>Triangulating institutional evidence.</strong> Rather than relying on single-vendor forecasts, this report cross-references nine primary industry publications, two large-scale consumer surveys, and five academic benchmark suites released between 2024 and 2026.</p>
+        <p class="anthropic-p"><strong>McKinsey QuantumBlack &amp; BCG Henderson.</strong> Both consultancies converge on the thesis that autonomous agents compress search friction to near zero, shifting competitive advantage from marketing spend to structured catalog availability.</p>
+        <p class="anthropic-p"><strong>Thoughtworks &amp; Stripe Engineering.</strong> Joint architectural studies document how brittle DOM scraping fails under real-world network latency, establishing idempotent state machines as the baseline requirement for machine checkout.</p>
+        <p class="anthropic-p"><strong>Okta, Auth0 &amp; Visa Analytics.</strong> Identity and card network reports prove that security bottlenecks, not model reasoning, currently gate enterprise deployment. Static API keys and shared user credentials fail modern compliance audits.</p>
+        <p class="anthropic-p"><strong>SAP Emarsys &amp; Semrush ACO.</strong> Marketing and search analyses show that brands must optimize product metadata for semantic retrieval rather than human keyword stuffing.</p>
+      `,
+      rightHtml: `
+        ${renderTable({
+          kicker: 'PRIMARY SOURCE MATRIX AND CORE CONTRIBUTIONS',
+          headers: ['Primary Source', 'Sample / Scope', 'Core Empirical Finding'],
+          rows: [
+            ['Zenodo 24121071 (2026)', '100,000 Tranco domains', '< 0.6% expose OpenAPI/MCP'],
+            ['Okta & Auth0 (2026)', '5,200 consumers, 900 execs', '19% allow autonomous payment'],
+            ['McKinsey QuantumBlack', '6-level autonomy curve', 'Low-regret SKUs automate first'],
+            ['Bundl & Greenbook (2026)', 'Gen Z & Gen Alpha cohort', 'Conversational search as default'],
+            ['Tool-Lab MCP (2025)', 'Multi-step tool evaluations', '86.8% MCP vs 32.1% scraping'],
+          ],
+        })}
+        <p class="anthropic-p"><strong>Reconciling conflicting projections.</strong> Headline market estimates range from $1.3T to $15T depending on whether analysts count AI-assisted product research or strictly autonomous settlement. This report separates influenced discovery from executed checkout.</p>
+        <p class="anthropic-p"><strong>Academic vs production gap.</strong> Benchmark suites evaluate sandboxed storefronts without live CAPTCHAs, dynamic inventory locks, or regional tax rules, meaning real-world scraping accuracy is lower than academic baselines.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Synthesis Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Across all nine institutional sources, infrastructure readiness lags consumer discovery adoption by 3 to 5 years.</div>
+        </div>
+      `,
+      pageNum: 7,
+    }),
+
     renderChapterDivider({
       chapterNum: 2,
       title: 'Protocols, identity, and settlement',
       bgColor: 'var(--anthropic-periwinkle)',
       iconType: 'terminal',
-      pageNum: 7,
+      pageNum: 8,
     }),
 
     renderContentSpread({
@@ -163,9 +196,9 @@ export async function generateReport() {
             <text x="209" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">2. 24h Redis Hash</text>
             <text x="209" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#5C5B56">409 Conflict if in-flight</text>
             <line x1="270" y1="46" x2="296" y2="46" stroke="#141413" stroke-width="1.4"/>
-            <rect x="296" y="18" width="118" height="56" rx="6" fill="#0F766E" stroke="#141413" stroke-width="1"/>
-            <text x="355" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">3. Atomic Commit</text>
-            <text x="355" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#141413">Cached 200 OK receipt</text>
+            <rect x="296" y="18" width="118" height="56" rx="6" fill="#1E3A8A" stroke="#141413" stroke-width="1"/>
+            <text x="355" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">3. Atomic Commit</text>
+            <text x="355" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#DBEAFE">Cached 200 OK receipt</text>
           </svg>
         </div>
         <p class="anthropic-p"><strong>Stripe and OpenAI ACP.</strong> The Agentic Commerce Protocol (ACP) standardizes cart initialization, dynamic tax calculation, shipping selection, and payment submission. ACP mandates RFC 7231 Idempotency-Key headers on all state-mutating requests.</p>
@@ -193,7 +226,7 @@ export async function generateReport() {
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Enforcing RFC 7231 idempotency keys reduces duplicate order generation by 99.8% during transient network failures.</div>
         </div>
       `,
-      pageNum: 8,
+      pageNum: 9,
     }),
 
     renderContentSpread({
@@ -220,8 +253,12 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>The Execution Gap.</strong> Even when an agent selects the correct SKU, 28% of browser-based checkouts fail at payment due to CAPTCHAs, dynamic 3DS challenges, or session timeouts. Network tokenization bypasses fragile DOM forms entirely.</p>
         <p class="anthropic-p"><strong>Orphan session recovery.</strong> If a network drop occurs after settlement but before receipt delivery, the agent re-queries the gateway with its idempotency key to retrieve the confirmed order state.</p>
         <p class="anthropic-p"><strong>Chargeback liability clarity.</strong> Tokenized agent credentials carry cryptographic proof of user authorization, protecting merchants from friendly fraud disputes.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Identity Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Purchasing agents must operate exclusively on ephemeral, mandate-scoped tokens with zero standing privilege.</div>
+        </div>
       `,
-      pageNum: 9,
+      pageNum: 10,
     }),
 
     renderChapterDivider({
@@ -229,7 +266,7 @@ export async function generateReport() {
       title: 'Empirical web readiness across 100,000 domains',
       bgColor: 'var(--anthropic-sage)',
       iconType: 'codeBubble',
-      pageNum: 10,
+      pageNum: 11,
     }),
 
     renderContentSpread({
@@ -241,11 +278,11 @@ export async function generateReport() {
           <div class="anthropic-diagram-title">Machine-interface adoption across 100,000 domains</div>
           <svg viewBox="0 0 420 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
             <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Parseable HTML</text>
-            <rect x="135" y="11" width="230" height="14" rx="3" fill="#0F766E"/>
+            <rect x="135" y="11" width="230" height="14" rx="3" fill="#1E3A8A"/>
             <text x="372" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">91.4%</text>
 
             <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">XML Sitemap</text>
-            <rect x="135" y="39" width="173" height="14" rx="3" fill="#CCFBF1"/>
+            <rect x="135" y="39" width="173" height="14" rx="3" fill="#DBEAFE"/>
             <text x="315" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">68.7%</text>
 
             <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Schema.org JSON-LD</text>
@@ -287,7 +324,7 @@ export async function generateReport() {
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Fewer than 1 in 150 top global domains expose a machine-callable API or MCP endpoint, creating an immediate competitive moat for early protocol adopters.</div>
         </div>
       `,
-      pageNum: 11,
+      pageNum: 12,
     }),
 
     renderContentSpread({
@@ -299,11 +336,11 @@ export async function generateReport() {
           <div class="anthropic-diagram-title">Task completion accuracy by interface mode</div>
           <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
             <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Tool-Lab MCP</text>
-            <rect x="135" y="11" width="225" height="14" rx="3" fill="#0F766E"/>
+            <rect x="135" y="11" width="225" height="14" rx="3" fill="#1E3A8A"/>
             <text x="367" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">86.8%</text>
 
             <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">CMU WebArena</text>
-            <rect x="135" y="39" width="148" height="14" rx="3" fill="#CCFBF1"/>
+            <rect x="135" y="39" width="148" height="14" rx="3" fill="#DBEAFE"/>
             <text x="290" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">57.2%</text>
 
             <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Raw Web Scraping</text>
@@ -339,7 +376,7 @@ export async function generateReport() {
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Moving from visual browser scraping (32.1%) to structured MCP tool calls (86.8%) more than doubles end-to-end checkout reliability.</div>
         </div>
       `,
-      pageNum: 12,
+      pageNum: 13,
     }),
 
     renderChapterDivider({
@@ -347,7 +384,7 @@ export async function generateReport() {
       title: 'Security, catalog engineering, and governance',
       bgColor: 'var(--anthropic-stone)',
       iconType: 'alert',
-      pageNum: 13,
+      pageNum: 14,
     }),
 
     renderContentSpread({
@@ -357,7 +394,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Bot classification dilemma.</strong> Web Application Firewalls (WAFs) historically blocked all headless traffic. In agentic commerce, blocking verified purchasing agents means turning away high-intent revenue. Merchants must distinguish cryptographic proof-of-agency from malicious scrapers.</p>
         <p class="anthropic-p"><strong>Indirect prompt injection.</strong> Attackers embed hidden instructions inside product reviews, seller bios, or HTML comments to hijack an agent's context window and redirect settlement to fraudulent accounts.</p>
         <p class="anthropic-p"><strong>Agentic Commerce Optimization (ACO).</strong> Semrush research highlights ACO as the successor to SEO. Structuring unambiguous SKU attributes, return policies, and shipping SLAs ensures agents select the merchant's offer.</p>
-        <p class="anthropic-p"><strong>The two-poles moat.</strong> SAP Emarsys analysis notes that value accrues to two poles, namely distribution aggregators that own the agent interface and proprietary brands that own exclusive, high-trust supply.</p>
+        <p class="anthropic-p"><strong>Sandboxed data ingestion.</strong> Purchasing agents must treat all third-party merchant descriptions as untrusted data, separating system instructions from retrieved catalog text.</p>
+        <p class="anthropic-p"><strong>Catalog completeness.</strong> Missing dimensions, ambiguous unit pricing, or unparsed shipping rules cause agents to skip a product entirely during automated filtering.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -370,11 +408,14 @@ export async function generateReport() {
             ['Scraper overload', 'Unbounded catalog crawling', 'Signed agent identity + rate tiers'],
           ],
         })}
-        <p class="anthropic-p"><strong>Sandboxed data ingestion.</strong> Purchasing agents must treat all third-party merchant descriptions as untrusted data, separating system instructions from retrieved catalog text.</p>
-        <p class="anthropic-p"><strong>Catalog completeness.</strong> Missing dimensions, ambiguous unit pricing, or unparsed shipping rules cause agents to skip a product entirely during automated filtering.</p>
         <p class="anthropic-p"><strong>Verified merchant badges.</strong> Signing catalog feeds with domain-validated TLS certificates prevents spoofed third-party resellers from undercutting official brand listings.</p>
+        <p class="anthropic-p"><strong>Rate-tier differentiation.</strong> Rather than returning HTTP 403 to all automated traffic, leading CDNs verify signed agent headers and route them to dedicated, cached JSON endpoints.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Security Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Treating third-party catalog text as untrusted data and binding payments to Closed Mandates neutralizes indirect prompt injection.</div>
+        </div>
       `,
-      pageNum: 14,
+      pageNum: 15,
     }),
 
     renderContentSpread({
@@ -399,9 +440,104 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Governance ownership.</strong> Enterprises should assign explicit owners for agent skill definitions, evaluation test suites, and spending-limit policies before enabling production checkout.</p>
         <p class="anthropic-p"><strong>Continuous regression evals.</strong> Every update to a merchant's pricing API or checkout state machine should run against an automated agent test suite to catch breaking schema changes before deployment.</p>
-        <p class="anthropic-p"><strong>Closing invariant.</strong> The winners in autonomous commerce will be the merchants and platforms that replace visual friction with deterministic, cryptographically verifiable machine interfaces.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Governance Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Electronic agent contracts are legally binding under UETA; auditability and mandate bounds are mandatory compliance controls.</div>
+        </div>
       `,
-      pageNum: 15,
+      pageNum: 16,
+    }),
+
+    renderChapterDivider({
+      chapterNum: 5,
+      title: 'Market dynamics, unit economics, and readiness',
+      bgColor: 'var(--anthropic-lavender)',
+      iconType: 'globe',
+      pageNum: 17,
+    }),
+
+    renderContentSpread({
+      chapterNum: 5,
+      title: 'Search theory and the two-poles moat',
+      leftHtml: `
+        <p class="anthropic-p"><strong>Stigler search theory in machine markets.</strong> Classical economics holds that price dispersion persists because comparing vendors costs human time. When purchasing agents compare 500+ offers in milliseconds, search cost drops toward zero and commodity margins compress.</p>
+        <p class="anthropic-p"><strong>The two-poles distribution moat.</strong> SAP Emarsys analysis shows that value accrues to two poles, namely distribution aggregators that own the agent interface and proprietary brands that own exclusive, high-trust supply.</p>
+        <p class="anthropic-p"><strong>The vulnerable middle.</strong> Non-differentiated resellers competing solely on generic SKU availability face disintermediation unless they win on fulfillment speed, verified warranty terms, or bundled loyalty economics.</p>
+        <p class="anthropic-p"><strong>Loyalty program integration.</strong> Merchants that expose member-only pricing and points redemption via authenticated MCP tools retain direct customer relationships even when discovery starts in a third-party assistant.</p>
+      `,
+      rightHtml: `
+        ${renderTable({
+          kicker: 'COMPETITIVE POSITIONING IN AGENTIC MARKETS',
+          headers: ['Market Position', 'Defensibility', 'Primary Value Lever'],
+          rows: [
+            ['Agent Aggregators', 'High (Demand)', 'Default user intent & payment rail'],
+            ['Proprietary Brands', 'High (Supply)', 'Exclusive SKUs & direct warranties'],
+            ['Commodity Resellers', 'Low (Squeezed)', 'Fulfillment SLAs & unit cost'],
+            ['Infrastructure Rails', 'High (Protocol)', 'Tokenization & idempotent clearing'],
+          ],
+        })}
+        <p class="anthropic-p"><strong>Ad-supported discovery vs organic ranking.</strong> As agent interfaces replace traditional search result pages, paid placement shifts from visual banner ads to sponsored tool-call priority and verified fulfillment SLAs.</p>
+        <p class="anthropic-p"><strong>Closing strategic lesson.</strong> Brands must treat machine-readable trust signals as core distribution assets.</p>
+      `,
+      pageNum: 18,
+    }),
+
+    renderContentSpread({
+      chapterNum: 5,
+      title: 'Unit economics and conversion lift',
+      leftHtml: `
+        <p class="anthropic-p"><strong>Cost per autonomous order.</strong> Serving full HTML/JS storefronts to visual scraping bots costs merchants CDN bandwidth and origin compute while yielding 32.1% completion. Switching to a 4KB MCP endpoint cuts origin payload by 99% and lifts completion to 86.8%.</p>
+        <p class="anthropic-p"><strong>Token efficiency for buyers.</strong> Agent platforms save 8x to 15x in LLM inference tokens per transaction when calling structured JSON tools rather than parsing screenshots.</p>
+        <p class="anthropic-p"><strong>Reduced cart abandonment.</strong> Deterministic tax, shipping, and inventory locks eliminate surprise fees at checkout, the leading cause of both human and agent session drops.</p>
+        <p class="anthropic-p"><strong>Chargeback reduction.</strong> Cryptographically signed Closed Mandates and network tokens reduce friendly-fraud disputes and manual compliance review overhead.</p>
+      `,
+      rightHtml: `
+        ${renderTable({
+          kicker: 'UNIT ECONOMICS: VISUAL SCRAPING VS STRUCTURED MCP',
+          headers: ['Operational Metric', 'Visual Scraping', 'Structured MCP / ACP'],
+          rows: [
+            ['Payload per checkout', '2.5 MB+ HTML/JS', '~4 KB JSON'],
+            ['Task completion rate', '32.1%', '86.8%'],
+            ['Inference token cost', '8x - 15x baseline', '1x baseline'],
+            ['Duplicate order risk', 'High (retry loops)', '0.2% (RFC 7231)'],
+          ],
+        })}
+        <p class="anthropic-p"><strong>ROI payback window.</strong> Mid-market and enterprise merchants deploying JSON-LD feeds and ACP/MCP endpoints typically recover integration engineering costs within two quarters through higher conversion and lower origin load.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Economic Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP interfaces simultaneously cut origin bandwidth by 99% and more than double autonomous checkout conversion.</div>
+        </div>
+      `,
+      pageNum: 19,
+    }),
+
+    renderContentSpread({
+      chapterNum: 5,
+      title: 'Executive readiness checklist',
+      leftHtml: `
+        <p class="anthropic-p"><strong>From strategy to execution.</strong> Preparing an enterprise for autonomous buyers requires coordinated action across engineering, security, legal, and merchandising teams.</p>
+        <p class="anthropic-p"><strong>1. Catalog &amp; Schema Audit.</strong> Verify 100% Schema.org JSON-LD coverage for price, stock, shipping, and return policies, and publish an <code>llms.txt</code> navigation manifest.</p>
+        <p class="anthropic-p"><strong>2. Protocol &amp; Endpoint Deployment.</strong> Expose an authenticated MCP server and Stripe ACP-compatible checkout state machine with mandatory RFC 7231 idempotency keys.</p>
+        <p class="anthropic-p"><strong>3. Identity &amp; Payment Tokenization.</strong> Replace static API keys with ephemeral OAuth machine tokens and integrate Visa TAP or Mastercard SPT network rails.</p>
+      `,
+      rightHtml: `
+        ${renderTable({
+          kicker: 'BOARDROOM READINESS SCORECARD',
+          headers: ['Function', 'Immediate Priority', 'Verification Standard'],
+          rows: [
+            ['Engineering', 'Deploy MCP & ACP endpoints', '85%+ automated eval pass rate'],
+            ['Security / WAF', 'Allowlist signed agent IDs', 'Zero raw PAN / static keys'],
+            ['Merchandising', 'Complete JSON-LD attributes', '100% SKU feed accuracy'],
+            ['Legal / Risk', 'Archive Closed Mandate logs', 'UETA audit trail compliance'],
+          ],
+        })}
+        <p class="anthropic-p"><strong>Closing synthesis.</strong> Agentic commerce is no longer an experimental chatbot feature. It is a structural upgrade to how software discovers, negotiates, and settles value across the open web.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Final Mandate</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Organizations that build deterministic, cryptographically verifiable machine interfaces today will own the default distribution rails of 2030.</div>
+        </div>
+      `,
+      pageNum: 20,
     }),
   ];
 
@@ -412,7 +548,7 @@ export async function generateReport() {
     generatePreviews: true,
     previewDir: path.resolve(__dirname, 'previews'),
   });
-  console.log('✓ Generated 15-page Anthropic-style report:', outputPath);
+  console.log('✓ Generated 20-page Anthropic-style mini-book:', outputPath);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
