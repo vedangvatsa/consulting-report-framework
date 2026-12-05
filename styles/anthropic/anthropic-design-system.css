@@ -51,7 +51,7 @@ body {
   page-break-after: always;
   display: flex;
   flex-direction: column;
-  padding: 0.72in 0.75in 0.6in 0.75in;
+  padding: 0.6in 0.75in 0.6in 0.75in;
   background: var(--anthropic-paper);
 }
 
@@ -141,7 +141,7 @@ body {
 /* 3. Chapter Divider */
 .anthropic-divider {
   justify-content: space-between;
-  padding: 0.72in 0.75in 0.6in 0.75in;
+  padding: 0.6in 0.75in 0.6in 0.75in;
 }
 
 .anthropic-divider-art {
