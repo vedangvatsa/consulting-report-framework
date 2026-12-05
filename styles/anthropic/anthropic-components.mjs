@@ -206,8 +206,8 @@ export function renderMaturityDiagram({ title = 'The maturity model', steps = []
     : [
         { label: 'Individual tasks', desc: 'Single-turn prompts with personal connectors', bg: '#FFFFFF', height: 68 },
         { label: 'Team workflows', desc: 'Shared skills and plugins across the team', bg: '#DFDDD3', height: 92 },
-        { label: 'Department KPIs', desc: 'Workflows rebuilt as managed agents', bg: '#E4C2B3', height: 118 },
-        { label: 'Core processes', desc: 'End-to-end execution with exception review', bg: '#D97757', height: 146 },
+        { label: 'Department KPIs', desc: 'Workflows rebuilt as managed agents', bg: '#CCFBF1', height: 118 },
+        { label: 'Core processes', desc: 'End-to-end execution with exception review', bg: '#0F766E', height: 146 },
       ];
 
   const cards = defaultSteps

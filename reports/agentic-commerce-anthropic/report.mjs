@@ -61,8 +61,8 @@ export async function generateReport() {
           steps: [
             { label: 'Discovery', desc: 'Conversational search and price comparison', bg: '#FFFFFF', height: 64 },
             { label: 'Cart assembly', desc: 'Multi-vendor SKU matching and tax checks', bg: '#DFDDD3', height: 86 },
-            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#E4C2B3', height: 110 },
-            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#D97757', height: 134 },
+            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#CCFBF1', height: 110 },
+            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#0F766E', height: 134 },
           ],
         })}
         <p class="anthropic-p"><strong>The Automation Curve.</strong> McKinsey QuantumBlack models consumer delegation across six autonomy levels. Routine household staples, cloud compute top-ups, and office supplies cross the delegation threshold first because replacement cost is low and return policies are standardized.</p>
@@ -98,11 +98,11 @@ export async function generateReport() {
           <div class="anthropic-diagram-title">The consumer delegation gap (Okta &amp; Auth0 2026)</div>
           <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
             <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Use AI for research</text>
-            <rect x="145" y="13" width="210" height="15" rx="3" fill="#D97757"/>
+            <rect x="145" y="13" width="210" height="15" rx="3" fill="#0F766E"/>
             <text x="362" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">64%</text>
 
             <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow cart assembly</text>
-            <rect x="145" y="45" width="138" height="15" rx="3" fill="#E4C2B3"/>
+            <rect x="145" y="45" width="138" height="15" rx="3" fill="#CCFBF1"/>
             <text x="290" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">42%</text>
 
             <text x="4" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow auto-payment</text>
@@ -163,7 +163,7 @@ export async function generateReport() {
             <text x="209" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">2. 24h Redis Hash</text>
             <text x="209" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#5C5B56">409 Conflict if in-flight</text>
             <line x1="270" y1="46" x2="296" y2="46" stroke="#141413" stroke-width="1.4"/>
-            <rect x="296" y="18" width="118" height="56" rx="6" fill="#D97757" stroke="#141413" stroke-width="1"/>
+            <rect x="296" y="18" width="118" height="56" rx="6" fill="#0F766E" stroke="#141413" stroke-width="1"/>
             <text x="355" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">3. Atomic Commit</text>
             <text x="355" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#141413">Cached 200 OK receipt</text>
           </svg>
@@ -241,11 +241,11 @@ export async function generateReport() {
           <div class="anthropic-diagram-title">Machine-interface adoption across 100,000 domains</div>
           <svg viewBox="0 0 420 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
             <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Parseable HTML</text>
-            <rect x="135" y="11" width="230" height="14" rx="3" fill="#D97757"/>
+            <rect x="135" y="11" width="230" height="14" rx="3" fill="#0F766E"/>
             <text x="372" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">91.4%</text>
 
             <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">XML Sitemap</text>
-            <rect x="135" y="39" width="173" height="14" rx="3" fill="#E4C2B3"/>
+            <rect x="135" y="39" width="173" height="14" rx="3" fill="#CCFBF1"/>
             <text x="315" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">68.7%</text>
 
             <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Schema.org JSON-LD</text>
@@ -299,11 +299,11 @@ export async function generateReport() {
           <div class="anthropic-diagram-title">Task completion accuracy by interface mode</div>
           <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
             <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Tool-Lab MCP</text>
-            <rect x="135" y="11" width="225" height="14" rx="3" fill="#D97757"/>
+            <rect x="135" y="11" width="225" height="14" rx="3" fill="#0F766E"/>
             <text x="367" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">86.8%</text>
 
             <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">CMU WebArena</text>
-            <rect x="135" y="39" width="148" height="14" rx="3" fill="#E4C2B3"/>
+            <rect x="135" y="39" width="148" height="14" rx="3" fill="#CCFBF1"/>
             <text x="290" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">57.2%</text>
 
             <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Raw Web Scraping</text>
