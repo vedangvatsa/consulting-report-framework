@@ -164,6 +164,8 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Reconciling conflicting projections.</strong> Headline market estimates range from $1.3T to $15T depending on whether analysts count AI-assisted product research or strictly autonomous settlement. This report separates influenced discovery from executed checkout.</p>
         <p class="anthropic-p"><strong>Academic vs production gap.</strong> Benchmark suites evaluate sandboxed storefronts without live CAPTCHAs, dynamic inventory locks, or regional tax rules, meaning real-world scraping accuracy is lower than academic baselines.</p>
+        <p class="anthropic-p"><strong>Protocol convergence.</strong> Across Stripe ACP, Google UCP, and Coinbase AP2, the industry is converging on explicit state-machine transitions, client-side UUID v4 idempotency keys, and cryptographically bounded spend limits.</p>
+        <p class="anthropic-p"><strong>Enterprise readiness takeaway.</strong> Organizations that align their catalog schemas and payment rails with these emerging standards today avoid costly re-platforming as agentic traffic scales.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Synthesis Invariant</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Across all nine institutional sources, infrastructure readiness lags consumer discovery adoption by 3 to 5 years.</div>
@@ -569,6 +571,8 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>6. Legal &amp; UETA Audit Archiving.</strong> Retain signed mandate hashes, spend caps, and idempotency receipts for every autonomous transaction to support chargeback arbitration.</p>
         <p class="anthropic-p"><strong>Closing synthesis.</strong> Agentic commerce is no longer an experimental chatbot feature. It is a structural upgrade to how software discovers, negotiates, and settles value across the open web.</p>
+        <p class="anthropic-p"><strong>Immediate 30-day action.</strong> Engineering and merchandising leads should run a baseline crawl of their own domain using public HTTP clients to verify JSON-LD completeness, robots.txt permissions, and checkout API latency.</p>
+        <p class="anthropic-p"><strong>Long-term competitive advantage.</strong> Early adopters that expose clean MCP tools and tokenized payment rails capture high-intent machine demand at a fraction of traditional customer acquisition cost.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Final Mandate</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Organizations that build deterministic, cryptographically verifiable machine interfaces today will own the default distribution rails of 2030.</div>
