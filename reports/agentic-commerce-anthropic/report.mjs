@@ -197,6 +197,30 @@ export async function generateReport() {
       title: 'Public web measurement (Zenodo 24121071)',
       leftHtml: `
         <p class="anthropic-p"><strong>The 100,000-domain Tranco crawl.</strong> To measure real-world readiness for autonomous buyers, we scanned 100,000 domains sampled from the Tranco top 1M global ranking (Vatsa, 2026, Zenodo record 24121071). Each domain was tested across 19 machine-interface criteria.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">Machine-interface adoption across 100,000 domains</div>
+          <svg viewBox="0 0 420 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Parseable HTML</text>
+            <rect x="135" y="11" width="230" height="14" rx="3" fill="#D97757"/>
+            <text x="372" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">91.4%</text>
+
+            <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">XML Sitemap</text>
+            <rect x="135" y="39" width="173" height="14" rx="3" fill="#E4C2B3"/>
+            <text x="315" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">68.7%</text>
+
+            <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Schema.org JSON-LD</text>
+            <rect x="135" y="67" width="86" height="14" rx="3" fill="#DFDDD3" stroke="#8C8B85" stroke-width="0.8"/>
+            <text x="228" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">34.2%</text>
+
+            <text x="4" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">llms.txt Manifest</text>
+            <rect x="135" y="95" width="8" height="14" rx="2" fill="#5C5B56"/>
+            <text x="150" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">1.8%</text>
+
+            <text x="4" y="134" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">OpenAPI / MCP</text>
+            <rect x="135" y="123" width="4" height="14" rx="1.5" fill="#141413"/>
+            <text x="146" y="134" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">&lt; 0.6%</text>
+          </svg>
+        </div>
         <p class="anthropic-p"><strong>HTML renderability vs structured data.</strong> While 91.4% of domains serve parseable HTML to standard HTTP clients, only 34.2% expose complete Schema.org JSON-LD product, offer, and availability attributes.</p>
         <p class="anthropic-p"><strong>The agent manifest deficit.</strong> Machine-readable guidance files (<code>llms.txt</code>) appear on fewer than 1.8% of top domains, and declared OpenAPI or Model Context Protocol (MCP) endpoints remain below 0.6%.</p>
         <p class="anthropic-p"><strong>Robots.txt and crawl friction.</strong> Over 41% of high-traffic retail domains enforce blanket rate limits or aggressive WAF challenges on non-browser user agents, inadvertently blocking legitimate shopping assistants.</p>
@@ -217,6 +241,11 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Why scraping fails at scale.</strong> Because 99% of merchants lack declared agent APIs, purchasing agents fall back to visual browser automation. Dynamic JavaScript hydration, A/B-tested DOM trees, and anti-bot interstitials break brittle CSS selectors.</p>
         <p class="anthropic-p"><strong>The first-mover advantage.</strong> Merchants that publish clean JSON-LD feeds and an MCP server immediately eliminate parsing errors and capture higher agent conversion rates.</p>
         <p class="anthropic-p"><strong>Bandwidth and compute savings.</strong> Serving a 4KB JSON payload via MCP instead of a 2.5MB HTML/JS bundle reduces merchant origin bandwidth by over 99% per agent session.</p>
+        <p class="anthropic-p"><strong>Verification methodology.</strong> All crawler probes executed without private authenticated bypasses, measuring the public web exactly as an untrusted third-party purchasing agent experiences it.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Empirical Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Fewer than 1 in 150 top global domains expose a machine-callable API or MCP endpoint, creating an immediate competitive moat for early protocol adopters.</div>
+        </div>
       `,
       pageNum: 11,
     }),
