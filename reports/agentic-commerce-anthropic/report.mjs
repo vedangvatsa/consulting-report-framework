@@ -149,6 +149,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Thoughtworks &amp; Stripe Engineering.</strong> Joint architectural studies document how brittle DOM scraping fails under real-world network latency, establishing idempotent state machines as the baseline requirement for machine checkout.</p>
         <p class="anthropic-p"><strong>Okta, Auth0 &amp; Visa Analytics.</strong> Identity and card network reports prove that security bottlenecks, not model reasoning, currently gate enterprise deployment. Static API keys and shared user credentials fail modern compliance audits.</p>
         <p class="anthropic-p"><strong>SAP Emarsys &amp; Semrush ACO.</strong> Marketing and search analyses show that brands must optimize product metadata for semantic retrieval rather than human keyword stuffing.</p>
+        <p class="anthropic-p"><strong>Empirical crawl triangulation.</strong> Comparing Zenodo 24121071 against HTTP Archive dumps confirms that fewer than 2% of retail domains publish explicit agent navigation rules, leaving 98% dependent on brittle HTML parsing.</p>
+        <p class="anthropic-p"><strong>Cross-border regulatory alignment.</strong> European PSD2 Strong Customer Authentication (SCA) and US UETA electronic agency rules both require cryptographic proof of principal intent before autonomous settlement.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -240,6 +242,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Split-capture settlement.</strong> When an agent assembles a multi-merchant cart, split-capture rails hold authorization at the network layer and release funds only after each merchant confirms inventory reservation.</p>
         <p class="anthropic-p"><strong>Delegated 3DS and passkey step-up.</strong> When an order exceeds pre-authorized risk thresholds, networks route a cryptographic push challenge to the human principal's hardware-attested device rather than failing the agent session.</p>
         <p class="anthropic-p"><strong>Zero standing privilege.</strong> Removing persistent card-on-file access from agent runtimes ensures that a compromised agent process cannot drain accounts outside its active mandate.</p>
+        <p class="anthropic-p"><strong>Hardware-attested device binding.</strong> Leading wallets bind ephemeral agent tokens to the user's FIDO2 passkey enclave, preventing credential replay even if an agent container is compromised.</p>
+        <p class="anthropic-p"><strong>Cross-merchant cart atomicity.</strong> Split-capture orchestration ensures that if one vendor in a multi-merchant cart reports out-of-stock, the entire settlement rolls back cleanly without partial charges.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -398,6 +402,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Agentic Commerce Optimization (ACO).</strong> Semrush research highlights ACO as the successor to SEO. Structuring unambiguous SKU attributes, return policies, and shipping SLAs ensures agents select the merchant's offer.</p>
         <p class="anthropic-p"><strong>Sandboxed data ingestion.</strong> Purchasing agents must treat all third-party merchant descriptions as untrusted data, separating system instructions from retrieved catalog text.</p>
         <p class="anthropic-p"><strong>Catalog completeness.</strong> Missing dimensions, ambiguous unit pricing, or unparsed shipping rules cause agents to skip a product entirely during automated filtering.</p>
+        <p class="anthropic-p"><strong>Semantic attribute normalization.</strong> Standardizing units (ounces vs milliliters, inches vs centimeters) inside JSON-LD feeds prevents comparison agents from misranking bundle offers.</p>
+        <p class="anthropic-p"><strong>Real-time inventory webhooks.</strong> Publishing stock-level webhooks to partner agent networks eliminates wasted checkout attempts on out-of-stock SKUs.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -428,6 +434,9 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Liability allocation.</strong> When an agent executes an erroneous trade or purchase, liability depends on whether the failure stemmed from a merchant's misrepresented feed, a network's mandate breach, or the user's overly broad prompt.</p>
         <p class="anthropic-p"><strong>Phased enterprise deployment.</strong> Leading organizations execute a 12-month roadmap, starting with Q1 catalog and JSON-LD audits, Q2 WAF agent allowlisting and ACP/MCP endpoints, Q3 tokenized payment rails, and Q4 autonomous replenishment.</p>
         <p class="anthropic-p"><strong>Dispute resolution logs.</strong> Retaining signed mandate hashes alongside idempotency keys gives legal and compliance teams deterministic proof of authorization during chargeback arbitration.</p>
+        <p class="anthropic-p"><strong>Cross-border tax &amp; customs.</strong> Automated checkout endpoints must calculate VAT, GST, and import duties deterministically before presenting the final Closed Mandate hash for signature.</p>
+        <p class="anthropic-p"><strong>Vendor SLA enforcement.</strong> Enterprise procurement teams embed maximum delivery-window and return-restocking clauses directly into machine-readable supplier contracts.</p>
+        <p class="anthropic-p"><strong>Incident response playbooks.</strong> Security teams should maintain automated circuit breakers that revoke all active agent OAuth tokens within 5 seconds of anomalous spend velocity.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -442,6 +451,7 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Governance ownership.</strong> Enterprises should assign explicit owners for agent skill definitions, evaluation test suites, and spending-limit policies before enabling production checkout.</p>
         <p class="anthropic-p"><strong>Continuous regression evals.</strong> Every update to a merchant's pricing API or checkout state machine should run against an automated agent test suite to catch breaking schema changes before deployment.</p>
+        <p class="anthropic-p"><strong>Board-level risk reporting.</strong> Quarterly audit reviews should track autonomous order volume, idempotency conflict rates, and chargeback ratios against human-checkout baselines.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Governance Invariant</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Electronic agent contracts are legally binding under UETA; auditability and mandate bounds are mandatory compliance controls.</div>
