@@ -7,9 +7,11 @@
     "build:mckinsey": "node bvod-engine/cli.mjs render reports/agentic-commerce-bvod/report.mjs --output reports/agentic-commerce-bvod/The_Business_Value_of_Agentic_Commerce.pdf --preview",
     "build:notion": "node reports/agentic-commerce-notion/report.mjs",
     "build:handbook": "node reports/agentic-commerce-handbook/report.mjs",
+    "build:anthropic": "node reports/agentic-commerce-anthropic/report.mjs",
     "build:bvod": "npm run build:mckinsey",
     "new:mckinsey": "node bvod-engine/cli.mjs new",
     "new:notion": "node styles/notion/notion-cli.mjs new",
+    "new:anthropic": "node styles/anthropic/anthropic-cli.mjs new",
     "new:bvod": "npm run new:mckinsey",
     "build:typst": "./scripts/build.sh",
     "test": "node bvod-engine/cli.mjs test && node styles/notion/notion-cli.mjs test"

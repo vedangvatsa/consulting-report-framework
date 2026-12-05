@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+:root {
+  /* Anthropic / Claude Palette */
+  --anthropic-terracotta: #D97757;
+  --anthropic-terracotta-soft: #E4C2B3;
+  --anthropic-paper: #FFFFFF;
+  --anthropic-ivory: #F5F4EF;
+  --anthropic-sand: #DFDDD3;
+  --anthropic-ink: #141413;
+  --anthropic-ink-muted: #5C5B56;
+  --anthropic-border: #8C8B85;
+  --anthropic-border-light: #D5D4CC;
+
+  /* Chapter Divider Pastels */
+  --anthropic-lavender: #CFCDE0;
+  --anthropic-periwinkle: #9592C4;
+  --anthropic-sage: #BCCBC4;
+  --anthropic-teal-sage: #6A9D8C;
+  --anthropic-stone: #C8C5B8;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@page {
+  size: 11in 8.5in;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--anthropic-ink);
+  background: var(--anthropic-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.anthropic-page {
+  width: 11in;
+  height: 8.5in;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  padding: 0.72in 0.75in 0.6in 0.75in;
+  background: var(--anthropic-paper);
+}
+
+.anthropic-page:last-child {
+  page-break-after: auto;
+}
+
+/* 1. Cover Page */
+.anthropic-cover {
+  background: var(--anthropic-terracotta);
+  justify-content: space-between;
+  padding: 0.8in 0.75in 0.65in 0.75in;
+}
+
+.anthropic-cover-title {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--anthropic-ink);
+  margin-bottom: 14px;
+}
+
+.anthropic-cover-subtitle {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--anthropic-ink);
+  letter-spacing: -0.01em;
+}
+
+.anthropic-cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--anthropic-ink);
+  letter-spacing: -0.02em;
+}
+
+/* 2. Table of Contents & Foreword */
+.anthropic-h1 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--anthropic-ink);
+  margin-bottom: 32px;
+}
+
+.anthropic-toc-list {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.anthropic-toc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--anthropic-ink);
+}
+
+.anthropic-foreword-body {
+  width: 48%;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--anthropic-ink);
+  text-align: left;
+}
+
+.anthropic-foreword-body p {
+  margin-bottom: 14px;
+}
+
+/* 3. Chapter Divider */
+.anthropic-divider {
+  justify-content: space-between;
+  padding: 0.72in 0.75in 0.6in 0.75in;
+}
+
+.anthropic-divider-art {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-top: 12px;
+  padding-right: 12px;
+}
+
+.anthropic-divider-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.anthropic-divider-title {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--anthropic-ink);
+  max-width: 68%;
+}
+
+/* 4. Pill Badge */
+.anthropic-pill {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--anthropic-ink);
+  border: 1px solid var(--anthropic-ink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  line-height: 1.2;
+}
+
+/* 5. Content Spread */
+.anthropic-content-header {
+  margin-bottom: 24px;
+}
+
+.anthropic-content-header .anthropic-pill {
+  margin-bottom: 14px;
+}
+
+.anthropic-content-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--anthropic-ink);
+}
+
+.anthropic-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  flex: 1;
+  align-content: start;
+}
+
+.anthropic-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.anthropic-p {
+  font-family: var(--font-serif);
+  font-size: 10.2px;
+  line-height: 1.52;
+  color: var(--anthropic-ink);
+  text-align: left;
+}
+
+.anthropic-p strong {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 9.8px;
+}
+
+.anthropic-h2 {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--anthropic-ink);
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.anthropic-h3 {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--anthropic-ink);
+  margin-top: 4px;
+  margin-bottom: 2px;
+}
+
+/* 6. Diagram Container */
+.anthropic-diagram-card {
+  background: var(--anthropic-ivory);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 4px 0;
+}
+
+.anthropic-diagram-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--anthropic-ink);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* 7. Anthropic Rounded Table */
+.anthropic-table-group {
+  margin-bottom: 10px;
+}
+
+.anthropic-table-kicker {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--anthropic-ink);
+  margin-bottom: 4px;
+}
+
+.anthropic-table-wrap {
+  border: 1px solid var(--anthropic-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.anthropic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 8.2px;
+  line-height: 1.35;
+}
+
+.anthropic-table th {
+  background: var(--anthropic-sand);
+  color: var(--anthropic-ink);
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 7.5px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--anthropic-border);
+  border-right: 1px solid var(--anthropic-border-light);
+}
+
+.anthropic-table th:last-child {
+  border-right: none;
+}
+
+.anthropic-table td {
+  padding: 6px 10px;
+  color: var(--anthropic-ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--anthropic-border-light);
+  border-right: 1px solid var(--anthropic-border-light);
+}
+
+.anthropic-table td:last-child {
+  border-right: none;
+}
+
+.anthropic-table tr:last-child td {
+  border-bottom: none;
+}
+
+.anthropic-table td:first-child {
+  font-weight: 600;
+}
+
+/* 8. Page Number (Bottom Right) */
+.anthropic-page-num {
+  position: absolute;
+  bottom: 0.35in;
+  right: 0.75in;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 500;
+  color: var(--anthropic-ink);
+  font-feature-settings: 'tnum';
+}
