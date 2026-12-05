@@ -211,7 +211,8 @@ body {
 .anthropic-col {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .anthropic-p {
