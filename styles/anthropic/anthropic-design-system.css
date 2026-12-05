@@ -61,7 +61,7 @@ body {
 
 /* 1. Cover Page */
 .anthropic-cover {
-  background: #1E293B;
+  background: #FFFFFF;
   justify-content: space-between;
   padding: 0.8in 0.75in 0.65in 0.75in;
 }
@@ -72,7 +72,7 @@ body {
   font-weight: 400;
   line-height: 1.06;
   letter-spacing: -0.025em;
-  color: #F8FAFC;
+  color: var(--anthropic-ink);
   margin-bottom: 14px;
 }
 
@@ -81,7 +81,7 @@ body {
   font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
-  color: #CBD5E1;
+  color: var(--anthropic-ink-muted);
   letter-spacing: -0.01em;
 }
 
@@ -91,7 +91,7 @@ body {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 500;
-  color: #F8FAFC;
+  color: var(--anthropic-ink);
   letter-spacing: -0.02em;
 }
 

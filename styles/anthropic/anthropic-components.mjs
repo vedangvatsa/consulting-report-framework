@@ -51,50 +51,9 @@ const BRACKET_ART_ICONS = {
 export function renderCover({ title, subtitle, brandName = 'Hashtag Web3' }) {
   return `
     <div class="anthropic-page anthropic-cover">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 48px; margin: auto 0;">
-        <div style="flex: 1.15;">
-          <h1 class="anthropic-cover-title">${title}</h1>
-          <div class="anthropic-cover-subtitle">${subtitle}</div>
-          <div style="display: flex; gap: 28px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(248, 250, 252, 0.18);">
-            <div>
-              <div style="font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: #F8FAFC;">$1.5T by 2030</div>
-              <div style="font-family: var(--font-sans); font-size: 10px; color: #94A3B8; margin-top: 3px;">Agent-influenced commerce</div>
-            </div>
-            <div>
-              <div style="font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: #F8FAFC;">100K Domains</div>
-              <div style="font-family: var(--font-sans); font-size: 10px; color: #94A3B8; margin-top: 3px;">Empirical web crawl</div>
-            </div>
-            <div>
-              <div style="font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: #F8FAFC;">86.8% MCP</div>
-              <div style="font-family: var(--font-sans); font-size: 10px; color: #94A3B8; margin-top: 3px;">Structured tool accuracy</div>
-            </div>
-          </div>
-        </div>
-        <div style="flex: 0.85; display: flex; justify-content: center; align-items: center;">
-          <svg width="360" height="320" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Outer orbit -->
-            <circle cx="180" cy="160" r="128" stroke="rgba(248,250,252,0.16)" stroke-width="1.2" stroke-dasharray="5 5"/>
-            <circle cx="180" cy="160" r="84" stroke="rgba(248,250,252,0.28)" stroke-width="1.5"/>
-            <!-- Center Hub: Mandate & State Machine -->
-            <rect x="134" y="122" width="92" height="76" rx="10" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.8"/>
-            <text x="180" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">MANDATE</text>
-            <text x="180" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#94A3B8">ACP · AP2 · MCP</text>
-            <!-- Top Node: Autonomous Buyer -->
-            <rect x="128" y="20" width="104" height="42" rx="8" fill="#334155" stroke="#CBD5E1" stroke-width="1.5"/>
-            <text x="180" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#F8FAFC">Autonomous Buyer</text>
-            <line x1="180" y1="62" x2="180" y2="122" stroke="#CBD5E1" stroke-width="1.5"/>
-            <!-- Bottom Left Node: Catalog -->
-            <rect x="18" y="232" width="112" height="44" rx="8" fill="#334155" stroke="#CBD5E1" stroke-width="1.5"/>
-            <text x="74" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#F8FAFC">Merchant Catalog</text>
-            <text x="74" y="265" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" fill="#94A3B8">JSON-LD · llms.txt</text>
-            <line x1="100" y1="232" x2="150" y2="198" stroke="#CBD5E1" stroke-width="1.5"/>
-            <!-- Bottom Right Node: Settlement -->
-            <rect x="230" y="232" width="112" height="44" rx="8" fill="#334155" stroke="#CBD5E1" stroke-width="1.5"/>
-            <text x="286" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#F8FAFC">Tokenized Rail</text>
-            <text x="286" y="265" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" fill="#94A3B8">Visa TAP · SPT</text>
-            <line x1="260" y1="232" x2="210" y2="198" stroke="#CBD5E1" stroke-width="1.5"/>
-          </svg>
-        </div>
+      <div>
+        <h1 class="anthropic-cover-title">${title}</h1>
+        <div class="anthropic-cover-subtitle">${subtitle}</div>
       </div>
       <div class="anthropic-cover-brand">
         <span>${brandName}</span>
