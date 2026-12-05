@@ -461,6 +461,20 @@ export async function generateReport() {
       title: 'Search theory and the two-poles moat',
       leftHtml: `
         <p class="anthropic-p"><strong>Stigler search theory in machine markets.</strong> Classical economics holds that price dispersion persists because comparing vendors costs human time. When purchasing agents compare 500+ offers in milliseconds, search cost drops toward zero and commodity margins compress.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">The Two-Poles Distribution Dynamic</div>
+          <svg viewBox="0 0 420 100" width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="16" width="118" height="68" rx="6" fill="#334155" stroke="#141413" stroke-width="1"/>
+            <text x="67" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Pole 1: Aggregators</text>
+            <text x="67" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#E2E8F0">Own user intent &amp; rails</text>
+            <rect x="150" y="26" width="120" height="48" rx="6" fill="#DFDDD3" stroke="#8C8B85" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="210" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#5C5B56">Squeezed Middle</text>
+            <text x="210" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#5C5B56">Generic resellers</text>
+            <rect x="294" y="16" width="118" height="68" rx="6" fill="#E2E8F0" stroke="#141413" stroke-width="1"/>
+            <text x="353" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">Pole 2: Brands</text>
+            <text x="353" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#334155">Own exclusive supply</text>
+          </svg>
+        </div>
         <p class="anthropic-p"><strong>The two-poles distribution moat.</strong> SAP Emarsys analysis shows that value accrues to two poles, namely distribution aggregators that own the agent interface and proprietary brands that own exclusive, high-trust supply.</p>
         <p class="anthropic-p"><strong>The vulnerable middle.</strong> Non-differentiated resellers competing solely on generic SKU availability face disintermediation unless they win on fulfillment speed, verified warranty terms, or bundled loyalty economics.</p>
         <p class="anthropic-p"><strong>Loyalty program integration.</strong> Merchants that expose member-only pricing and points redemption via authenticated MCP tools retain direct customer relationships even when discovery starts in a third-party assistant.</p>
@@ -477,7 +491,12 @@ export async function generateReport() {
           ],
         })}
         <p class="anthropic-p"><strong>Ad-supported discovery vs organic ranking.</strong> As agent interfaces replace traditional search result pages, paid placement shifts from visual banner ads to sponsored tool-call priority and verified fulfillment SLAs.</p>
-        <p class="anthropic-p"><strong>Closing strategic lesson.</strong> Brands must treat machine-readable trust signals as core distribution assets.</p>
+        <p class="anthropic-p"><strong>Data network effects.</strong> Aggregators that observe millions of successful agent checkouts refine vendor reliability scores, routing future orders away from merchants with high cancellation rates.</p>
+        <p class="anthropic-p"><strong>Closing strategic lesson.</strong> Brands must treat machine-readable trust signals as core distribution assets rather than optional marketing metadata.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Market Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Zero-cost machine search eliminates undifferentiated middlemen; defensibility requires owning either the agent interface or exclusive supply.</div>
+        </div>
       `,
       pageNum: 18,
     }),
@@ -487,6 +506,20 @@ export async function generateReport() {
       title: 'Unit economics and conversion lift',
       leftHtml: `
         <p class="anthropic-p"><strong>Cost per autonomous order.</strong> Serving full HTML/JS storefronts to visual scraping bots costs merchants CDN bandwidth and origin compute while yielding 32.1% completion. Switching to a 4KB MCP endpoint cuts origin payload by 99% and lifts completion to 86.8%.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">Origin payload &amp; inference efficiency</div>
+          <svg viewBox="0 0 420 96" width="100%" height="96" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Visual Scraping</text>
+            <rect x="135" y="13" width="230" height="15" rx="3" fill="#DFDDD3" stroke="#8C8B85" stroke-width="0.8"/>
+            <text x="372" y="24" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">2.5 MB</text>
+
+            <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Structured MCP</text>
+            <rect x="135" y="45" width="4" height="15" rx="1.5" fill="#334155"/>
+            <text x="146" y="56" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">~4 KB (-99%)</text>
+
+            <text x="4" y="84" font-family="Inter, sans-serif" font-size="8" fill="#5C5B56">Structured JSON tool calls eliminate DOM hydration and screenshot parsing overhead.</text>
+          </svg>
+        </div>
         <p class="anthropic-p"><strong>Token efficiency for buyers.</strong> Agent platforms save 8x to 15x in LLM inference tokens per transaction when calling structured JSON tools rather than parsing screenshots.</p>
         <p class="anthropic-p"><strong>Reduced cart abandonment.</strong> Deterministic tax, shipping, and inventory locks eliminate surprise fees at checkout, the leading cause of both human and agent session drops.</p>
         <p class="anthropic-p"><strong>Chargeback reduction.</strong> Cryptographically signed Closed Mandates and network tokens reduce friendly-fraud disputes and manual compliance review overhead.</p>
@@ -503,6 +536,7 @@ export async function generateReport() {
           ],
         })}
         <p class="anthropic-p"><strong>ROI payback window.</strong> Mid-market and enterprise merchants deploying JSON-LD feeds and ACP/MCP endpoints typically recover integration engineering costs within two quarters through higher conversion and lower origin load.</p>
+        <p class="anthropic-p"><strong>CDN and WAF cost avoidance.</strong> Routing verified purchasing agents to lightweight edge-cached JSON endpoints prevents bot traffic spikes from degrading human storefront latency during peak retail events.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Economic Invariant</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP interfaces simultaneously cut origin bandwidth by 99% and more than double autonomous checkout conversion.</div>
@@ -519,6 +553,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>1. Catalog &amp; Schema Audit.</strong> Verify 100% Schema.org JSON-LD coverage for price, stock, shipping, and return policies, and publish an <code>llms.txt</code> navigation manifest.</p>
         <p class="anthropic-p"><strong>2. Protocol &amp; Endpoint Deployment.</strong> Expose an authenticated MCP server and Stripe ACP-compatible checkout state machine with mandatory RFC 7231 idempotency keys.</p>
         <p class="anthropic-p"><strong>3. Identity &amp; Payment Tokenization.</strong> Replace static API keys with ephemeral OAuth machine tokens and integrate Visa TAP or Mastercard SPT network rails.</p>
+        <p class="anthropic-p"><strong>4. WAF &amp; Bot Classification.</strong> Configure edge firewalls to allowlist cryptographically signed purchasing agents while rate-limiting unverified scrapers.</p>
+        <p class="anthropic-p"><strong>5. Automated Regression Evals.</strong> Run continuous agent checkout tests against staging APIs before shipping any pricing, tax, or cart schema updates.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -531,6 +567,7 @@ export async function generateReport() {
             ['Legal / Risk', 'Archive Closed Mandate logs', 'UETA audit trail compliance'],
           ],
         })}
+        <p class="anthropic-p"><strong>6. Legal &amp; UETA Audit Archiving.</strong> Retain signed mandate hashes, spend caps, and idempotency receipts for every autonomous transaction to support chargeback arbitration.</p>
         <p class="anthropic-p"><strong>Closing synthesis.</strong> Agentic commerce is no longer an experimental chatbot feature. It is a structural upgrade to how software discovers, negotiates, and settles value across the open web.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Final Mandate</div>
