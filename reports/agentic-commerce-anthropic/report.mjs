@@ -94,6 +94,22 @@ export async function generateReport() {
       title: 'Consumer trust and algorithm aversion',
       leftHtml: `
         <p class="anthropic-p"><strong>The 5,200-consumer identity survey.</strong> Okta and Auth0 (2026) surveyed 5,200 consumers and 900 enterprise leaders. While 64% of respondents use AI tools to research products, fewer than 19% permit an agent to complete payment without a final human confirmation click.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">The consumer delegation gap (Okta &amp; Auth0 2026)</div>
+          <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Use AI for research</text>
+            <rect x="145" y="13" width="210" height="15" rx="3" fill="#D97757"/>
+            <text x="362" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">64%</text>
+
+            <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow cart assembly</text>
+            <rect x="145" y="45" width="138" height="15" rx="3" fill="#E4C2B3"/>
+            <text x="290" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">42%</text>
+
+            <text x="4" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow auto-payment</text>
+            <rect x="145" y="77" width="62" height="15" rx="3" fill="#141413"/>
+            <text x="214" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">19%</text>
+          </svg>
+        </div>
         <p class="anthropic-p"><strong>Algorithm aversion in practice.</strong> Behavioral research shows that consumers penalize software agents more harshly than human assistants after a single pricing or sizing error. One mistaken order reduces repeat delegation rates by over 45%.</p>
         <p class="anthropic-p"><strong>Generational divergence.</strong> Bundl and Greenbook Research (2026) report that Gen Z and Gen Alpha shoppers treat conversational agents as primary storefronts, whereas older cohorts demand explicit itemized receipts before authorizing settlement.</p>
         <p class="anthropic-p"><strong>The transparency deficit.</strong> Users abandon autonomous checkout flows when an agent cannot explain why it selected a specific vendor, how shipping fees were calculated, or whether a cheaper substitute was evaluated.</p>
@@ -115,6 +131,10 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Bounded delegation design.</strong> Effective interfaces separate discovery from commitment. Agents assemble carts, apply verified promo codes, and present a single summary card for one-tap approval when totals exceed $50.</p>
         <p class="anthropic-p"><strong>Auditability as a trust anchor.</strong> Exposing clear reasoning logs, price-history comparisons, and instant one-tap revocation restores user confidence and lifts repeat autonomous checkout completion.</p>
         <p class="anthropic-p"><strong>Enterprise parallel.</strong> Internal procurement teams mirror consumer behavior, requiring deterministic audit trails before granting agents authority to issue purchase orders.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Trust Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Closing the 45-point gap between AI research (64%) and autonomous payment (19%) requires hard spend caps and one-tap revocation.</div>
+        </div>
       `,
       pageNum: 6,
     }),
@@ -132,6 +152,22 @@ export async function generateReport() {
       title: 'Commerce protocols and state machines',
       leftHtml: `
         <p class="anthropic-p"><strong>The 7-layer agentic stack.</strong> Reliable machine commerce requires seven coordinated layers, spanning discovery, semantic context, identity, mandate cryptography, checkout state machines, payment tokenization, and post-purchase settlement.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">RFC 7231 Idempotency &amp; Checkout State Machine</div>
+          <svg viewBox="0 0 420 92" width="100%" height="92" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="18" width="116" height="56" rx="6" fill="#FFFFFF" stroke="#5C5B56" stroke-width="1"/>
+            <text x="64" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">1. Agent Request</text>
+            <text x="64" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#5C5B56">UUID v4 Idempotency-Key</text>
+            <line x1="122" y1="46" x2="148" y2="46" stroke="#141413" stroke-width="1.4"/>
+            <rect x="148" y="18" width="122" height="56" rx="6" fill="#DFDDD3" stroke="#5C5B56" stroke-width="1"/>
+            <text x="209" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">2. 24h Redis Hash</text>
+            <text x="209" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#5C5B56">409 Conflict if in-flight</text>
+            <line x1="270" y1="46" x2="296" y2="46" stroke="#141413" stroke-width="1.4"/>
+            <rect x="296" y="18" width="118" height="56" rx="6" fill="#D97757" stroke="#141413" stroke-width="1"/>
+            <text x="355" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">3. Atomic Commit</text>
+            <text x="355" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#141413">Cached 200 OK receipt</text>
+          </svg>
+        </div>
         <p class="anthropic-p"><strong>Stripe and OpenAI ACP.</strong> The Agentic Commerce Protocol (ACP) standardizes cart initialization, dynamic tax calculation, shipping selection, and payment submission. ACP mandates RFC 7231 Idempotency-Key headers on all state-mutating requests.</p>
         <p class="anthropic-p"><strong>Eliminating double-billing.</strong> Autonomous retry loops re-dispatch failed HTTP calls within milliseconds. Merchant gateways hash the client UUID v4 key with the cart payload in Redis for 24 hours, returning HTTP 409 Conflict if a transaction is actively in flight.</p>
         <p class="anthropic-p"><strong>Google Universal Commerce Protocol (UCP).</strong> UCP standardizes product availability, variant pricing, and merchant fulfillment capabilities into a uniform machine-readable contract, reducing custom per-merchant integration overhead.</p>
@@ -152,6 +188,10 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Replay attack defense.</strong> Gateways enforce cryptographic nonces and server-side sequence counters, rejecting any payload whose timestamp deviates by more than 120 seconds.</p>
         <p class="anthropic-p"><strong>State machine determinism.</strong> Every checkout transition, from cart creation to tax lock to payment capture, returns an explicit state token so agents never guess whether an order succeeded.</p>
         <p class="anthropic-p"><strong>Multi-region cache consistency.</strong> High-volume merchants synchronize idempotency stores across edge regions so agent retries hitting backup points of presence never trigger duplicate authorizations.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Protocol Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Enforcing RFC 7231 idempotency keys reduces duplicate order generation by 99.8% during transient network failures.</div>
+        </div>
       `,
       pageNum: 8,
     }),
@@ -255,6 +295,26 @@ export async function generateReport() {
       title: 'Benchmark evaluations and interface fragility',
       leftHtml: `
         <p class="anthropic-p"><strong>Academic benchmark evidence.</strong> Across five evaluation suites, CMU WebArena, Stanford VisualWebArena, Columbia ACES, Shopee EComAgentBench, and Tool-Lab MCP, agent accuracy diverges sharply based on interface design.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">Task completion accuracy by interface mode</div>
+          <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Tool-Lab MCP</text>
+            <rect x="135" y="11" width="225" height="14" rx="3" fill="#D97757"/>
+            <text x="367" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">86.8%</text>
+
+            <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">CMU WebArena</text>
+            <rect x="135" y="39" width="148" height="14" rx="3" fill="#E4C2B3"/>
+            <text x="290" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">57.2%</text>
+
+            <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Raw Web Scraping</text>
+            <rect x="135" y="67" width="83" height="14" rx="3" fill="#DFDDD3" stroke="#8C8B85" stroke-width="0.8"/>
+            <text x="225" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">32.1%</text>
+
+            <text x="4" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">VisualWebArena</text>
+            <rect x="135" y="95" width="43" height="14" rx="3" fill="#141413"/>
+            <text x="185" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">16.4%</text>
+          </svg>
+        </div>
         <p class="anthropic-p"><strong>Compounding error rates.</strong> A 10-step checkout flow where each step succeeds 92% of the time yields only a 43.4% end-to-end completion rate. Visual scraping introduces layout drift, modal popups, and stale cart state.</p>
         <p class="anthropic-p"><strong>Structured MCP vs visual browsing.</strong> In Tool-Lab MCP evaluations, agents executing structured tool calls achieved 86.8% task completion, compared to 32.1% for agents relying on raw web scraping.</p>
         <p class="anthropic-p"><strong>Multimodal screenshot fragility.</strong> VisualWebArena tests show that vision-language models drop to 16.4% accuracy when cookie banners, promotional modals, or sticky chat widgets occlude checkout buttons.</p>
@@ -274,6 +334,10 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Latency and token cost.</strong> Visual browser agents consume 8x to 15x more inference tokens per transaction than MCP-connected agents because they must repeatedly parse full DOM snapshots and screenshots.</p>
         <p class="anthropic-p"><strong>Deterministic error recovery.</strong> When an MCP tool call fails, it returns a structured JSON error code (e.g., <code>OUT_OF_STOCK</code>) that the agent handles immediately, whereas a visual agent often loops indefinitely.</p>
         <p class="anthropic-p"><strong>Engineering implication.</strong> Investing in deterministic APIs is both a reliability requirement and a direct 80%+ reduction in per-order compute cost.</p>
+        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Benchmark Invariant</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Moving from visual browser scraping (32.1%) to structured MCP tool calls (86.8%) more than doubles end-to-end checkout reliability.</div>
+        </div>
       `,
       pageNum: 12,
     }),
