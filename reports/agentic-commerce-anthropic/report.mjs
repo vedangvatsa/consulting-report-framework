@@ -571,6 +571,10 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>3. Identity &amp; Payment Tokenization.</strong> Replace static API keys with ephemeral OAuth machine tokens and integrate Visa TAP or Mastercard SPT network rails.</p>
         <p class="anthropic-p"><strong>4. WAF &amp; Bot Classification.</strong> Configure edge firewalls to allowlist cryptographically signed purchasing agents while rate-limiting unverified scrapers.</p>
         <p class="anthropic-p"><strong>5. Automated Regression Evals.</strong> Run continuous agent checkout tests against staging APIs before shipping any pricing, tax, or cart schema updates.</p>
+        <p class="anthropic-p"><strong>6. Real-Time Inventory Locks.</strong> Enforce deterministic 120-second SKU reservations during checkout state transitions to prevent overselling under concurrent agent demand.</p>
+        <p class="anthropic-p"><strong>7. Dynamic Quote Hashing.</strong> Bind shipping, tax, and FX quotes into the Closed Mandate hash so agents never experience post-authorization price drift.</p>
+        <p class="anthropic-p"><strong>8. Edge Caching for Bots.</strong> Serve lightweight 4KB JSON catalog responses from CDN edge nodes to cut origin compute load by 99% during peak crawl windows.</p>
+        <p class="anthropic-p"><strong>9. Spend-Cap Circuit Breakers.</strong> Deploy automated velocity monitors that revoke ephemeral agent tokens within 5 seconds of anomalous transaction volume.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -587,6 +591,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Closing synthesis.</strong> Agentic commerce is no longer an experimental chatbot feature. It is a structural upgrade to how software discovers, negotiates, and settles value across the open web.</p>
         <p class="anthropic-p"><strong>Immediate 30-day action.</strong> Engineering and merchandising leads should run a baseline crawl of their own domain using public HTTP clients to verify JSON-LD completeness, robots.txt permissions, and checkout API latency.</p>
         <p class="anthropic-p"><strong>Long-term competitive advantage.</strong> Early adopters that expose clean MCP tools and tokenized payment rails capture high-intent machine demand at a fraction of traditional customer acquisition cost.</p>
+        <p class="anthropic-p"><strong>Cross-functional ownership.</strong> Assign a single executive sponsor across engineering, security, and merchandising to track autonomous conversion and idempotency metrics weekly.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Final Mandate</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Organizations that build deterministic, cryptographically verifiable machine interfaces today will own the default distribution rails of 2030.</div>
