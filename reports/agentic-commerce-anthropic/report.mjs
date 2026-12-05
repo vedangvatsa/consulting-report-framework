@@ -36,7 +36,7 @@ export async function generateReport() {
     renderForeword({
       paragraphs: [
         'Autonomous commerce marks the transition from software that recommends products to software that executes transactions without human intervention at checkout. Across retail, travel, and enterprise procurement, purchasing agents are moving from conversational search assistants into deterministic execution engines.',
-        'This report synthesizes empirical measurements from a 100,000-domain public web crawl (Zenodo record 24121071), institutional research from nine global consultancies and payment networks, and academic agent benchmark suites including CMU WebArena and Stanford VisualWebArena.',
+        'This report synthesizes empirical measurements from a 100,000-domain public web crawl (Zenodo record 24121071), institutional research from nine global consultancies and payment networks, and academic agent benchmark suites including CMU WebArena, Stanford VisualWebArena, and Tool-Lab MCP.',
         'The central finding across all datasets is a persistent delegation gap. While consumers readily use AI for product discovery and price comparison, they withhold unconstrained payment authority until merchants and card networks enforce hard spend caps, cryptographic mandates, and reliable state machines.',
         'Organizations that capture value from machine-mediated demand will not rely on fragile visual browser scraping. Instead, they will expose structured Model Context Protocol (MCP) endpoints, adopt tokenized payment rails, and engineer machine-readable catalogs.',
       ],
@@ -59,17 +59,18 @@ export async function generateReport() {
         ${renderMaturityDiagram({
           title: 'The agentic commerce maturity model',
           steps: [
-            { label: 'Discovery', desc: 'Conversational search and price comparison', bg: '#FFFFFF', height: 68 },
-            { label: 'Cart assembly', desc: 'Multi-vendor SKU matching and tax checks', bg: '#DFDDD3', height: 92 },
-            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#E4C2B3', height: 118 },
-            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#D97757', height: 146 },
+            { label: 'Discovery', desc: 'Conversational search and price comparison', bg: '#FFFFFF', height: 64 },
+            { label: 'Cart assembly', desc: 'Multi-vendor SKU matching and tax checks', bg: '#DFDDD3', height: 86 },
+            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#E4C2B3', height: 110 },
+            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#D97757', height: 134 },
           ],
         })}
-        <p class="anthropic-p"><strong>The Automation Curve.</strong> McKinsey QuantumBlack models consumer delegation across six autonomy levels. Routine household staples, cloud compute top-ups, and office supplies cross the delegation threshold first because replacement cost is low.</p>
-        <p class="anthropic-p"><strong>High-regret friction.</strong> Luxury apparel, enterprise software licenses, and healthcare purchases remain human-gated. In these categories, subjective fit and compliance liability outweigh speed gains.</p>
+        <p class="anthropic-p"><strong>The Automation Curve.</strong> McKinsey QuantumBlack models consumer delegation across six autonomy levels. Routine household staples, cloud compute top-ups, and office supplies cross the delegation threshold first because replacement cost is low and return policies are standardized.</p>
+        <p class="anthropic-p"><strong>High-regret friction.</strong> Luxury apparel, enterprise software licenses, and healthcare purchases remain human-gated. In these categories, subjective fit, multi-year contract lock-in, and compliance liability outweigh speed gains.</p>
+        <p class="anthropic-p"><strong>B2B procurement acceleration.</strong> Accenture FY26 research indicates that 38% of routine enterprise procurement tasks, including vendor tail-spend matching, invoice reconciliation, and recurring MRO restocking, are already technically automatable through contracted vendor APIs.</p>
       `,
       rightHtml: `
-        <p class="anthropic-p"><strong>Capital allocation patterns.</strong> Leading merchants are shifting engineering budgets away from visual storefront redesigns toward headless APIs, structured product feeds, and cryptographic checkout endpoints.</p>
+        <p class="anthropic-p"><strong>Capital allocation patterns.</strong> Leading merchants are moving engineering budgets away from visual storefront redesigns toward headless APIs, structured product feeds, and cryptographic checkout endpoints.</p>
         ${renderTable({
           kicker: 'INSTITUTIONAL MARKET PROJECTIONS (2025-2030)',
           headers: ['Source', 'Scope', 'Projected Value', 'Primary Driver'],
@@ -82,6 +83,8 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Unit economics of machine traffic.</strong> Automated agents generate 12x to 40x more catalog queries per completed order than human browsers. Merchants that serve full HTML pages to bots incur unnecessary CDN and compute costs without proportional conversion.</p>
         <p class="anthropic-p"><strong>Margin compression risk.</strong> When agents compare unit prices across 500+ merchants in milliseconds, brand loyalty erodes unless merchants bundle verifiable fulfillment guarantees, warranty terms, and loyalty credits into machine-readable metadata.</p>
+        <p class="anthropic-p"><strong>Dynamic pricing elasticity.</strong> Merchants running real-time repricing engines must expose deterministic quote locks (typically 60 to 120 seconds) so an agent's cart total does not drift between discovery and payment authorization.</p>
+        <p class="anthropic-p"><strong>Executive takeaway.</strong> Machine-mediated demand rewards operational precision over visual persuasion. Merchandising teams must treat API latency and feed accuracy as primary revenue levers.</p>
       `,
       pageNum: 5,
     }),
@@ -93,6 +96,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>The 5,200-consumer identity survey.</strong> Okta and Auth0 (2026) surveyed 5,200 consumers and 900 enterprise leaders. While 64% of respondents use AI tools to research products, fewer than 19% permit an agent to complete payment without a final human confirmation click.</p>
         <p class="anthropic-p"><strong>Algorithm aversion in practice.</strong> Behavioral research shows that consumers penalize software agents more harshly than human assistants after a single pricing or sizing error. One mistaken order reduces repeat delegation rates by over 45%.</p>
         <p class="anthropic-p"><strong>Generational divergence.</strong> Bundl and Greenbook Research (2026) report that Gen Z and Gen Alpha shoppers treat conversational agents as primary storefronts, whereas older cohorts demand explicit itemized receipts before authorizing settlement.</p>
+        <p class="anthropic-p"><strong>The transparency deficit.</strong> Users abandon autonomous checkout flows when an agent cannot explain why it selected a specific vendor, how shipping fees were calculated, or whether a cheaper substitute was evaluated.</p>
+        <p class="anthropic-p"><strong>Post-purchase anxiety.</strong> Without instant access to return labels and order cancellation controls, consumers revert to manual checkout even when the agent saves 10% on unit price.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -103,10 +108,13 @@ export async function generateReport() {
             ['Travel & lodging', 'Medium', 'Draft & hold', '24h free cancellation'],
             ['Consumer electronics', 'Medium-High', 'Compare & stage', 'Human 2FA approval'],
             ['Enterprise SaaS', 'High', 'Vendor shortlist', 'Procurement sign-off'],
+            ['Financial assets', 'Critical', 'Read-only analysis', 'Explicit trade execution'],
           ],
         })}
         <p class="anthropic-p"><strong>Approval fatigue and latency.</strong> Prompting a user for biometric confirmation on every $12 replenishment order destroys the convenience value of automation. Platforms resolve this tension through pre-authorized spending envelopes.</p>
+        <p class="anthropic-p"><strong>Bounded delegation design.</strong> Effective interfaces separate discovery from commitment. Agents assemble carts, apply verified promo codes, and present a single summary card for one-tap approval when totals exceed $50.</p>
         <p class="anthropic-p"><strong>Auditability as a trust anchor.</strong> Exposing clear reasoning logs, price-history comparisons, and instant one-tap revocation restores user confidence and lifts repeat autonomous checkout completion.</p>
+        <p class="anthropic-p"><strong>Enterprise parallel.</strong> Internal procurement teams mirror consumer behavior, requiring deterministic audit trails before granting agents authority to issue purchase orders.</p>
       `,
       pageNum: 6,
     }),
@@ -123,9 +131,11 @@ export async function generateReport() {
       chapterNum: 2,
       title: 'Commerce protocols and state machines',
       leftHtml: `
-        <p class="anthropic-p"><strong>The 7-layer agentic stack.</strong> Reliable machine commerce requires seven coordinated layers: discovery, semantic context, identity, mandate cryptography, checkout state machine, payment tokenization, and post-purchase settlement.</p>
+        <p class="anthropic-p"><strong>The 7-layer agentic stack.</strong> Reliable machine commerce requires seven coordinated layers, spanning discovery, semantic context, identity, mandate cryptography, checkout state machines, payment tokenization, and post-purchase settlement.</p>
         <p class="anthropic-p"><strong>Stripe and OpenAI ACP.</strong> The Agentic Commerce Protocol (ACP) standardizes cart initialization, dynamic tax calculation, shipping selection, and payment submission. ACP mandates RFC 7231 Idempotency-Key headers on all state-mutating requests.</p>
         <p class="anthropic-p"><strong>Eliminating double-billing.</strong> Autonomous retry loops re-dispatch failed HTTP calls within milliseconds. Merchant gateways hash the client UUID v4 key with the cart payload in Redis for 24 hours, returning HTTP 409 Conflict if a transaction is actively in flight.</p>
+        <p class="anthropic-p"><strong>Google Universal Commerce Protocol (UCP).</strong> UCP standardizes product availability, variant pricing, and merchant fulfillment capabilities into a uniform machine-readable contract, reducing custom per-merchant integration overhead.</p>
+        <p class="anthropic-p"><strong>Model Context Protocol (MCP) binding.</strong> MCP provides the standardized tool-calling interface that lets agents invoke merchant inventory checks and checkout mutations directly without parsing HTML forms.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -140,6 +150,8 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Coinbase AP2 Mandate Typology.</strong> Open Mandates grant agents permissive authority to negotiate discovery and assemble carts within broad parameters. Closed Mandates bind the agent to a specific merchant hash, immutable cart total, and strict TTL under 600 seconds.</p>
         <p class="anthropic-p"><strong>Replay attack defense.</strong> Gateways enforce cryptographic nonces and server-side sequence counters, rejecting any payload whose timestamp deviates by more than 120 seconds.</p>
+        <p class="anthropic-p"><strong>State machine determinism.</strong> Every checkout transition, from cart creation to tax lock to payment capture, returns an explicit state token so agents never guess whether an order succeeded.</p>
+        <p class="anthropic-p"><strong>Multi-region cache consistency.</strong> High-volume merchants synchronize idempotency stores across edge regions so agent retries hitting backup points of presence never trigger duplicate authorizations.</p>
       `,
       pageNum: 8,
     }),
@@ -151,6 +163,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Non-human identity (NHI) bottlenecks.</strong> Traditional Customer Identity and Access Management (CIAM) systems assume a human sits behind every session. Sharing static user passwords or long-lived API keys with purchasing agents creates severe lateral-movement risk.</p>
         <p class="anthropic-p"><strong>Ephemeral OAuth machine tokens.</strong> Modern architectures issue short-lived, task-scoped tokens bound to a single merchant and dollar ceiling. Once settlement completes or the 10-minute TTL expires, the credential self-invalidates.</p>
         <p class="anthropic-p"><strong>Split-capture settlement.</strong> When an agent assembles a multi-merchant cart, split-capture rails hold authorization at the network layer and release funds only after each merchant confirms inventory reservation.</p>
+        <p class="anthropic-p"><strong>Delegated 3DS and passkey step-up.</strong> When an order exceeds pre-authorized risk thresholds, networks route a cryptographic push challenge to the human principal's hardware-attested device rather than failing the agent session.</p>
+        <p class="anthropic-p"><strong>Zero standing privilege.</strong> Removing persistent card-on-file access from agent runtimes ensures that a compromised agent process cannot drain accounts outside its active mandate.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -160,10 +174,12 @@ export async function generateReport() {
             ['Visa TAP', 'Trusted Agent Token', 'Cryptographic signature', 'Issuer-bound spend cap'],
             ['Mastercard SPT', 'Secure Agent Token', 'Device & mandate binding', 'Merchant-locked PAN'],
             ['Click to Pay', 'Network token', 'Passkey / FIDO2 step-up', 'Zero raw PAN exposure'],
+            ['AP2 Stablecoin', 'Programmatic escrow', 'On-chain mandate hash', 'Atomic settlement'],
           ],
         })}
         <p class="anthropic-p"><strong>The Execution Gap.</strong> Even when an agent selects the correct SKU, 28% of browser-based checkouts fail at payment due to CAPTCHAs, dynamic 3DS challenges, or session timeouts. Network tokenization bypasses fragile DOM forms entirely.</p>
         <p class="anthropic-p"><strong>Orphan session recovery.</strong> If a network drop occurs after settlement but before receipt delivery, the agent re-queries the gateway with its idempotency key to retrieve the confirmed order state.</p>
+        <p class="anthropic-p"><strong>Chargeback liability clarity.</strong> Tokenized agent credentials carry cryptographic proof of user authorization, protecting merchants from friendly fraud disputes.</p>
       `,
       pageNum: 9,
     }),
@@ -183,6 +199,8 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>The 100,000-domain Tranco crawl.</strong> To measure real-world readiness for autonomous buyers, we scanned 100,000 domains sampled from the Tranco top 1M global ranking (Vatsa, 2026, Zenodo record 24121071). Each domain was tested across 19 machine-interface criteria.</p>
         <p class="anthropic-p"><strong>HTML renderability vs structured data.</strong> While 91.4% of domains serve parseable HTML to standard HTTP clients, only 34.2% expose complete Schema.org JSON-LD product, offer, and availability attributes.</p>
         <p class="anthropic-p"><strong>The agent manifest deficit.</strong> Machine-readable guidance files (<code>llms.txt</code>) appear on fewer than 1.8% of top domains, and declared OpenAPI or Model Context Protocol (MCP) endpoints remain below 0.6%.</p>
+        <p class="anthropic-p"><strong>Robots.txt and crawl friction.</strong> Over 41% of high-traffic retail domains enforce blanket rate limits or aggressive WAF challenges on non-browser user agents, inadvertently blocking legitimate shopping assistants.</p>
+        <p class="anthropic-p"><strong>Client-side rendering traps.</strong> Roughly 23% of modern e-commerce storefronts rely on heavy client-side JavaScript hydration for pricing and stock status, rendering raw HTTP fetches blind to actual inventory.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -198,6 +216,7 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Why scraping fails at scale.</strong> Because 99% of merchants lack declared agent APIs, purchasing agents fall back to visual browser automation. Dynamic JavaScript hydration, A/B-tested DOM trees, and anti-bot interstitials break brittle CSS selectors.</p>
         <p class="anthropic-p"><strong>The first-mover advantage.</strong> Merchants that publish clean JSON-LD feeds and an MCP server immediately eliminate parsing errors and capture higher agent conversion rates.</p>
+        <p class="anthropic-p"><strong>Bandwidth and compute savings.</strong> Serving a 4KB JSON payload via MCP instead of a 2.5MB HTML/JS bundle reduces merchant origin bandwidth by over 99% per agent session.</p>
       `,
       pageNum: 11,
     }),
@@ -206,9 +225,11 @@ export async function generateReport() {
       chapterNum: 3,
       title: 'Benchmark evaluations and interface fragility',
       leftHtml: `
-        <p class="anthropic-p"><strong>Academic benchmark evidence.</strong> Across five evaluation suites—CMU WebArena, Stanford VisualWebArena, Columbia ACES, Shopee EComAgentBench, and Tool-Lab MCP—agent accuracy diverges sharply based on interface design.</p>
+        <p class="anthropic-p"><strong>Academic benchmark evidence.</strong> Across five evaluation suites, CMU WebArena, Stanford VisualWebArena, Columbia ACES, Shopee EComAgentBench, and Tool-Lab MCP, agent accuracy diverges sharply based on interface design.</p>
         <p class="anthropic-p"><strong>Compounding error rates.</strong> A 10-step checkout flow where each step succeeds 92% of the time yields only a 43.4% end-to-end completion rate. Visual scraping introduces layout drift, modal popups, and stale cart state.</p>
         <p class="anthropic-p"><strong>Structured MCP vs visual browsing.</strong> In Tool-Lab MCP evaluations, agents executing structured tool calls achieved 86.8% task completion, compared to 32.1% for agents relying on raw web scraping.</p>
+        <p class="anthropic-p"><strong>Multimodal screenshot fragility.</strong> VisualWebArena tests show that vision-language models drop to 16.4% accuracy when cookie banners, promotional modals, or sticky chat widgets occlude checkout buttons.</p>
+        <p class="anthropic-p"><strong>Variant selection errors.</strong> Unstructured product pages frequently separate size, color, and regional voltage options across nested dropdowns, causing agents to add incorrect SKUs to carts.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -222,6 +243,7 @@ export async function generateReport() {
           ],
         })}
         <p class="anthropic-p"><strong>Latency and token cost.</strong> Visual browser agents consume 8x to 15x more inference tokens per transaction than MCP-connected agents because they must repeatedly parse full DOM snapshots and screenshots.</p>
+        <p class="anthropic-p"><strong>Deterministic error recovery.</strong> When an MCP tool call fails, it returns a structured JSON error code (e.g., <code>OUT_OF_STOCK</code>) that the agent handles immediately, whereas a visual agent often loops indefinitely.</p>
         <p class="anthropic-p"><strong>Engineering implication.</strong> Investing in deterministic APIs is both a reliability requirement and a direct 80%+ reduction in per-order compute cost.</p>
       `,
       pageNum: 12,
@@ -242,6 +264,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Bot classification dilemma.</strong> Web Application Firewalls (WAFs) historically blocked all headless traffic. In agentic commerce, blocking verified purchasing agents means turning away high-intent revenue. Merchants must distinguish cryptographic proof-of-agency from malicious scrapers.</p>
         <p class="anthropic-p"><strong>Indirect prompt injection.</strong> Attackers embed hidden instructions inside product reviews, seller bios, or HTML comments to hijack an agent's context window and redirect settlement to fraudulent accounts.</p>
         <p class="anthropic-p"><strong>Agentic Commerce Optimization (ACO).</strong> Semrush research highlights ACO as the successor to SEO. Structuring unambiguous SKU attributes, return policies, and shipping SLAs ensures agents select the merchant's offer.</p>
+        <p class="anthropic-p"><strong>The two-poles moat.</strong> SAP Emarsys analysis notes that value accrues to two poles, namely distribution aggregators that own the agent interface and proprietary brands that own exclusive, high-trust supply.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -256,6 +279,7 @@ export async function generateReport() {
         })}
         <p class="anthropic-p"><strong>Sandboxed data ingestion.</strong> Purchasing agents must treat all third-party merchant descriptions as untrusted data, separating system instructions from retrieved catalog text.</p>
         <p class="anthropic-p"><strong>Catalog completeness.</strong> Missing dimensions, ambiguous unit pricing, or unparsed shipping rules cause agents to skip a product entirely during automated filtering.</p>
+        <p class="anthropic-p"><strong>Verified merchant badges.</strong> Signing catalog feeds with domain-validated TLS certificates prevents spoofed third-party resellers from undercutting official brand listings.</p>
       `,
       pageNum: 14,
     }),
@@ -266,7 +290,8 @@ export async function generateReport() {
       leftHtml: `
         <p class="anthropic-p"><strong>Electronic agency and contract formation.</strong> Under UCC Article 2 and the Uniform Electronic Transactions Act (UETA), contracts formed by electronic agents are legally binding even when no human reviews the final offer, provided the principal authorized the agent's parameters.</p>
         <p class="anthropic-p"><strong>Liability allocation.</strong> When an agent executes an erroneous trade or purchase, liability depends on whether the failure stemmed from a merchant's misrepresented feed, a network's mandate breach, or the user's overly broad prompt.</p>
-        <p class="anthropic-p"><strong>Phased enterprise deployment.</strong> Leading organizations execute a 12-month roadmap: Q1 catalog & JSON-LD audit, Q2 WAF agent allowlisting & ACP/MCP endpoints, Q3 tokenized payment rails, and Q4 autonomous replenishment.</p>
+        <p class="anthropic-p"><strong>Phased enterprise deployment.</strong> Leading organizations execute a 12-month roadmap, starting with Q1 catalog and JSON-LD audits, Q2 WAF agent allowlisting and ACP/MCP endpoints, Q3 tokenized payment rails, and Q4 autonomous replenishment.</p>
+        <p class="anthropic-p"><strong>Dispute resolution logs.</strong> Retaining signed mandate hashes alongside idempotency keys gives legal and compliance teams deterministic proof of authorization during chargeback arbitration.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -280,6 +305,7 @@ export async function generateReport() {
           ],
         })}
         <p class="anthropic-p"><strong>Governance ownership.</strong> Enterprises should assign explicit owners for agent skill definitions, evaluation test suites, and spending-limit policies before enabling production checkout.</p>
+        <p class="anthropic-p"><strong>Continuous regression evals.</strong> Every update to a merchant's pricing API or checkout state machine should run against an automated agent test suite to catch breaking schema changes before deployment.</p>
         <p class="anthropic-p"><strong>Closing invariant.</strong> The winners in autonomous commerce will be the merchants and platforms that replace visual friction with deterministic, cryptographically verifiable machine interfaces.</p>
       `,
       pageNum: 15,
