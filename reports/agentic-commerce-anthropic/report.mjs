@@ -56,7 +56,7 @@ export async function generateReport() {
       chapterNum: 1,
       title: 'Market sizing and the automation curve',
       leftHtml: `
-        <p class="anthropic-p"><strong>Global transaction projections.</strong> Institutional forecasts estimate that AI agents will influence between $1.3T and $1.5T in global retail and B2B commerce by 2030. Early adoption concentrates in high-frequency, low-regret replenishment categories where specification ambiguity is minimal.</p>
+        <p class="anthropic-p"><strong>Global transaction projections.</strong> McKinsey estimates that agentic commerce will orchestrate $3T to $5T in global revenue by 2030, including up to $1T in US B2C retail. Early adoption concentrates in high-frequency, low-regret replenishment categories where specification ambiguity is minimal.</p>
         ${renderMaturityDiagram({
           title: 'The agentic commerce maturity model',
           steps: [
@@ -76,16 +76,16 @@ export async function generateReport() {
           kicker: 'INSTITUTIONAL MARKET PROJECTIONS (2025-2030)',
           headers: ['Source', 'Scope', 'Projected Value', 'Primary Driver'],
           rows: [
-            ['McKinsey QuantumBlack', 'Global retail & B2B', '~$1.5T by 2030', 'Automated replenishment'],
-            ['BCG Henderson', 'Influenced checkout', '$1.3T+ by 2030', 'Cross-merchant comparison'],
-            ['Accenture FY26', 'Enterprise procurement', '38% task automation', 'Contracted vendor APIs'],
-            ['Visa Analytics', 'Tokenized agent rails', '4.2x YoY growth', 'Network credentialing'],
+            ['McKinsey (2030)', 'Global orchestrated', '$3T - $5T', 'Automated replenishment'],
+            ['McKinsey US B2C', 'US retail sector', 'Up to $1T', 'Discovery to checkout'],
+            ['BCG CPG Benchmark', 'GEO & owned agents', '3% - 10% lift', 'Generative engine opt.'],
+            ['Amazon Rufus', 'Annualized incremental', '$10B - $12B', '250M+ active shoppers'],
           ],
         })}
         <p class="anthropic-p"><strong>Unit economics of machine traffic.</strong> Automated agents generate 12x to 40x more catalog queries per completed order than human browsers. Merchants that serve full HTML pages to bots incur unnecessary CDN and compute costs without proportional conversion.</p>
         <p class="anthropic-p"><strong>Margin compression risk.</strong> When agents compare unit prices across 500+ merchants in milliseconds, brand loyalty erodes unless merchants bundle verifiable fulfillment guarantees, warranty terms, and loyalty credits into machine-readable metadata.</p>
         <p class="anthropic-p"><strong>Dynamic pricing elasticity.</strong> Merchants running real-time repricing engines must expose deterministic quote locks (typically 60 to 120 seconds) so an agent's cart total does not drift between discovery and payment authorization.</p>
-        <p class="anthropic-p"><strong>Executive takeaway.</strong> Machine-mediated demand rewards operational precision over visual persuasion. Merchandising teams must treat API latency and feed accuracy as primary revenue levers.</p>
+        <p class="anthropic-p"><strong>Amazon Rufus &amp; Perplexity telemetry.</strong> Sensor Tower's 100,000-session Black Friday 2025 panel showed Amazon Rufus accounted for 40% of traffic yet drove 66% of purchases (a 3.5x conversion rate). Meanwhile, Alhena merchant data shows Perplexity "Buy with Pro" shoppers spend 57% more per order than standard AI traffic.</p>
       `,
       pageNum: 5,
     }),
@@ -224,7 +224,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Coinbase AP2 Mandate Typology.</strong> Open Mandates grant agents permissive authority to negotiate discovery and assemble carts within broad parameters. Closed Mandates bind the agent to a specific merchant hash, immutable cart total, and strict TTL under 600 seconds.</p>
         <p class="anthropic-p"><strong>Replay attack defense.</strong> Gateways enforce cryptographic nonces and server-side sequence counters, rejecting any payload whose timestamp deviates by more than 120 seconds.</p>
         <p class="anthropic-p"><strong>State machine determinism.</strong> Every checkout transition, from cart creation to tax lock to payment capture, returns an explicit state token so agents never guess whether an order succeeded.</p>
-        <p class="anthropic-p"><strong>Multi-region cache consistency.</strong> High-volume merchants synchronize idempotency stores across edge regions so agent retries hitting backup points of presence never trigger duplicate authorizations.</p>
+        <p class="anthropic-p"><strong>The 2026 Instant Checkout pivot.</strong> After launching ACP Instant Checkout with Stripe in September 2025, OpenAI pulled back on native in-chat payments in March 2026 following lower conversion telemetry from major retailers like Walmart, pivoting back to product discovery and merchant-native checkout.</p>
         <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Protocol Invariant</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Enforcing RFC 7231 idempotency keys reduces duplicate order generation by 99.8% during transient network failures.</div>
