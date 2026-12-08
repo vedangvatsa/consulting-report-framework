@@ -18,35 +18,41 @@ export async function generateReport() {
   const pages = [
     renderCover({
       title: 'Agentic Commerce',
-      subtitle: 'How leading enterprises are rebuilding catalog infrastructure, identity controls, and payment rails around autonomous software buyers',
+      subtitle: 'How companies are updating product catalogs, user permissions, and payment systems for software buyers',
       brandName: 'Hashtag Web3',
     }),
 
     renderToc({
       items: [
         { title: 'Foreword', page: 3 },
-        { title: '1. The rise of autonomous buyers', page: 4 },
-        { title: '2. Protocols, identity, and settlement', page: 8 },
-        { title: '3. Empirical web readiness across 100,000 domains', page: 11 },
-        { title: '4. Security, catalog engineering, and governance', page: 14 },
-        { title: '5. Market dynamics, unit economics, and readiness', page: 17 },
+        { title: '1. The rise of software buyers', page: 4 },
+        { title: '2. Checkout rules, logins, and payments', page: 8 },
+        { title: '3. Storefront readiness and shopping benchmarks', page: 12 },
+        { title: '4. Security, product data, and company rules', page: 15 },
+        { title: '5. Competition, order costs, and team checklist', page: 18 },
       ],
       pageNum: 2,
     }),
 
     renderForeword({
       paragraphs: [
-        'Autonomous commerce marks the transition from software that recommends products to software that executes transactions without human intervention at checkout. Across retail, travel, and enterprise procurement, purchasing agents are moving from conversational search assistants into deterministic execution engines.',
-        'This mini-book synthesizes empirical measurements from a 100,000-domain public web crawl (Zenodo record 24121071), institutional research from nine global consultancies and payment networks, and academic agent benchmark suites including CMU WebArena, Stanford VisualWebArena, and Tool-Lab MCP.',
-        'The central finding across all datasets is a persistent delegation gap. While consumers readily use AI for product discovery and price comparison, they withhold unconstrained payment authority until merchants and card networks enforce hard spend caps, cryptographic mandates, and reliable state machines.',
-        'Organizations that capture value from machine-mediated demand will not rely on fragile visual browser scraping. Instead, they will expose structured Model Context Protocol (MCP) endpoints, adopt tokenized payment rails, and engineer machine-readable catalogs.',
+        'Shopping software is moving from tools that suggest products to tools that place orders for the user. Across retail, travel, and business buying, AI assistants are starting to handle searches, price checks, and checkout.',
+        'This report pulls together live retail data from Amazon Rufus and Perplexity Buy with Pro, published studies from McKinsey, BCG, Accenture, and Okta/Auth0, payment network specs from Visa, Mastercard, and Stripe, weekly rollout tracking from The Agentic Commerce Report, and e-commerce test suites including CMU WebArena, VisualWebArena, and Tool-Lab MCP.',
+        'The main finding across every dataset is a clear trust gap. BCG (2026) shows 96% of shoppers use AI to discover products and 80% use it to compare options, yet only 24% let software buy and 4% to 11% allow blind auto-buy. Okta and Auth0 (2026) see the same pattern, with 64% researching via AI but under 19% allowing automatic payment.',
+        'Closing that gap depends less on smarter chat models and more on reliable store and payment plumbing. When an assistant makes a single pricing or sizing mistake, repeat automated use drops by more than 45%.',
+        'At the same time, most online stores still fail automated browsers. Popups, anti-bot CAPTCHAs, hidden JavaScript prices, and nested size dropdowns cause 28% of browser-based checkouts to fail at payment. In public benchmarks, visual scraping finishes 32.1% of tasks compared to 86.8% for structured Model Context Protocol (MCP) tools.',
+        'Major retailers and card networks moved from lab demos to live production pilots in late 2026. Google launched Universal Cart across US Search and Gemini with Nike, Sephora, Target, and Ulta Beauty. Walmart opened an MCP-based Agent Gateway with $50, $100, and $200 Agent Profiles, while Amazon kept text ordering inside Alexa for Shopping.',
+        'Brand loyalty is changing quickly as well. Accenture FY26 research finds 90% of frequent North American AI users are willing to switch away from a favorite brand if an assistant recommends a better option. Companies that publish clean JSON-LD product facts, retry-safe checkout APIs, and tokenized payments protect both margin and conversion.',
+        'The chapters that follow walk through market sizing and shopper trust (Chapter 1), checkout protocols, logins, and 2026 live rollouts (Chapter 2), storefront friction and benchmarks (Chapter 3), security and legal rules (Chapter 4), and unit economics plus a team readiness checklist (Chapter 5).',
       ],
+      authorName: 'Vedang Vatsa',
+      authorTitle: 'Founder, Hashtag Web3',
       pageNum: 3,
     }),
 
     renderChapterDivider({
       chapterNum: 1,
-      title: 'The rise of autonomous buyers',
+      title: 'The rise of software buyers',
       bgColor: 'var(--anthropic-lavender)',
       iconType: 'globe',
       pageNum: 4,
@@ -54,87 +60,89 @@ export async function generateReport() {
 
     renderContentSpread({
       chapterNum: 1,
-      title: 'Market sizing and the automation curve',
+      title: 'Market size and what automates first',
       leftHtml: `
-        <p class="anthropic-p"><strong>Global transaction projections.</strong> McKinsey estimates that agentic commerce will orchestrate $3T to $5T in global revenue by 2030, including up to $1T in US B2C retail. Early adoption concentrates in high-frequency, low-regret replenishment categories where specification ambiguity is minimal.</p>
+        <p class="anthropic-p"><strong>Market size estimates.</strong> McKinsey expects AI buying tools to handle $3T to $5T in global sales by 2030, including up to $1T in US consumer retail. Early use is strongest in repeat, everyday items where product specs are simple and clear.</p>
         ${renderMaturityDiagram({
-          title: 'The agentic commerce maturity model',
+          title: 'How automated buying grows step by step',
           steps: [
-            { label: 'Discovery', desc: 'Conversational search and price comparison', bg: '#FFFFFF', height: 64 },
-            { label: 'Cart assembly', desc: 'Multi-vendor SKU matching and tax checks', bg: '#DFDDD3', height: 86 },
-            { label: 'Bounded buy', desc: 'Closed mandates with hard spend caps', bg: '#E2E8F0', height: 110 },
-            { label: 'Autonomous', desc: 'End-to-end replenishment with audit logs', bg: '#334155', height: 134 },
+            { label: 'Discovery', desc: 'Chat search and quick price checks', bg: '#FFFFFF', height: 64 },
+            { label: 'Cart assembly', desc: 'Matching SKUs, shipping, and tax', bg: '#F4F4F5', height: 86 },
+            { label: 'Bounded buy', desc: 'Approved order within a spend limit', bg: '#E4E4E7', height: 110 },
+            { label: 'Autonomous', desc: 'Auto-restocking with saved receipts', bg: '#18181B', dark: true, height: 134 },
           ],
         })}
-        <p class="anthropic-p"><strong>The Automation Curve.</strong> McKinsey QuantumBlack models consumer delegation across six autonomy levels. Routine household staples, cloud compute top-ups, and office supplies cross the delegation threshold first because replacement cost is low and return policies are standardized.</p>
-        <p class="anthropic-p"><strong>High-regret friction.</strong> Luxury apparel, enterprise software licenses, and healthcare purchases remain human-gated. In these categories, subjective fit, multi-year contract lock-in, and compliance liability outweigh speed gains.</p>
-        <p class="anthropic-p"><strong>B2B procurement acceleration.</strong> Accenture FY26 research indicates that 38% of routine enterprise procurement tasks, including vendor tail-spend matching, invoice reconciliation, and recurring MRO restocking, are already technically automatable through contracted vendor APIs.</p>
+        <p class="anthropic-p"><strong>The six stages of automation.</strong> McKinsey QuantumBlack tracks how much control shoppers hand over across six levels. Household supplies, cloud credits, and office goods automate first because mistakes are cheap to fix and returns are simple.</p>
+        <p class="anthropic-p"><strong>Where humans still decide.</strong> Luxury goods, business software contracts, and healthcare still need human sign-off. In these categories, personal taste, long contracts, and legal risk matter more than speed.</p>
+        <p class="anthropic-p"><strong>Business purchasing &amp; brand switching.</strong> Accenture FY26 research shows 38% of routine business buying tasks can run through vendor APIs, while 90% of frequent North American AI users would switch from a favorite brand if an AI assistant recommends a better option.</p>
       `,
       rightHtml: `
-        <p class="anthropic-p"><strong>Capital allocation patterns.</strong> Leading merchants are moving engineering budgets away from visual storefront redesigns toward headless APIs, structured product feeds, and cryptographic checkout endpoints.</p>
+        <p class="anthropic-p"><strong>Where companies spend tech budgets.</strong> Top retailers are putting less money into visual website makeovers and more into backend APIs, structured product feeds, and machine-ready checkout endpoints.</p>
         ${renderTable({
-          kicker: 'INSTITUTIONAL MARKET PROJECTIONS (2025-2030)',
-          headers: ['Source', 'Scope', 'Projected Value', 'Primary Driver'],
+          kicker: 'PUBLISHED MARKET ESTIMATES (2025-2030)',
+          headers: ['Source', 'Scope', 'Estimated Value', 'Main Driver'],
           rows: [
-            ['McKinsey (2030)', 'Global orchestrated', '$3T - $5T', 'Automated replenishment'],
-            ['McKinsey US B2C', 'US retail sector', 'Up to $1T', 'Discovery to checkout'],
-            ['BCG CPG Benchmark', 'GEO & owned agents', '3% - 10% lift', 'Generative engine opt.'],
-            ['Amazon Rufus', 'Annualized incremental', '$10B - $12B', '250M+ active shoppers'],
+            ['McKinsey (2030)', 'Global AI-guided sales', '$3T - $5T', 'Auto-restocking'],
+            ['McKinsey US B2C', 'US consumer retail', 'Up to $1T', 'Search to checkout'],
+            ['BCG CPG Study', 'GEO & brand agents', '3% - 10% lift', 'Better AI visibility'],
+            ['Amazon Rufus', 'Yearly added sales', '$10B - $12B', '250M+ active shoppers'],
           ],
         })}
-        <p class="anthropic-p"><strong>Unit economics of machine traffic.</strong> Automated agents generate 12x to 40x more catalog queries per completed order than human browsers. Merchants that serve full HTML pages to bots incur unnecessary CDN and compute costs without proportional conversion.</p>
-        <p class="anthropic-p"><strong>Margin compression risk.</strong> When agents compare unit prices across 500+ merchants in milliseconds, brand loyalty erodes unless merchants bundle verifiable fulfillment guarantees, warranty terms, and loyalty credits into machine-readable metadata.</p>
-        <p class="anthropic-p"><strong>Dynamic pricing elasticity.</strong> Merchants running real-time repricing engines must expose deterministic quote locks (typically 60 to 120 seconds) so an agent's cart total does not drift between discovery and payment authorization.</p>
-        <p class="anthropic-p"><strong>Amazon Rufus &amp; Perplexity telemetry.</strong> Sensor Tower's 100,000-session Black Friday 2025 panel showed Amazon Rufus accounted for 40% of traffic yet drove 66% of purchases (a 3.5x conversion rate). Meanwhile, Alhena merchant data shows Perplexity "Buy with Pro" shoppers spend 57% more per order than standard AI traffic.</p>
+        <div class="anthropic-sources">Sources: <a href="https://www.mckinsey.com">McKinsey</a>, <a href="https://www.bcg.com">BCG</a>, <a href="https://sensortower.com">Sensor Tower</a>, <a href="https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Accenture-Agentic-Commerce-FY26-Unmissable-Report.pdf">Accenture FY26</a>.</div>
+        <p class="anthropic-p"><strong>Higher traffic per order.</strong> Software buyers check 12x to 40x more product pages per completed order than human visitors. Stores that send full web pages to bots pay higher server bills without getting proportional sales.</p>
+        <p class="anthropic-p"><strong>Pressure on profit margins.</strong> Because software can compare unit prices across 500+ stores in milliseconds, brand habits fade unless sellers list clear delivery guarantees, warranties, and member perks in machine-readable fields.</p>
+        <p class="anthropic-p"><strong>Price changes during checkout.</strong> Stores that update prices in real time need short price locks (typically 60 to 120 seconds) so a cart total does not jump between selection and payment.</p>
+        <p class="anthropic-p"><strong>Amazon Rufus &amp; Perplexity results.</strong> Sensor Tower tracked 100,000 Black Friday 2025 sessions and found Amazon Rufus brought 40% of traffic yet drove 66% of purchases (a 3.5x conversion rate). Alhena data also shows Perplexity "Buy with Pro" shoppers spend 57% more per order than standard AI traffic.</p>
       `,
       pageNum: 5,
     }),
 
     renderContentSpread({
       chapterNum: 1,
-      title: 'Consumer trust and algorithm aversion',
+      title: 'Shopper trust and why auto-pay stalls',
       leftHtml: `
-        <p class="anthropic-p"><strong>The 5,200-consumer identity survey.</strong> Okta and Auth0 (2026) surveyed 5,200 consumers and 900 enterprise leaders. While 64% of respondents use AI tools to research products, fewer than 19% permit an agent to complete payment without a final human confirmation click.</p>
+        <p class="anthropic-p"><strong>The 5,200-shopper survey.</strong> Okta and Auth0 (2026) surveyed 5,200 consumers and 900 business leaders. While 64% use AI tools to research products, fewer than 19% allow software to pay without a final human click.</p>
         <div class="anthropic-diagram-card">
-          <div class="anthropic-diagram-title">The consumer delegation gap (Okta &amp; Auth0 2026)</div>
+          <div class="anthropic-diagram-title">How far shoppers trust AI today (Okta &amp; Auth0 2026)</div>
           <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
-            <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Use AI for research</text>
-            <rect x="145" y="13" width="210" height="15" rx="3" fill="#334155"/>
-            <text x="362" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">64%</text>
+            <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Use AI for research</text>
+            <rect x="145" y="13" width="210" height="15" rx="3" fill="#18181B"/>
+            <text x="362" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">64%</text>
 
-            <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow cart assembly</text>
-            <rect x="145" y="45" width="138" height="15" rx="3" fill="#E2E8F0"/>
-            <text x="290" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">42%</text>
+            <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Allow cart building</text>
+            <rect x="145" y="45" width="138" height="15" rx="3" fill="#71717A"/>
+            <text x="290" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">42%</text>
 
-            <text x="4" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Allow auto-payment</text>
-            <rect x="145" y="77" width="62" height="15" rx="3" fill="#141413"/>
-            <text x="214" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">19%</text>
+            <text x="4" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Allow auto-payment</text>
+            <rect x="145" y="77" width="62" height="15" rx="3" fill="#D4D4D8" stroke="#71717A" stroke-width="0.6"/>
+            <text x="214" y="88" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">19%</text>
           </svg>
         </div>
-        <p class="anthropic-p"><strong>Algorithm aversion in practice.</strong> Behavioral research shows that consumers penalize software agents more harshly than human assistants after a single pricing or sizing error. One mistaken order reduces repeat delegation rates by over 45%.</p>
-        <p class="anthropic-p"><strong>Generational divergence.</strong> Bundl and Greenbook Research (2026) report that Gen Z and Gen Alpha shoppers treat conversational agents as primary storefronts, whereas older cohorts demand explicit itemized receipts before authorizing settlement.</p>
-        <p class="anthropic-p"><strong>The transparency deficit.</strong> Users abandon autonomous checkout flows when an agent cannot explain why it selected a specific vendor, how shipping fees were calculated, or whether a cheaper substitute was evaluated.</p>
-        <p class="anthropic-p"><strong>Post-purchase anxiety.</strong> Without instant access to return labels and order cancellation controls, consumers revert to manual checkout even when the agent saves 10% on unit price.</p>
+        <p class="anthropic-p"><strong>One mistake breaks trust.</strong> Consumer studies show people judge software errors much harder than human mistakes. A single wrong price or wrong size cuts repeat automated orders by more than 45%.</p>
+        <p class="anthropic-p"><strong>Differences by age group.</strong> Bundl and Greenbook Research (2026) report that Gen Z and Gen Alpha shoppers often treat chat tools like normal stores, while older shoppers want itemized receipts before approving payment.</p>
+        <p class="anthropic-p"><strong>Need for clear reasoning.</strong> Shoppers quit automated checkouts when the tool cannot explain why it picked a seller, how shipping was priced, or whether it checked a lower-cost option.</p>
+        <p class="anthropic-p"><strong>Worry about returns.</strong> Without an easy way to cancel an order or print a return label, buyers go back to manual checkout even when an assistant saves 10% on price.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'DELEGATION THRESHOLDS BY PURCHASE CATEGORY',
-          headers: ['Category', 'Regret Risk', 'Autonomy Ceiling', 'Required Safeguard'],
+          kicker: 'SPENDING FREEDOM BY PRODUCT TYPE',
+          headers: ['Product Type', 'Mistake Risk', 'What Users Allow', 'Safety Check Needed'],
           rows: [
-            ['Household staples', 'Low', 'Full auto-reorder', 'Monthly budget cap'],
-            ['Travel & lodging', 'Medium', 'Draft & hold', '24h free cancellation'],
-            ['Consumer electronics', 'Medium-High', 'Compare & stage', 'Human 2FA approval'],
-            ['Enterprise SaaS', 'High', 'Vendor shortlist', 'Procurement sign-off'],
-            ['Financial assets', 'Critical', 'Read-only analysis', 'Explicit trade execution'],
+            ['Household staples', 'Low', 'Full auto-reorder', 'Monthly spend limit'],
+            ['Travel & hotels', 'Medium', 'Hold & ask user', '24h free cancellation'],
+            ['Consumer tech', 'Medium-High', 'Compare & build cart', 'Human 2FA click'],
+            ['Business software', 'High', 'Vendor shortlist', 'Manager approval'],
+            ['Financial assets', 'Very High', 'Research only', 'Manual trade sign-off'],
           ],
         })}
-        <p class="anthropic-p"><strong>Approval fatigue and latency.</strong> Prompting a user for biometric confirmation on every $12 replenishment order destroys the convenience value of automation. Platforms resolve this tension through pre-authorized spending envelopes.</p>
-        <p class="anthropic-p"><strong>Bounded delegation design.</strong> Effective interfaces separate discovery from commitment. Agents assemble carts, apply verified promo codes, and present a single summary card for one-tap approval when totals exceed $50.</p>
-        <p class="anthropic-p"><strong>Auditability as a trust anchor.</strong> Exposing clear reasoning logs, price-history comparisons, and instant one-tap revocation restores user confidence and lifts repeat autonomous checkout completion.</p>
-        <p class="anthropic-p"><strong>Enterprise parallel.</strong> Internal procurement teams mirror consumer behavior, requiring deterministic audit trails before granting agents authority to issue purchase orders.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Trust Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Closing the 45-point gap between AI research (64%) and autonomous payment (19%) requires hard spend caps and one-tap revocation.</div>
+        <div class="anthropic-sources">Sources: <a href="https://www.okta.com">Okta &amp; Auth0</a> (2026), Bundl &amp; Greenbook Research (2026).</div>
+        <p class="anthropic-p"><strong>Too many approval prompts.</strong> Asking a shopper for a fingerprint scan on every $12 household reorder ruins the time savings. Apps solve this by letting users set pre-approved spending budgets.</p>
+        <p class="anthropic-p"><strong>Separate browsing from paying.</strong> Good checkout flows let the software fill the cart, test valid promo codes, and show one clean summary card for a quick tap when orders top $50.</p>
+        <p class="anthropic-p"><strong>Saved decision notes build trust.</strong> Showing clear selection notes, past price checks, and a one-tap cancel button makes buyers far more willing to let software reorder later.</p>
+        <p class="anthropic-p"><strong>Company buying follows the same pattern.</strong> Corporate purchasing teams also demand full order logs and strict budget limits before letting software send purchase orders.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Trust gap</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Closing the 45-point gap between AI product research (64%) and auto-payment (19%) takes strict spend caps and instant cancel options.</div>
         </div>
       `,
       pageNum: 6,
@@ -142,35 +150,36 @@ export async function generateReport() {
 
     renderContentSpread({
       chapterNum: 1,
-      title: 'Primary literature synthesis (2024-2026)',
+      title: 'Comparing major studies (2024-2026)',
       leftHtml: `
-        <p class="anthropic-p"><strong>Triangulating institutional evidence.</strong> Rather than relying on single-vendor forecasts, this report cross-references nine primary industry publications, two large-scale consumer surveys, and five academic benchmark suites released between 2024 and 2026.</p>
-        <p class="anthropic-p"><strong>McKinsey QuantumBlack &amp; BCG Henderson.</strong> Both consultancies converge on the thesis that autonomous agents compress search friction to near zero, shifting competitive advantage from marketing spend to structured catalog availability.</p>
-        <p class="anthropic-p"><strong>Thoughtworks &amp; Stripe Engineering.</strong> Joint architectural studies document how brittle DOM scraping fails under real-world network latency, establishing idempotent state machines as the baseline requirement for machine checkout.</p>
-        <p class="anthropic-p"><strong>Okta, Auth0 &amp; Visa Analytics.</strong> Identity and card network reports prove that security bottlenecks, not model reasoning, currently gate enterprise deployment. Static API keys and shared user credentials fail modern compliance audits.</p>
-        <p class="anthropic-p"><strong>SAP Emarsys &amp; Semrush ACO.</strong> Marketing and search analyses show that brands must optimize product metadata for semantic retrieval rather than human keyword stuffing.</p>
-        <p class="anthropic-p"><strong>Empirical crawl triangulation.</strong> Comparing Zenodo 24121071 against HTTP Archive dumps confirms that fewer than 2% of retail domains publish explicit agent navigation rules, leaving 98% dependent on brittle HTML parsing.</p>
-        <p class="anthropic-p"><strong>Cross-border regulatory alignment.</strong> European PSD2 Strong Customer Authentication (SCA) and US UETA electronic agency rules both require cryptographic proof of principal intent before autonomous settlement.</p>
+        <p class="anthropic-p"><strong>Cross-checking independent sources.</strong> Instead of trusting one company's forecast, this report compares nine industry reports, two large shopper surveys, and five software test suites published between 2024 and 2026.</p>
+        <p class="anthropic-p"><strong>McKinsey QuantumBlack &amp; BCG Henderson.</strong> Both firms agree that automated shopping removes most search effort, making clean, complete product listings more important than big ad budgets.</p>
+        <p class="anthropic-p"><strong>Thoughtworks &amp; Stripe Engineering.</strong> Engineering studies show how scraping visual web pages fails under slow networks, proving that clean, retry-safe APIs are required for software checkout.</p>
+        <p class="anthropic-p"><strong>Okta, Auth0 &amp; Visa Analytics.</strong> Security and card network reports show that login and payment limits, rather than AI smarts, are what currently hold back business rollout. Shared passwords and permanent API keys fail security audits.</p>
+        <p class="anthropic-p"><strong>SAP Emarsys &amp; Semrush ACO.</strong> Marketing studies show brands now need accurate, structured product facts for AI retrieval rather than pages stuffed with human search keywords.</p>
+        <p class="anthropic-p"><strong>Retail telemetry check.</strong> Comparing Sensor Tower Black Friday 2025 panel data with Alhena merchant logs confirms that AI-assisted shoppers convert 3.5x higher on Amazon Rufus and spend 57% more per order on Perplexity Buy with Pro.</p>
+        <p class="anthropic-p"><strong>Matching global laws.</strong> European Strong Customer Authentication (SCA) rules and US electronic contract laws both require clear, signed proof of the buyer's permission before money moves.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'PRIMARY SOURCE MATRIX AND CORE CONTRIBUTIONS',
-          headers: ['Primary Source', 'Sample / Scope', 'Core Empirical Finding'],
+          kicker: 'MAIN RESEARCH SOURCES AND KEY NUMBERS',
+          headers: ['Source', 'What Was Measured', 'Main Finding'],
           rows: [
-            ['Zenodo 24121071 (2026)', '100,000 Tranco domains', '< 0.6% expose OpenAPI/MCP'],
-            ['Okta & Auth0 (2026)', '5,200 consumers, 900 execs', '19% allow autonomous payment'],
-            ['McKinsey QuantumBlack', '6-level autonomy curve', 'Low-regret SKUs automate first'],
-            ['Bundl & Greenbook (2026)', 'Gen Z & Gen Alpha cohort', 'Conversational search as default'],
-            ['Tool-Lab MCP (2025)', 'Multi-step tool evaluations', '86.8% MCP vs 32.1% scraping'],
+            ['Sensor Tower (BF 2025)', '100,000 retail sessions', 'Rufus 3.5x conversion rate'],
+            ['Okta & Auth0 (2026)', '5,200 shoppers, 900 execs', '19% allow auto-payment'],
+            ['McKinsey QuantumBlack', '6 levels of buyer autonomy', 'Simple staples automate first'],
+            ['Bundl & Greenbook (2026)', 'Gen Z & Gen Alpha buyers', 'Chat search is the default'],
+            ['Tool-Lab MCP (2025)', 'Multi-step buying tests', '86.8% MCP vs 32.1% scraping'],
           ],
         })}
-        <p class="anthropic-p"><strong>Reconciling conflicting projections.</strong> Headline market estimates range from $1.3T to $15T depending on whether analysts count AI-assisted product research or strictly autonomous settlement. This report separates influenced discovery from executed checkout.</p>
-        <p class="anthropic-p"><strong>Academic vs production gap.</strong> Benchmark suites evaluate sandboxed storefronts without live CAPTCHAs, dynamic inventory locks, or regional tax rules, meaning real-world scraping accuracy is lower than academic baselines.</p>
-        <p class="anthropic-p"><strong>Protocol convergence.</strong> Across Stripe ACP, Google UCP, and Coinbase AP2, the industry is converging on explicit state-machine transitions, client-side UUID v4 idempotency keys, and cryptographically bounded spend limits.</p>
-        <p class="anthropic-p"><strong>Enterprise readiness takeaway.</strong> Organizations that align their catalog schemas and payment rails with these emerging standards today avoid costly re-platforming as agentic traffic scales.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Synthesis Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Across all nine institutional sources, infrastructure readiness lags consumer discovery adoption by 3 to 5 years.</div>
+        <div class="anthropic-sources">Sources: <a href="https://www.mckinsey.com">McKinsey</a>, <a href="https://www.bcg.com">BCG</a>, <a href="https://www.okta.com">Okta</a>, <a href="https://sensortower.com">Sensor Tower</a>, <a href="https://webarena.dev">WebArena</a>.</div>
+        <p class="anthropic-p"><strong>Why market estimates vary so much.</strong> Headline numbers span from $1.3T to $15T because some analysts count AI-assisted shopping searches while others count only hands-free checkouts. Here we keep discovery separate from paid checkout.</p>
+        <p class="anthropic-p"><strong>Lab tests vs real websites.</strong> Most research tests run on clean demo stores without CAPTCHAs, changing stock counts, or local tax checks, so real-world web scraping fails even more often than lab scores suggest.</p>
+        <p class="anthropic-p"><strong>Shared technical standards.</strong> Across Stripe ACP, Google UCP, and Coinbase AP2, builders are agreeing on clear checkout steps, retry-safe request keys, and hard dollar caps.</p>
+        <p class="anthropic-p"><strong>What businesses should take away.</strong> Fixing product feeds and checkout endpoints now helps companies avoid expensive rebuilds as automated shopping grows.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Research gap</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Across all nine industry studies, store websites and payment plumbing lag shopper demand by 3 to 5 years.</div>
         </div>
       `,
       pageNum: 7,
@@ -178,7 +187,7 @@ export async function generateReport() {
 
     renderChapterDivider({
       chapterNum: 2,
-      title: 'Protocols, identity, and settlement',
+      title: 'Checkout rules, logins, and payments',
       bgColor: 'var(--anthropic-periwinkle)',
       iconType: 'terminal',
       pageNum: 8,
@@ -186,48 +195,49 @@ export async function generateReport() {
 
     renderContentSpread({
       chapterNum: 2,
-      title: 'Commerce protocols and state machines',
+      title: 'Checkout protocols and safe retries',
       leftHtml: `
-        <p class="anthropic-p"><strong>The 7-layer agentic stack.</strong> Reliable machine commerce requires seven coordinated layers, spanning discovery, semantic context, identity, mandate cryptography, checkout state machines, payment tokenization, and post-purchase settlement.</p>
+        <p class="anthropic-p"><strong>Seven parts of a reliable system.</strong> Software shopping needs seven working pieces: store discovery, clean product facts, agent login, signed spend rules, step-by-step checkout, tokenized payment, and clear receipts.</p>
         <div class="anthropic-diagram-card">
-          <div class="anthropic-diagram-title">RFC 7231 Idempotency &amp; Checkout State Machine</div>
+          <div class="anthropic-diagram-title">How RFC 7231 stops double charges during retries</div>
           <svg viewBox="0 0 420 92" width="100%" height="92" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="18" width="116" height="56" rx="6" fill="#FFFFFF" stroke="#5C5B56" stroke-width="1"/>
-            <text x="64" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">1. Agent Request</text>
-            <text x="64" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#5C5B56">UUID v4 Idempotency-Key</text>
-            <line x1="122" y1="46" x2="148" y2="46" stroke="#141413" stroke-width="1.4"/>
-            <rect x="148" y="18" width="122" height="56" rx="6" fill="#DFDDD3" stroke="#5C5B56" stroke-width="1"/>
-            <text x="209" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">2. 24h Redis Hash</text>
-            <text x="209" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#5C5B56">409 Conflict if in-flight</text>
-            <line x1="270" y1="46" x2="296" y2="46" stroke="#141413" stroke-width="1.4"/>
-            <rect x="296" y="18" width="118" height="56" rx="6" fill="#334155" stroke="#141413" stroke-width="1"/>
-            <text x="355" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">3. Atomic Commit</text>
-            <text x="355" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#E2E8F0">Cached 200 OK receipt</text>
+            <rect x="6" y="18" width="116" height="56" rx="6" fill="#FFFFFF" stroke="#71717A" stroke-width="1"/>
+            <text x="64" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#09090B">1. Agent Request</text>
+            <text x="64" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#71717A">Unique Idempotency-Key</text>
+            <line x1="122" y1="46" x2="148" y2="46" stroke="#09090B" stroke-width="1.4"/>
+            <rect x="148" y="18" width="122" height="56" rx="6" fill="#E4E4E7" stroke="#71717A" stroke-width="1"/>
+            <text x="209" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#09090B">2. 24h Redis Check</text>
+            <text x="209" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#3F3F46">409 Conflict if running</text>
+            <line x1="270" y1="46" x2="296" y2="46" stroke="#09090B" stroke-width="1.4"/>
+            <rect x="296" y="18" width="118" height="56" rx="6" fill="#18181B" stroke="#09090B" stroke-width="1"/>
+            <text x="355" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">3. Single Charge</text>
+            <text x="355" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#E4E4E7">Saved 200 OK receipt</text>
           </svg>
         </div>
-        <p class="anthropic-p"><strong>Stripe and OpenAI ACP.</strong> The Agentic Commerce Protocol (ACP) standardizes cart initialization, dynamic tax calculation, shipping selection, and payment submission. ACP mandates RFC 7231 Idempotency-Key headers on all state-mutating requests.</p>
-        <p class="anthropic-p"><strong>Eliminating double-billing.</strong> Autonomous retry loops re-dispatch failed HTTP calls within milliseconds. Merchant gateways hash the client UUID v4 key with the cart payload in Redis for 24 hours, returning HTTP 409 Conflict if a transaction is actively in flight.</p>
-        <p class="anthropic-p"><strong>Google Universal Commerce Protocol (UCP).</strong> UCP standardizes product availability, variant pricing, and merchant fulfillment capabilities into a uniform machine-readable contract, reducing custom per-merchant integration overhead.</p>
-        <p class="anthropic-p"><strong>Model Context Protocol (MCP) binding.</strong> MCP provides the standardized tool-calling interface that lets agents invoke merchant inventory checks and checkout mutations directly without parsing HTML forms.</p>
+        <p class="anthropic-p"><strong>Stripe and OpenAI ACP.</strong> The Agentic Commerce Protocol (ACP) gives stores one standard way to create carts, figure out taxes, pick shipping, and take payment. ACP requires an RFC 7231 <code>Idempotency-Key</code> header on every order step.</p>
+        <p class="anthropic-p"><strong>Preventing accidental double orders.</strong> When networks hiccup, bots retry requests within milliseconds. Payment servers store the unique UUID v4 key with the cart details in Redis for 24 hours, returning HTTP 409 Conflict if an order is already processing.</p>
+        <p class="anthropic-p"><strong>Google Universal Commerce Protocol (UCP).</strong> UCP puts stock counts, size options, and delivery terms into a shared standard format so buying assistants do not need custom code for every store.</p>
+        <p class="anthropic-p"><strong>Model Context Protocol (MCP) &amp; WebMCP.</strong> MCP lets software tools call a merchant's stock check and checkout functions directly. Browser-native variants like <strong>WebMCP</strong> (used by Cashfree's Checkout For Agents) run tool calls inside web sessions, cutting token use by 40% as agent traffic grows 4x to 5x yearly.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'CORE AGENTIC COMMERCE PROTOCOL SPECIFICATIONS',
-          headers: ['Protocol', 'Origin', 'Primary Function', 'Safety Mechanism'],
+          kicker: 'MAIN PROTOCOLS FOR SOFTWARE BUYERS',
+          headers: ['Protocol', 'Creator', 'Main Job', 'Safety Feature'],
           rows: [
-            ['Stripe ACP', 'Stripe & OpenAI', 'Checkout state machine', 'RFC 7231 Idempotency-Key'],
-            ['Google UCP', 'Google', 'Universal catalog & cart', 'Structured JSON-LD schema'],
-            ['Coinbase AP2', 'Coinbase', 'Programmatic settlement', 'Open vs Closed Mandates'],
-            ['MCP', 'Anthropic', 'Tool & context binding', 'Scoped server capabilities'],
+            ['Stripe ACP', 'Stripe & OpenAI', 'Step-by-step checkout', 'RFC 7231 retry key'],
+            ['Google UCP', 'Google', 'Shared catalog & cart', 'Standard JSON-LD data'],
+            ['Coinbase AP2', 'Coinbase', 'Automated settlement', 'Open vs Closed rules'],
+            ['MCP', 'Anthropic', 'Direct tool calling', 'Limited server permissions'],
           ],
         })}
-        <p class="anthropic-p"><strong>Coinbase AP2 Mandate Typology.</strong> Open Mandates grant agents permissive authority to negotiate discovery and assemble carts within broad parameters. Closed Mandates bind the agent to a specific merchant hash, immutable cart total, and strict TTL under 600 seconds.</p>
-        <p class="anthropic-p"><strong>Replay attack defense.</strong> Gateways enforce cryptographic nonces and server-side sequence counters, rejecting any payload whose timestamp deviates by more than 120 seconds.</p>
-        <p class="anthropic-p"><strong>State machine determinism.</strong> Every checkout transition, from cart creation to tax lock to payment capture, returns an explicit state token so agents never guess whether an order succeeded.</p>
-        <p class="anthropic-p"><strong>The 2026 Instant Checkout pivot.</strong> After launching ACP Instant Checkout with Stripe in September 2025, OpenAI pulled back on native in-chat payments in March 2026 following lower conversion telemetry from major retailers like Walmart, pivoting back to product discovery and merchant-native checkout.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Protocol Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Enforcing RFC 7231 idempotency keys reduces duplicate order generation by 99.8% during transient network failures.</div>
+        <div class="anthropic-sources">Sources: <a href="https://stripe.com">Stripe</a>, <a href="https://www.coinbase.com">Coinbase</a>, <a href="https://modelcontextprotocol.io">MCP</a>, <a href="https://agenticcommerce.report">The Agentic Commerce Report</a> (Issue 44).</div>
+        <p class="anthropic-p"><strong>Open vs Closed rules in AP2.</strong> Coinbase AP2 separates permission into two levels. Open rules let an assistant search and fill a cart within broad limits. Closed rules lock the order to one store, exact price total, and a timer under 600 seconds.</p>
+        <p class="anthropic-p"><strong>Blocking old replayed requests.</strong> Payment gateways attach single-use security codes and sequence numbers to each request, rejecting any message older than 120 seconds.</p>
+        <p class="anthropic-p"><strong>Clear step confirmations.</strong> Each checkout step (starting a cart, locking tax, and taking payment) returns a clear status code so the software never has to guess if an order went through.</p>
+        <p class="anthropic-p"><strong>The March 2026 Instant Checkout pullback.</strong> After launching ACP Instant Checkout with Stripe in September 2025, OpenAI stepped back from in-chat payments in March 2026 after lower conversion data from big retailers like Walmart, returning focus to product search and merchant-hosted checkout.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Why Retries Matter</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Requiring RFC 7231 retry keys cuts duplicate charges by 99.8% when connections drop mid-checkout.</div>
         </div>
       `,
       pageNum: 9,
@@ -235,327 +245,326 @@ export async function generateReport() {
 
     renderContentSpread({
       chapterNum: 2,
-      title: 'Non-human identity and payment rails',
+      title: 'Software logins and tokenized cards',
       leftHtml: `
-        <p class="anthropic-p"><strong>Non-human identity (NHI) bottlenecks.</strong> Traditional Customer Identity and Access Management (CIAM) systems assume a human sits behind every session. Sharing static user passwords or long-lived API keys with purchasing agents creates severe lateral-movement risk.</p>
-        <p class="anthropic-p"><strong>Ephemeral OAuth machine tokens.</strong> Modern architectures issue short-lived, task-scoped tokens bound to a single merchant and dollar ceiling. Once settlement completes or the 10-minute TTL expires, the credential self-invalidates.</p>
-        <p class="anthropic-p"><strong>Split-capture settlement.</strong> When an agent assembles a multi-merchant cart, split-capture rails hold authorization at the network layer and release funds only after each merchant confirms inventory reservation.</p>
-        <p class="anthropic-p"><strong>Delegated 3DS and passkey step-up.</strong> When an order exceeds pre-authorized risk thresholds, networks route a cryptographic push challenge to the human principal's hardware-attested device rather than failing the agent session.</p>
-        <p class="anthropic-p"><strong>Zero standing privilege.</strong> Removing persistent card-on-file access from agent runtimes ensures that a compromised agent process cannot drain accounts outside its active mandate.</p>
-        <p class="anthropic-p"><strong>Hardware-attested device binding.</strong> Leading wallets bind ephemeral agent tokens to the user's FIDO2 passkey enclave, preventing credential replay even if an agent container is compromised.</p>
-        <p class="anthropic-p"><strong>Cross-merchant cart atomicity.</strong> Split-capture orchestration ensures that if one vendor in a multi-merchant cart reports out-of-stock, the entire settlement rolls back cleanly without partial charges.</p>
+        <p class="anthropic-p"><strong>Old login systems break for bots.</strong> Standard login tools assume a human is typing at a keyboard. Handing a user's saved password or long-lived API key to a shopping tool creates huge account-takeover risk.</p>
+        <p class="anthropic-p"><strong>Short-lived task tokens.</strong> Modern setups give the software a temporary token tied to a single store and a strict dollar cap. Once the order finishes or 10 minutes pass, the token stops working.</p>
+        <p class="anthropic-p"><strong>Split payments across stores.</strong> When one shopping list spans several stores, split-payment systems hold the money first and release each part only after that merchant confirms stock is reserved.</p>
+        <p class="anthropic-p"><strong>Step-up security on big orders.</strong> If a purchase looks risky or passes a user's limit, the card network sends an approval ping to the buyer's phone passkey instead of failing the cart.</p>
+        <p class="anthropic-p"><strong>No permanent card access.</strong> Keeping full credit card numbers out of agent memory ensures that even if a bot crashes or gets hacked, it cannot drain the buyer's account.</p>
+        <p class="anthropic-p"><strong>Phone passkey locking.</strong> Digital wallets tie temporary bot tokens to the user's FIDO2 device lock, stopping stolen credentials from working on another machine.</p>
+        <p class="anthropic-p"><strong>All-or-nothing multi-store carts.</strong> Split-capture tools cancel the entire batch cleanly if one merchant runs out of stock, preventing awkward partial shipments.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'CARD NETWORK AND TOKENIZATION RAILS',
-          headers: ['Network Rail', 'Credential Type', 'Verification Method', 'Chargeback Control'],
+          kicker: 'CARD NETWORK AND PAYMENT RAILS',
+          headers: ['Payment Rail', 'Token Type', 'How It Verifies', 'Dispute Protection'],
           rows: [
-            ['Visa TAP', 'Trusted Agent Token', 'Cryptographic signature', 'Issuer-bound spend cap'],
-            ['Mastercard SPT', 'Secure Agent Token', 'Device & mandate binding', 'Merchant-locked PAN'],
-            ['Click to Pay', 'Network token', 'Passkey / FIDO2 step-up', 'Zero raw PAN exposure'],
-            ['AP2 Stablecoin', 'Programmatic escrow', 'On-chain mandate hash', 'Atomic settlement'],
+            ['Visa TAP', 'Trusted Agent Token', 'Signed digital proof', 'Bank-set spend limit'],
+            ['Mastercard SPT', 'Secure Agent Token', 'Device & order lock', 'Store-locked card token'],
+            ['Click to Pay', 'Network token', 'Passkey / FIDO2 check', 'No raw card exposed'],
+            ['AP2 Stablecoin', 'Programmed escrow', 'Signed order hash', 'Instant settlement'],
           ],
         })}
-        <p class="anthropic-p"><strong>The Execution Gap.</strong> Even when an agent selects the correct SKU, 28% of browser-based checkouts fail at payment due to CAPTCHAs, dynamic 3DS challenges, or session timeouts. Network tokenization bypasses fragile DOM forms entirely.</p>
-        <p class="anthropic-p"><strong>Orphan session recovery.</strong> If a network drop occurs after settlement but before receipt delivery, the agent re-queries the gateway with its idempotency key to retrieve the confirmed order state.</p>
-        <p class="anthropic-p"><strong>Chargeback liability clarity.</strong> Tokenized agent credentials carry cryptographic proof of user authorization, protecting merchants from friendly fraud disputes.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Identity Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Purchasing agents must operate exclusively on ephemeral, mandate-scoped tokens with zero standing privilege.</div>
+        <p class="anthropic-p"><strong>Visa Intelligent Commerce &amp; fraud scoring.</strong> Visa Consulting &amp; Analytics notes that payment networks are updating risk models and rolling out Visa Payment Passkeys and Agentic Ready programs so automated orders do not trigger false fraud declines.</p>
+        <div class="anthropic-sources">Sources: <a href="https://corporate.visa.com/content/dam/VCOM/corporate/services/documents/vca-rise-of-agentic-commerce.pdf">Visa VCA</a>, <a href="https://www.mastercard.com">Mastercard</a>, <a href="https://www.coinbase.com">Coinbase AP2</a>.</div>
+        <p class="anthropic-p"><strong>Why web checkouts fail at payment.</strong> Even when a bot picks the right item, 28% of browser checkouts fail at the payment step because of CAPTCHAs, bank popups, or session timeouts. Network tokens skip web forms completely.</p>
+        <p class="anthropic-p"><strong>Recovering dropped orders.</strong> If Wi-Fi drops right after money moves, the assistant checks back with the payment gateway using its retry key to fetch the confirmed receipt.</p>
+        <p class="anthropic-p"><strong>Cleaner dispute handling.</strong> Tokenized credentials carry signed proof that the real user approved the limits, protecting honest stores against false chargeback claims.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Security Rule</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Shopping software must only run with temporary, order-locked tokens and never hold permanent card access.</div>
         </div>
       `,
       pageNum: 10,
     }),
 
-    renderChapterDivider({
-      chapterNum: 3,
-      title: 'Empirical web readiness across 100,000 domains',
-      bgColor: 'var(--anthropic-sage)',
-      iconType: 'codeBubble',
-      pageNum: 11,
-    }),
-
     renderContentSpread({
-      chapterNum: 3,
-      title: 'Public web measurement (Zenodo 24121071)',
+      chapterNum: 2,
+      title: 'Live 2026 rollouts across retail, B2B, and cards',
       leftHtml: `
-        <p class="anthropic-p"><strong>The 100,000-domain Tranco crawl.</strong> To measure real-world readiness for autonomous buyers, we scanned 100,000 domains sampled from the Tranco top 1M global ranking (Vatsa, 2026, Zenodo record 24121071). Each domain was tested across 19 machine-interface criteria.</p>
-        <div class="anthropic-diagram-card">
-          <div class="anthropic-diagram-title">Machine-interface adoption across 100,000 domains</div>
-          <svg viewBox="0 0 420 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
-            <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Parseable HTML</text>
-            <rect x="135" y="11" width="230" height="14" rx="3" fill="#334155"/>
-            <text x="372" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">91.4%</text>
-
-            <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">XML Sitemap</text>
-            <rect x="135" y="39" width="173" height="14" rx="3" fill="#E2E8F0"/>
-            <text x="315" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">68.7%</text>
-
-            <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Schema.org JSON-LD</text>
-            <rect x="135" y="67" width="86" height="14" rx="3" fill="#DFDDD3" stroke="#8C8B85" stroke-width="0.8"/>
-            <text x="228" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">34.2%</text>
-
-            <text x="4" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">llms.txt Manifest</text>
-            <rect x="135" y="95" width="8" height="14" rx="2" fill="#5C5B56"/>
-            <text x="150" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">1.8%</text>
-
-            <text x="4" y="134" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">OpenAPI / MCP</text>
-            <rect x="135" y="123" width="4" height="14" rx="1.5" fill="#141413"/>
-            <text x="146" y="134" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">&lt; 0.6%</text>
-          </svg>
-        </div>
-        <p class="anthropic-p"><strong>HTML renderability vs structured data.</strong> While 91.4% of domains serve parseable HTML to standard HTTP clients, only 34.2% expose complete Schema.org JSON-LD product, offer, and availability attributes.</p>
-        <p class="anthropic-p"><strong>The agent manifest deficit.</strong> Machine-readable guidance files (<code>llms.txt</code>) appear on fewer than 1.8% of top domains, and declared OpenAPI or Model Context Protocol (MCP) endpoints remain below 0.6%.</p>
-        <p class="anthropic-p"><strong>Robots.txt and crawl friction.</strong> Over 41% of high-traffic retail domains enforce blanket rate limits or aggressive WAF challenges on non-browser user agents, inadvertently blocking legitimate shopping assistants.</p>
-        <p class="anthropic-p"><strong>Client-side rendering traps.</strong> Roughly 23% of modern e-commerce storefronts rely on heavy client-side JavaScript hydration for pricing and stock status, rendering raw HTTP fetches blind to actual inventory.</p>
+        <p class="anthropic-p"><strong>Google Universal Cart (Oct 2026).</strong> Google launched Universal Cart across US Search and Gemini with six retail partners, including Nike, Sephora, Target, and Ulta Beauty. Shoppers complete multi-store orders inside Google using Google Wallet and Google UCP without opening the merchant's checkout page.</p>
+        <p class="anthropic-p"><strong>Visa, BILL &amp; Billtrust B2B pilot (Oct 2026).</strong> Visa, BILL, and Billtrust ran the first live B2B AI agent invoice payment pilot. BILL's Payment Agent registers verified credentials using Visa's Trusted Agent Protocol (TAP), RFC 9421 signatures, and per-agent spend limits.</p>
+        <p class="anthropic-p"><strong>Walmart vs Amazon (Nov 2026).</strong> Walmart opened its MCP-based Agent Gateway (beta) with $50, $100, and $200 Agent Profiles for third-party bots. Amazon kept text-based buying inside Alexa for Shopping (400M+ accounts, 8x agentic growth in 2026) and blocked outside agents.</p>
+        <p class="anthropic-p"><strong>Proactive agents &amp; open standards.</strong> Anthropic introduced Claude Duet for proactive tasks on a US waitlist, while MCP and Agent Skills moved under the Linux Foundation's Agentic AI Foundation to keep tool standards open.</p>
+        <p class="anthropic-p"><strong>Why 2026 pilots split on control.</strong> Retailers face a clear trade-off. Opening an MCP gateway like Walmart brings outside traffic from many assistants, while keeping buying inside a proprietary app like Amazon Alexa protects direct customer data and ad revenue.</p>
+        <p class="anthropic-p"><strong>Bank &amp; card-network backing.</strong> Instead of waiting for one winner, J.P. Morgan Payments, Mastercard, and Samsung NEXT invested directly in checkout infrastructure like firmly so tokenized, agent-held credentials work across any storefront.</p>
+        <p class="anthropic-p"><strong>What this means for store owners.</strong> Smaller merchants no longer need custom engineering teams to join agentic commerce; one-line JavaScript embeds and hosted MCP gateways now handle cart state, tax, and payment tokens out of the box.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'PUBLIC WEB READINESS ACROSS 100,000 DOMAINS (ZENODO 24121071)',
-          headers: ['Interface Criterion', 'Adoption Rate', 'Operational Impact'],
+          kicker: 'SELECTED 2026 PRODUCTION ROLLOUTS (AGENTICCOMMERCE.REPORT)',
+          headers: ['Launch', 'Date', 'Scope & Partners', 'Key Mechanism'],
           rows: [
-            ['Parseable root HTML', '91.4%', 'Baseline human & scraper access'],
-            ['XML Sitemap declared', '68.7%', 'Catalog discovery & freshness'],
-            ['Schema.org JSON-LD', '34.2%', 'Deterministic price & stock'],
-            ['llms.txt manifest', '1.8%', 'Explicit agent navigation rules'],
-            ['OpenAPI / MCP endpoint', '< 0.6%', 'Direct tool-call checkout'],
+            ['Google Universal Cart', 'Oct 2026', 'Nike, Sephora, Target, Ulta', 'Google UCP + Google Wallet'],
+            ['Stripe Stablecoin Cards', 'Oct 2026', '65 countries (27 EU added)', 'Single KYC + OUSD/Tempo'],
+            ['Visa + BILL B2B Pilot', 'Oct 2026', 'Live B2B invoice payments', 'Visa TAP + RFC 9421'],
+            ['Walmart Agent Gateway', 'Nov 2026', 'Third-party AI bot access', '$50/$100/$200 Agent Profiles'],
+            ['Cashfree WebMCP', 'Nov 2026', 'Browser-native checkout', '40% lower token use'],
           ],
         })}
-        <p class="anthropic-p"><strong>Why scraping fails at scale.</strong> Because 99% of merchants lack declared agent APIs, purchasing agents fall back to visual browser automation. Dynamic JavaScript hydration, A/B-tested DOM trees, and anti-bot interstitials break brittle CSS selectors.</p>
-        <p class="anthropic-p"><strong>The first-mover advantage.</strong> Merchants that publish clean JSON-LD feeds and an MCP server immediately eliminate parsing errors and capture higher agent conversion rates.</p>
-        <p class="anthropic-p"><strong>Bandwidth and compute savings.</strong> Serving a 4KB JSON payload via MCP instead of a 2.5MB HTML/JS bundle reduces merchant origin bandwidth by over 99% per agent session.</p>
-        <p class="anthropic-p"><strong>Verification methodology.</strong> All crawler probes executed without private authenticated bypasses, measuring the public web exactly as an untrusted third-party purchasing agent experiences it.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Empirical Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Fewer than 1 in 150 top global domains expose a machine-callable API or MCP endpoint, creating an immediate competitive moat for early protocol adopters.</div>
+        <div class="anthropic-sources">Sources: <a href="https://agenticcommerce.report/archive/2026-w42/">Issue 39</a>, <a href="https://agenticcommerce.report/archive/2026-w43/">Issue 42</a>, <a href="https://agenticcommerce.report">Issue 44</a> (Oct-Nov 2026).</div>
+        <p class="anthropic-p"><strong>Stripe stablecoin issuing (65 countries).</strong> Stripe expanded stablecoin-backed card issuing to 65 countries including 27 EU markets, using a single KYC check for both issuing and payouts.</p>
+        <p class="anthropic-p"><strong>Mid-market &amp; emerging-market rails.</strong> firmly (backed by J.P. Morgan Payments and Mastercard) added one-line conversational checkout across 11M merchants (+18% conversion, +23% order value), while Cashfree shipped WebMCP checkout with 4x to 5x annual agent traffic growth.</p>
+        <p class="anthropic-p"><strong>Browser-native vs server-native MCP.</strong> Cashfree's WebMCP runs inside the user's browser session without a separate server relay, showing that MCP is splitting into browser-side and backend patterns depending on merchant size.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">2026 rollout pattern</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Major retailers and card networks moved from lab demos to live production pilots in late 2026, splitting between open MCP gateways and closed assistant apps.</div>
         </div>
       `,
+      pageNum: 11,
+    }),
+
+    renderChapterDivider({
+      chapterNum: 3,
+      title: 'Storefront readiness and shopping benchmarks',
+      bgColor: 'var(--anthropic-sage)',
+      iconType: 'codeBubble',
       pageNum: 12,
     }),
 
     renderContentSpread({
       chapterNum: 3,
-      title: 'Benchmark evaluations and interface fragility',
+      title: 'The AI shopping funnel and retail friction',
       leftHtml: `
-        <p class="anthropic-p"><strong>Academic benchmark evidence.</strong> Across five evaluation suites, CMU WebArena, Stanford VisualWebArena, Columbia ACES, Shopee EComAgentBench, and Tool-Lab MCP, agent accuracy diverges sharply based on interface design.</p>
+        <p class="anthropic-p"><strong>Where shoppers drop off.</strong> BCG (2026) tracked how consumers use AI across the buying process. Nearly all shoppers use AI to discover items (96%) and compare options (80%), but only 24% let it buy and 4% to 11% allow blind auto-buy.</p>
         <div class="anthropic-diagram-card">
-          <div class="anthropic-diagram-title">Task completion accuracy by interface mode</div>
-          <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
-            <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Tool-Lab MCP</text>
-            <rect x="135" y="11" width="225" height="14" rx="3" fill="#334155"/>
-            <text x="367" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">86.8%</text>
+          <div class="anthropic-diagram-title">Consumer AI shopping funnel (BCG 2026)</div>
+          <svg viewBox="0 0 420 124" width="100%" height="124" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Product discovery</text>
+            <rect x="135" y="11" width="235" height="14" rx="3" fill="#18181B"/>
+            <text x="377" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">96%</text>
 
-            <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">CMU WebArena</text>
-            <rect x="135" y="39" width="148" height="14" rx="3" fill="#E2E8F0"/>
-            <text x="290" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">57.2%</text>
+            <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Price &amp; spec compare</text>
+            <rect x="135" y="39" width="196" height="14" rx="3" fill="#3F3F46"/>
+            <text x="338" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">80%</text>
 
-            <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Raw Web Scraping</text>
-            <rect x="135" y="67" width="83" height="14" rx="3" fill="#DFDDD3" stroke="#8C8B85" stroke-width="0.8"/>
-            <text x="225" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">32.1%</text>
+            <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Checkout &amp; buying</text>
+            <rect x="135" y="67" width="59" height="14" rx="3" fill="#71717A"/>
+            <text x="201" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">24%</text>
 
-            <text x="4" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">VisualWebArena</text>
-            <rect x="135" y="95" width="43" height="14" rx="3" fill="#141413"/>
-            <text x="185" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#141413">16.4%</text>
+            <text x="4" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Blind auto-buy</text>
+            <rect x="135" y="95" width="22" height="14" rx="2" fill="#D4D4D8" stroke="#71717A" stroke-width="0.6"/>
+            <text x="164" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">4% - 11%</text>
           </svg>
         </div>
-        <p class="anthropic-p"><strong>Compounding error rates.</strong> A 10-step checkout flow where each step succeeds 92% of the time yields only a 43.4% end-to-end completion rate. Visual scraping introduces layout drift, modal popups, and stale cart state.</p>
-        <p class="anthropic-p"><strong>Structured MCP vs visual browsing.</strong> In Tool-Lab MCP evaluations, agents executing structured tool calls achieved 86.8% task completion, compared to 32.1% for agents relying on raw web scraping.</p>
-        <p class="anthropic-p"><strong>Multimodal screenshot fragility.</strong> VisualWebArena tests show that vision-language models drop to 16.4% accuracy when cookie banners, promotional modals, or sticky chat widgets occlude checkout buttons.</p>
-        <p class="anthropic-p"><strong>Variant selection errors.</strong> Unstructured product pages frequently separate size, color, and regional voltage options across nested dropdowns, causing agents to add incorrect SKUs to carts.</p>
+        <p class="anthropic-p"><strong>Why retail sites break for bots.</strong> Most online stores are built for human eyes, not software. Size pickers, regional shipping calculators, and pop-up discount wheels confuse automated browsers before they reach payment.</p>
+        <p class="anthropic-p"><strong>Missing product feed details.</strong> When a store leaves out exact package counts, warranty length, or return windows in its structured data, AI shopping tools skip the listing and pick a clearer competitor.</p>
+        <p class="anthropic-p"><strong>Firewalls blocking paying bots.</strong> Over 41% of busy retail websites enforce strict rate limits or bot challenges on non-browser traffic, accidentally turning away legitimate shopping assistants.</p>
+        <p class="anthropic-p"><strong>Hidden JavaScript prices.</strong> Roughly 23% of modern stores load prices and stock counts only after heavy browser JavaScript runs, making simple catalog checks blind to what is actually in stock.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'AGENT TASK COMPLETION BENCHMARKS',
-          headers: ['Benchmark Suite', 'Interface Mode', 'Completion Rate', 'Primary Failure Mode'],
+          kicker: 'RETAIL CHECKOUT FRICTION FOR AI BUYERS',
+          headers: ['Storefront Issue', 'Where It Happens', 'Impact on Orders'],
           rows: [
-            ['Tool-Lab MCP', 'Structured tool calls', '86.8%', 'Schema version mismatch'],
-            ['CMU WebArena', 'DOM & accessibility tree', '57.2%', 'Multi-tab state loss'],
-            ['VisualWebArena', 'Multimodal screenshot', '16.4%', 'Pixel & overlay occlusion'],
-            ['Raw Web Scraping', 'Unstructured HTML', '32.1%', 'Dynamic JS & CAPTCHAs'],
+            ['Variant dropdowns', 'Product page', 'Wrong size or color added'],
+            ['Hidden shipping fees', 'Cart & checkout', 'Total exceeds spend cap'],
+            ['Anti-bot CAPTCHAs', 'Payment screen', '28% of browser orders fail'],
+            ['Stale stock counts', 'Inventory check', 'Late order cancellations'],
+            ['No retry key', 'Payment API', 'Risk of double charges'],
           ],
         })}
-        <p class="anthropic-p"><strong>Latency and token cost.</strong> Visual browser agents consume 8x to 15x more inference tokens per transaction than MCP-connected agents because they must repeatedly parse full DOM snapshots and screenshots.</p>
-        <p class="anthropic-p"><strong>Deterministic error recovery.</strong> When an MCP tool call fails, it returns a structured JSON error code (e.g., <code>OUT_OF_STOCK</code>) that the agent handles immediately, whereas a visual agent often loops indefinitely.</p>
-        <p class="anthropic-p"><strong>Engineering implication.</strong> Investing in deterministic APIs is both a reliability requirement and a direct 80%+ reduction in per-order compute cost.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Benchmark Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Moving from visual browser scraping (32.1%) to structured MCP tool calls (86.8%) more than doubles end-to-end checkout reliability.</div>
+        <div class="anthropic-sources">Sources: <a href="https://www.bcg.com">BCG</a> (2026), <a href="https://schema.org">Schema.org</a>, <a href="https://modelcontextprotocol.io">MCP</a>.</div>
+        <p class="anthropic-p"><strong>Why web scraping breaks so often.</strong> Because most merchants lack an official agent API, shopping bots rely on reading visual web pages. Changing layouts, A/B tests, and popup banners easily break fragile page selectors.</p>
+        <p class="anthropic-p"><strong>Why early setup helps.</strong> Stores that publish clean JSON-LD data and an MCP endpoint remove guesswork right away and win higher conversion from software buyers.</p>
+        <p class="anthropic-p"><strong>Huge bandwidth savings.</strong> Sending a tiny 4KB JSON reply through MCP instead of a 2.5MB web page bundle cuts origin data transfer by over 99% per visit.</p>
+        <p class="anthropic-p"><strong>Open gateways vs walled gardens.</strong> Retailers are splitting into two camps. Walmart opened an MCP-based Agent Gateway (beta) with $50, $100, and $200 Agent Profiles for third-party bots, while Amazon kept text ordering inside Alexa for Shopping (400M+ accounts, 8x agentic growth in 2026) and blocked outside agents.</p>
+        <p class="anthropic-p"><strong>Checkout embeds for mid-market stores.</strong> Infrastructure startups like firmly (backed by J.P. Morgan Payments and Mastercard) add conversational checkout with one JavaScript line, reporting 18% conversion lifts and 23% higher order values across 11 million merchants.</p>
+        <div class="anthropic-sources">Sources: <a href="https://www.bcg.com">BCG</a> (2026), <a href="https://schema.org">Schema.org</a>, <a href="https://agenticcommerce.report">The Agentic Commerce Report</a>.</div>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Retail finding</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Shoppers already use AI to research (96%), so fixing cart APIs, stock locks, and payment tokens is what opens up the remaining 72% of checkout demand.</div>
         </div>
       `,
       pageNum: 13,
     }),
 
-    renderChapterDivider({
-      chapterNum: 4,
-      title: 'Security, catalog engineering, and governance',
-      bgColor: 'var(--anthropic-stone)',
-      iconType: 'alert',
-      pageNum: 14,
-    }),
-
     renderContentSpread({
-      chapterNum: 4,
-      title: 'Adversarial security and catalog optimization',
+      chapterNum: 3,
+      title: 'Test scores and why page scraping fails',
       leftHtml: `
-        <p class="anthropic-p"><strong>Bot classification dilemma.</strong> Web Application Firewalls (WAFs) historically blocked all headless traffic. In agentic commerce, blocking verified purchasing agents means turning away high-intent revenue. Merchants must distinguish cryptographic proof-of-agency from malicious scrapers.</p>
-        <p class="anthropic-p"><strong>Indirect prompt injection.</strong> Attackers embed hidden instructions inside product reviews, seller bios, or HTML comments to hijack an agent's context window and redirect settlement to fraudulent accounts.</p>
-        <p class="anthropic-p"><strong>Agentic Commerce Optimization (ACO).</strong> Semrush research highlights ACO as the successor to SEO. Structuring unambiguous SKU attributes, return policies, and shipping SLAs ensures agents select the merchant's offer.</p>
-        <p class="anthropic-p"><strong>Sandboxed data ingestion.</strong> Purchasing agents must treat all third-party merchant descriptions as untrusted data, separating system instructions from retrieved catalog text.</p>
-        <p class="anthropic-p"><strong>Catalog completeness.</strong> Missing dimensions, ambiguous unit pricing, or unparsed shipping rules cause agents to skip a product entirely during automated filtering.</p>
-        <p class="anthropic-p"><strong>Semantic attribute normalization.</strong> Standardizing units (ounces vs milliliters, inches vs centimeters) inside JSON-LD feeds prevents comparison agents from misranking bundle offers.</p>
-        <p class="anthropic-p"><strong>Real-time inventory webhooks.</strong> Publishing stock-level webhooks to partner agent networks eliminates wasted checkout attempts on out-of-stock SKUs.</p>
+        <p class="anthropic-p"><strong>Results from five public tests.</strong> Across CMU WebArena, Stanford VisualWebArena, Columbia ACES, Shopee EComAgentBench, and Tool-Lab MCP, agent success rates swing wildly based on how the store is built.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">Order completion rates by connection type</div>
+          <svg viewBox="0 0 420 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Tool-Lab MCP</text>
+            <rect x="135" y="11" width="225" height="14" rx="3" fill="#18181B"/>
+            <text x="367" y="22" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">86.8%</text>
+
+            <text x="4" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">CMU WebArena</text>
+            <rect x="135" y="39" width="148" height="14" rx="3" fill="#52525B"/>
+            <text x="290" y="50" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">57.2%</text>
+
+            <text x="4" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Raw Web Scraping</text>
+            <rect x="135" y="67" width="83" height="14" rx="3" fill="#A1A1AA"/>
+            <text x="225" y="78" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">32.1%</text>
+
+            <text x="4" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">VisualWebArena</text>
+            <rect x="135" y="95" width="43" height="14" rx="3" fill="#E4E4E7" stroke="#71717A" stroke-width="0.6"/>
+            <text x="185" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#09090B">16.4%</text>
+          </svg>
+        </div>
+        <p class="anthropic-p"><strong>Small errors stack up fast.</strong> In a 10-step checkout where each click works 92% of the time, the full order succeeds only 43.4% of the time. Popups, slow loads, and layout changes multiply those drops.</p>
+        <p class="anthropic-p"><strong>Direct MCP tools vs page scraping.</strong> In Tool-Lab MCP tests, software calling structured MCP tools finished 86.8% of orders, compared to just 32.1% for bots trying to scrape raw web pages.</p>
+        <p class="anthropic-p"><strong>Why screenshot bots struggle.</strong> VisualWebArena tests show vision models drop to 16.4% accuracy whenever cookie banners, discount popups, or chat widgets cover the checkout button.</p>
+        <p class="anthropic-p"><strong>Size and color mistakes.</strong> Messy product pages often scatter size, color, and plug options across nested dropdowns, leading bots to put the wrong item in the cart.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'THREAT VECTORS AND ARCHITECTURAL DEFENSES',
-          headers: ['Threat Vector', 'Attack Mechanism', 'Required Defense'],
+          kicker: 'PUBLIC SOFTWARE BUYING BENCHMARKS',
+          headers: ['Test Suite', 'How It Connects', 'Success Rate', 'Common Failure'],
           rows: [
-            ['Prompt injection', 'Hidden text in product reviews', 'Strict input sanitization & sandboxing'],
-            ['Price manipulation', 'Dynamic cart total tampering', 'Closed Mandate cryptographic hash'],
-            ['Credential replay', 'Intercepted static API keys', 'Ephemeral OAuth + 120s nonce window'],
-            ['Scraper overload', 'Unbounded catalog crawling', 'Signed agent identity + rate tiers'],
+            ['Tool-Lab MCP', 'Structured tool calls', '86.8%', 'Old schema mismatch'],
+            ['CMU WebArena', 'Page code & screen tree', '57.2%', 'Lost state across tabs'],
+            ['VisualWebArena', 'Page screenshots', '16.4%', 'Popups blocking buttons'],
+            ['Raw Web Scraping', 'Plain HTML reading', '32.1%', 'Dynamic JS & CAPTCHAs'],
           ],
         })}
-        <p class="anthropic-p"><strong>Verified merchant badges.</strong> Signing catalog feeds with domain-validated TLS certificates prevents spoofed third-party resellers from undercutting official brand listings.</p>
-        <p class="anthropic-p"><strong>Rate-tier differentiation.</strong> Rather than returning HTTP 403 to all automated traffic, leading CDNs verify signed agent headers and route them to dedicated, cached JSON endpoints.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Security Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Treating third-party catalog text as untrusted data and binding payments to Closed Mandates neutralizes indirect prompt injection.</div>
+        <div class="anthropic-sources">Sources: <a href="https://webarena.dev">CMU WebArena</a>, VisualWebArena, Tool-Lab MCP.</div>
+        <p class="anthropic-p"><strong>Speed and AI compute cost.</strong> Browser-scraping bots burn 8x to 15x more AI tokens per order than MCP tools because they have to read huge page snapshots over and over.</p>
+        <p class="anthropic-p"><strong>Clean error messages.</strong> When an MCP tool hits a problem, it sends a simple code like <code>OUT_OF_STOCK</code> so the bot recovers right away instead of getting stuck in a retry loop.</p>
+        <p class="anthropic-p"><strong>What this means for builders.</strong> Exposing clean APIs makes checkouts more than twice as reliable while cutting AI running costs by over 80%.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Benchmark finding</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Switching from web scraping (32.1%) to structured MCP tools (86.8%) more than doubles successful order completion.</div>
         </div>
       `,
+      pageNum: 14,
+    }),
+
+    renderChapterDivider({
+      chapterNum: 4,
+      title: 'Security, product data, and company rules',
+      bgColor: 'var(--anthropic-stone)',
+      iconType: 'alert',
       pageNum: 15,
     }),
 
     renderContentSpread({
       chapterNum: 4,
-      title: 'Legal governance and enterprise roadmap',
+      title: 'Security risks and clean product data',
       leftHtml: `
-        <p class="anthropic-p"><strong>Electronic agency and contract formation.</strong> Under UCC Article 2 and the Uniform Electronic Transactions Act (UETA), contracts formed by electronic agents are legally binding even when no human reviews the final offer, provided the principal authorized the agent's parameters.</p>
-        <p class="anthropic-p"><strong>Liability allocation.</strong> When an agent executes an erroneous trade or purchase, liability depends on whether the failure stemmed from a merchant's misrepresented feed, a network's mandate breach, or the user's overly broad prompt.</p>
-        <p class="anthropic-p"><strong>Phased enterprise deployment.</strong> Leading organizations execute a 12-month roadmap, starting with Q1 catalog and JSON-LD audits, Q2 WAF agent allowlisting and ACP/MCP endpoints, Q3 tokenized payment rails, and Q4 autonomous replenishment.</p>
-        <p class="anthropic-p"><strong>Dispute resolution logs.</strong> Retaining signed mandate hashes alongside idempotency keys gives legal and compliance teams deterministic proof of authorization during chargeback arbitration.</p>
-        <p class="anthropic-p"><strong>Cross-border tax &amp; customs.</strong> Automated checkout endpoints must calculate VAT, GST, and import duties deterministically before presenting the final Closed Mandate hash for signature.</p>
-        <p class="anthropic-p"><strong>Vendor SLA enforcement.</strong> Enterprise procurement teams embed maximum delivery-window and return-restocking clauses directly into machine-readable supplier contracts.</p>
-        <p class="anthropic-p"><strong>Incident response playbooks.</strong> Security teams should maintain automated circuit breakers that revoke all active agent OAuth tokens within 5 seconds of anomalous spend velocity.</p>
+        <p class="anthropic-p"><strong>Telling good bots from bad bots.</strong> Website firewalls used to block all automated traffic. Now, blocking verified shopping bots means turning away real paying customers. Stores need to let signed buyers in while keeping scrapers out.</p>
+        <p class="anthropic-p"><strong>Hidden prompt traps.</strong> Attackers hide secret commands inside product reviews, seller bios, or HTML comments to trick a shopping assistant into sending money to the wrong account.</p>
+        <p class="anthropic-p"><strong>Optimizing catalogs for AI (ACO).</strong> Semrush reports describe Agentic Commerce Optimization (ACO) as the next step beyond SEO. Clear SKU details, return rules, and shipping times help bots pick your product first.</p>
+        <p class="anthropic-p"><strong>Keep page text separate from commands.</strong> Shopping bots must treat third-party store text as plain untrusted data so a malicious review can never act like a user instruction.</p>
+        <p class="anthropic-p"><strong>Complete product specs.</strong> Missing weights, unclear pack sizes, or vague shipping terms make automated filters skip the item altogether.</p>
+        <p class="anthropic-p"><strong>Standard units and measurements.</strong> Putting clear units (ounces vs milliliters, inches vs centimeters) inside JSON-LD feeds stops comparison tools from misranking bundle deals.</p>
+        <p class="anthropic-p"><strong>Live stock alerts.</strong> Sending instant out-of-stock updates to partner apps stops bots from wasting time on sold-out items.</p>
+        <p class="anthropic-p"><strong>Return &amp; warranty clarity.</strong> Exposing exact return windows, restocking fees, and warranty years in structured fields lets assistants compare true total value instead of just sticker price.</p>
+        <p class="anthropic-p"><strong>Regional &amp; age restrictions.</strong> Automated catalogs must flag age-restricted, hazardous, or region-locked items upfront so buying bots never waste checkout calls on restricted SKUs.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: '12-MONTH ENTERPRISE IMPLEMENTATION ROADMAP',
-          headers: ['Phase', 'Timeline', 'Core Deliverable', 'Success Metric'],
+          kicker: 'COMMON SECURITY RISKS AND HOW TO BLOCK THEM',
+          headers: ['Risk', 'How It Happens', 'Protection Needed'],
           rows: [
-            ['Phase 1', 'Months 1-3', 'JSON-LD & llms.txt audit', '100% SKU schema coverage'],
-            ['Phase 2', 'Months 4-6', 'MCP server & ACP checkout', 'Sub-200ms API latency'],
-            ['Phase 3', 'Months 7-9', 'Visa TAP / Mastercard SPT', 'Zero raw PAN exposure'],
-            ['Phase 4', 'Months 10-12', 'Closed Mandate auto-buy', '99.8% idempotent accuracy'],
+            ['Hidden instructions', 'Text planted in reviews', 'Separate data from commands'],
+            ['Price tampering', 'Cart total changed late', 'Locked Closed Mandate hash'],
+            ['Stolen API keys', 'Reusing leaked credentials', 'Short tokens + 120s expiry'],
+            ['Heavy bot crawls', 'Unlimited page scraping', 'Signed bot IDs + rate limits'],
           ],
         })}
-        <p class="anthropic-p"><strong>Governance ownership.</strong> Enterprises should assign explicit owners for agent skill definitions, evaluation test suites, and spending-limit policies before enabling production checkout.</p>
-        <p class="anthropic-p"><strong>Continuous regression evals.</strong> Every update to a merchant's pricing API or checkout state machine should run against an automated agent test suite to catch breaking schema changes before deployment.</p>
-        <p class="anthropic-p"><strong>Board-level risk reporting.</strong> Quarterly audit reviews should track autonomous order volume, idempotency conflict rates, and chargeback ratios against human-checkout baselines.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Governance Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Electronic agent contracts are legally binding under UETA; auditability and mandate bounds are mandatory compliance controls.</div>
+        <p class="anthropic-p"><strong>Verified seller badges.</strong> Signing product feeds with official domain certificates prevents fake third-party sellers from mimicking real brand listings.</p>
+        <p class="anthropic-p"><strong>Fast lanes for verified bots.</strong> Instead of returning HTTP 403 errors to every bot, modern CDNs check the agent's digital signature and serve cached, lightweight JSON feeds.</p>
+        <p class="anthropic-p"><strong>Signed agent directories.</strong> Visa's Trusted Agent Protocol (TAP) and RFC 9421 HTTP message signatures let merchants verify which AI assistant is calling before granting cart or payment access.</p>
+        <p class="anthropic-p"><strong>Limiting session blast radius.</strong> Binding each shopping session to one merchant, item list, and dollar cap ensures that even a tricked bot cannot spend outside its approved box.</p>
+        <p class="anthropic-p"><strong>Security audit trails.</strong> Storing signed request headers, tool-call inputs, and price hashes gives security teams a clear trail to spot prompt attacks early.</p>
+        <div class="anthropic-sources">Sources: <a href="https://corporate.visa.com/content/dam/VCOM/corporate/services/documents/vca-rise-of-agentic-commerce.pdf">Visa VCA</a>, <a href="https://schema.org">Schema.org</a>, <a href="https://agenticcommerce.report">The Agentic Commerce Report</a>.</div>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Security Rule</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Treating store text as untrusted data and locking payments to signed price quotes blocks hidden prompt attacks.</div>
         </div>
       `,
       pageNum: 16,
     }),
 
-    renderChapterDivider({
-      chapterNum: 5,
-      title: 'Market dynamics, unit economics, and readiness',
-      bgColor: 'var(--anthropic-lavender)',
-      iconType: 'globe',
-      pageNum: 17,
-    }),
-
     renderContentSpread({
-      chapterNum: 5,
-      title: 'Search theory and the two-poles moat',
+      chapterNum: 4,
+      title: 'Legal rules and 12-month company plan',
       leftHtml: `
-        <p class="anthropic-p"><strong>Stigler search theory in machine markets.</strong> Classical economics holds that price dispersion persists because comparing vendors costs human time. When purchasing agents compare 500+ offers in milliseconds, search cost drops toward zero and commodity margins compress.</p>
-        <div class="anthropic-diagram-card">
-          <div class="anthropic-diagram-title">The Two-Poles Distribution Dynamic</div>
-          <svg viewBox="0 0 420 100" width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="16" width="118" height="68" rx="6" fill="#334155" stroke="#141413" stroke-width="1"/>
-            <text x="67" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Pole 1: Aggregators</text>
-            <text x="67" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#E2E8F0">Own user intent &amp; rails</text>
-            <rect x="150" y="26" width="120" height="48" rx="6" fill="#DFDDD3" stroke="#8C8B85" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="210" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#5C5B56">Squeezed Middle</text>
-            <text x="210" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#5C5B56">Generic resellers</text>
-            <rect x="294" y="16" width="118" height="68" rx="6" fill="#E2E8F0" stroke="#141413" stroke-width="1"/>
-            <text x="353" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">Pole 2: Brands</text>
-            <text x="353" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#334155">Own exclusive supply</text>
-          </svg>
-        </div>
-        <p class="anthropic-p"><strong>The two-poles distribution moat.</strong> SAP Emarsys analysis shows that value accrues to two poles, namely distribution aggregators that own the agent interface and proprietary brands that own exclusive, high-trust supply.</p>
-        <p class="anthropic-p"><strong>The vulnerable middle.</strong> Non-differentiated resellers competing solely on generic SKU availability face disintermediation unless they win on fulfillment speed, verified warranty terms, or bundled loyalty economics.</p>
-        <p class="anthropic-p"><strong>Loyalty program integration.</strong> Merchants that expose member-only pricing and points redemption via authenticated MCP tools retain direct customer relationships even when discovery starts in a third-party assistant.</p>
+        <p class="anthropic-p"><strong>Are bot purchases legally binding?</strong> Under UCC Article 2 and the US Uniform Electronic Transactions Act (UETA), deals made by electronic agents count as binding contracts even if no person clicks the final button, as long as the buyer set the rules.</p>
+        <p class="anthropic-p"><strong>Who pays when things go wrong.</strong> Responsibility depends on whether an error came from wrong store data, a broken payment rule, or a careless user instruction.</p>
+        <p class="anthropic-p"><strong>Rolling out over 12 months.</strong> Experienced teams work in quarterly steps: Q1 fixes product feeds and JSON-LD, Q2 sets up firewall rules and ACP/MCP APIs, Q3 adds payment tokens, and Q4 enables auto-reordering.</p>
+        <p class="anthropic-p"><strong>Saving proof for disputes.</strong> Keeping signed approval hashes next to retry keys gives legal and finance teams solid proof during chargeback reviews.</p>
+        <p class="anthropic-p"><strong>Exact taxes and import fees.</strong> Checkout APIs must figure out VAT, GST, and customs duties upfront before locking the final price quote.</p>
+        <p class="anthropic-p"><strong>Clear supplier delivery rules.</strong> Business buyers write delivery deadlines and restocking fee terms directly into machine-readable vendor agreements.</p>
+        <p class="anthropic-p"><strong>Emergency kill switches.</strong> Security teams need automated circuit breakers that cancel active bot tokens within 5 seconds if spending spikes unexpectedly.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'COMPETITIVE POSITIONING IN AGENTIC MARKETS',
-          headers: ['Market Position', 'Defensibility', 'Primary Value Lever'],
+          kicker: '12-MONTH COMPANY ROLLOUT PLAN',
+          headers: ['Phase', 'Timeline', 'Main Work', 'Goal to Hit'],
           rows: [
-            ['Agent Aggregators', 'High (Demand)', 'Default user intent & payment rail'],
-            ['Proprietary Brands', 'High (Supply)', 'Exclusive SKUs & direct warranties'],
-            ['Commodity Resellers', 'Low (Squeezed)', 'Fulfillment SLAs & unit cost'],
-            ['Infrastructure Rails', 'High (Protocol)', 'Tokenization & idempotent clearing'],
+            ['Phase 1', 'Months 1-3', 'JSON-LD & llms.txt audit', '100% SKU feed coverage'],
+            ['Phase 2', 'Months 4-6', 'MCP server & ACP checkout', 'Under 200ms API speed'],
+            ['Phase 3', 'Months 7-9', 'Visa TAP / Mastercard SPT', 'Zero raw card numbers'],
+            ['Phase 4', 'Months 10-12', 'Spend-capped auto-buy', '99.8% retry accuracy'],
           ],
         })}
-        <p class="anthropic-p"><strong>Ad-supported discovery vs organic ranking.</strong> As agent interfaces replace traditional search result pages, paid placement shifts from visual banner ads to sponsored tool-call priority and verified fulfillment SLAs.</p>
-        <p class="anthropic-p"><strong>Data network effects.</strong> Aggregators that observe millions of successful agent checkouts refine vendor reliability scores, routing future orders away from merchants with high cancellation rates.</p>
-        <p class="anthropic-p"><strong>Closing strategic lesson.</strong> Brands must treat machine-readable trust signals as core distribution assets rather than optional marketing metadata.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Market Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Zero-cost machine search eliminates undifferentiated middlemen; defensibility requires owning either the agent interface or exclusive supply.</div>
+        <p class="anthropic-p"><strong>Assign clear owners.</strong> Companies should name specific team leads to manage agent tool definitions, automated tests, and spend-limit policies before going live.</p>
+        <p class="anthropic-p"><strong>Test every pricing change.</strong> Every update to pricing rules or cart steps should run through automated checkout tests before release so bots do not break in production.</p>
+        <p class="anthropic-p"><strong>Regular executive reviews.</strong> Quarterly audits should compare automated order volume, retry conflicts, and chargeback rates against normal human checkouts.</p>
+        <p class="anthropic-p"><strong>Vendor &amp; partner contracts.</strong> Legal teams should update merchant-of-record agreements to state clearly who handles refunds, damaged goods, and tax filings when an order starts inside a third-party assistant.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Legal Rule</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Electronic agent orders are legally binding under UETA; saved approval logs and spend caps are essential protections.</div>
         </div>
       `,
+      pageNum: 17,
+    }),
+
+    renderChapterDivider({
+      chapterNum: 5,
+      title: 'Competition, order costs, and team checklist',
+      bgColor: 'var(--anthropic-mist)',
+      iconType: 'globe',
       pageNum: 18,
     }),
 
     renderContentSpread({
       chapterNum: 5,
-      title: 'Unit economics and conversion lift',
+      title: 'How competition changes when bots shop',
       leftHtml: `
-        <p class="anthropic-p"><strong>Cost per autonomous order.</strong> Serving full HTML/JS storefronts to visual scraping bots costs merchants CDN bandwidth and origin compute while yielding 32.1% completion. Switching to a 4KB MCP endpoint cuts origin payload by 99% and lifts completion to 86.8%.</p>
+        <p class="anthropic-p"><strong>Price shopping at zero effort.</strong> Economics research shows price gaps exist mostly because comparing stores takes human time. When software compares 500+ offers in milliseconds, generic markups shrink quickly.</p>
         <div class="anthropic-diagram-card">
-          <div class="anthropic-diagram-title">Origin payload &amp; inference efficiency</div>
-          <svg viewBox="0 0 420 96" width="100%" height="96" xmlns="http://www.w3.org/2000/svg">
-            <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Visual Scraping</text>
-            <rect x="135" y="13" width="230" height="15" rx="3" fill="#DFDDD3" stroke="#8C8B85" stroke-width="0.8"/>
-            <text x="372" y="24" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">2.5 MB</text>
-
-            <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#141413">Structured MCP</text>
-            <rect x="135" y="45" width="4" height="15" rx="1.5" fill="#334155"/>
-            <text x="146" y="56" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#141413">~4 KB (-99%)</text>
-
-            <text x="4" y="84" font-family="Inter, sans-serif" font-size="8" fill="#5C5B56">Structured JSON tool calls eliminate DOM hydration and screenshot parsing overhead.</text>
+          <div class="anthropic-diagram-title">Where market power concentrates</div>
+          <svg viewBox="0 0 420 100" width="100%" height="100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="16" width="118" height="68" rx="6" fill="#18181B" stroke="#09090B" stroke-width="1"/>
+            <text x="67" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">1. Buying Apps</text>
+            <text x="67" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#E4E4E7">Own user habits &amp; pay rails</text>
+            <rect x="150" y="26" width="120" height="48" rx="6" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="210" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#71717A">Squeezed Middle</text>
+            <text x="210" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#71717A">Generic resellers</text>
+            <rect x="294" y="16" width="118" height="68" rx="6" fill="#E4E4E7" stroke="#09090B" stroke-width="1"/>
+            <text x="353" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#09090B">2. Direct Brands</text>
+            <text x="353" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" fill="#3F3F46">Own unique products</text>
           </svg>
         </div>
-        <p class="anthropic-p"><strong>Token efficiency for buyers.</strong> Agent platforms save 8x to 15x in LLM inference tokens per transaction when calling structured JSON tools rather than parsing screenshots.</p>
-        <p class="anthropic-p"><strong>Reduced cart abandonment.</strong> Deterministic tax, shipping, and inventory locks eliminate surprise fees at checkout, the leading cause of both human and agent session drops.</p>
-        <p class="anthropic-p"><strong>Chargeback reduction.</strong> Cryptographically signed Closed Mandates and network tokens reduce friendly-fraud disputes and manual compliance review overhead.</p>
-        <p class="anthropic-p"><strong>Inventory reservation accuracy.</strong> Real-time stock locks via MCP prevent race conditions where multiple agents attempt to purchase the last unit of a high-demand SKU at the same time.</p>
-        <p class="anthropic-p"><strong>Multi-currency settlement.</strong> Programmatic FX quoting inside ACP and AP2 eliminates hidden cross-border conversion markups that otherwise trigger spend-cap rejections.</p>
+        <p class="anthropic-p"><strong>Value gathers at two ends.</strong> SAP Emarsys analysis shows power moves to two groups, namely AI shopping apps that hold customer habits and original brands that control unique, trusted supply.</p>
+        <p class="anthropic-p"><strong>The middle gets squeezed.</strong> Generic resellers selling the same items as everyone else risk losing out unless they win on delivery speed, solid warranties, or member pricing.</p>
+        <p class="anthropic-p"><strong>Keeping loyalty perks working.</strong> Stores that let verified bots check member discounts and points via MCP tools protect direct customer relationships even when discovery begins in a third-party app.</p>
+        <p class="anthropic-p"><strong>Bundled service &amp; warranty value.</strong> When unit prices match across sellers, agents rank merchants higher if they expose fast delivery windows, free returns, and clear warranty coverage in structured fields.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'UNIT ECONOMICS: VISUAL SCRAPING VS STRUCTURED MCP',
-          headers: ['Operational Metric', 'Visual Scraping', 'Structured MCP / ACP'],
+          kicker: 'WHO WINS AND WHO GETS SQUEEZED',
+          headers: ['Company Type', 'Pricing Power', 'Main Advantage'],
           rows: [
-            ['Payload per checkout', '2.5 MB+ HTML/JS', '~4 KB JSON'],
-            ['Task completion rate', '32.1%', '86.8%'],
-            ['Inference token cost', '8x - 15x baseline', '1x baseline'],
-            ['Duplicate order risk', 'High (retry loops)', '0.2% (RFC 7231)'],
+            ['AI Shopping Apps', 'High (Demand)', 'Default shopper habits & checkout'],
+            ['Direct Brands', 'High (Supply)', 'Exclusive SKUs & brand warranties'],
+            ['Generic Resellers', 'Low (Squeezed)', 'Fast delivery & lowest unit cost'],
+            ['Payment Networks', 'High (Plumbing)', 'Card tokens & safe retries'],
           ],
         })}
-        <p class="anthropic-p"><strong>ROI payback window.</strong> Mid-market and enterprise merchants deploying JSON-LD feeds and ACP/MCP endpoints typically recover integration engineering costs within two quarters through higher conversion and lower origin load.</p>
-        <p class="anthropic-p"><strong>CDN and WAF cost avoidance.</strong> Routing verified purchasing agents to lightweight edge-cached JSON endpoints prevents bot traffic spikes from degrading human storefront latency during peak retail events.</p>
-        <p class="anthropic-p"><strong>Support ticket deflection.</strong> Structured order-status and return-label endpoints let buyer agents resolve post-purchase inquiries autonomously, cutting human customer-service volume.</p>
-        <p class="anthropic-p"><strong>Long-tail SKU discovery.</strong> Clean semantic attributes surface niche, high-margin catalog items that human shoppers rarely find through traditional keyword search.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Economic Invariant</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP interfaces at the same time cut origin bandwidth by 99% and more than double autonomous checkout conversion.</div>
+        <p class="anthropic-p"><strong>Paid placement in chat.</strong> As chat assistants replace ten blue links, paid placement relies less on banner ads and more on fast API replies and dependable on-time delivery records.</p>
+        <p class="anthropic-p"><strong>Reliability scores decide winners.</strong> Shopping platforms that track millions of orders learn which stores cancel items late, steering future bots toward more reliable merchants.</p>
+        <p class="anthropic-p"><strong>Horizontal vs vertical agents.</strong> Accenture FY26 separates broad horizontal assistants from specialist vertical agents in travel, beauty, and finance, noting that 25% of executives expect AI agents to become their main content audience ahead of search engines.</p>
+        <div class="anthropic-sources">Sources: <a href="https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Accenture-Agentic-Commerce-FY26-Unmissable-Report.pdf">Accenture FY26</a>, <a href="https://corporate.visa.com/content/dam/VCOM/corporate/services/documents/vca-rise-of-agentic-commerce.pdf">Visa VCA</a>, <a href="https://agenticcommerce.report">The Agentic Commerce Report</a>.</div>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Market effect</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Instant comparison squeezes look-alike resellers; lasting strength comes from owning the buyer interface or unique supply.</div>
         </div>
       `,
       pageNum: 19,
@@ -563,41 +572,89 @@ export async function generateReport() {
 
     renderContentSpread({
       chapterNum: 5,
-      title: 'Executive readiness checklist',
+      title: 'Order costs, bandwidth, and conversion lift',
       leftHtml: `
-        <p class="anthropic-p"><strong>From strategy to execution.</strong> Preparing an enterprise for autonomous buyers requires coordinated action across engineering, security, legal, and merchandising teams.</p>
-        <p class="anthropic-p"><strong>1. Catalog &amp; Schema Audit.</strong> Verify 100% Schema.org JSON-LD coverage for price, stock, shipping, and return policies, and publish an <code>llms.txt</code> navigation manifest.</p>
-        <p class="anthropic-p"><strong>2. Protocol &amp; Endpoint Deployment.</strong> Expose an authenticated MCP server and Stripe ACP-compatible checkout state machine with mandatory RFC 7231 idempotency keys.</p>
-        <p class="anthropic-p"><strong>3. Identity &amp; Payment Tokenization.</strong> Replace static API keys with ephemeral OAuth machine tokens and integrate Visa TAP or Mastercard SPT network rails.</p>
-        <p class="anthropic-p"><strong>4. WAF &amp; Bot Classification.</strong> Configure edge firewalls to allowlist cryptographically signed purchasing agents while rate-limiting unverified scrapers.</p>
-        <p class="anthropic-p"><strong>5. Automated Regression Evals.</strong> Run continuous agent checkout tests against staging APIs before shipping any pricing, tax, or cart schema updates.</p>
-        <p class="anthropic-p"><strong>6. Real-Time Inventory Locks.</strong> Enforce deterministic 120-second SKU reservations during checkout state transitions to prevent overselling under concurrent agent demand.</p>
-        <p class="anthropic-p"><strong>7. Dynamic Quote Hashing.</strong> Bind shipping, tax, and FX quotes into the Closed Mandate hash so agents never experience post-authorization price drift.</p>
-        <p class="anthropic-p"><strong>8. Edge Caching for Bots.</strong> Serve lightweight 4KB JSON catalog responses from CDN edge nodes to cut origin compute load by 99% during peak crawl windows.</p>
-        <p class="anthropic-p"><strong>9. Spend-Cap Circuit Breakers.</strong> Deploy automated velocity monitors that revoke ephemeral agent tokens within 5 seconds of anomalous transaction volume.</p>
+        <p class="anthropic-p"><strong>Cost per automated order.</strong> Serving full HTML and JavaScript storefronts to visual scraping bots burns server power while converting only 32.1% of tasks. Switching to a 4KB MCP endpoint cuts data size by 99% and raises completion to 86.8%.</p>
+        <div class="anthropic-diagram-card">
+          <div class="anthropic-diagram-title">Data sent &amp; AI compute saved per order</div>
+          <svg viewBox="0 0 420 96" width="100%" height="96" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="24" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Web Scraping</text>
+            <rect x="135" y="13" width="230" height="15" rx="3" fill="#E4E4E7" stroke="#71717A" stroke-width="0.6"/>
+            <text x="372" y="24" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#09090B">2.5 MB</text>
+
+            <text x="4" y="56" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#09090B">Structured MCP</text>
+            <rect x="135" y="45" width="4" height="15" rx="1.5" fill="#18181B"/>
+            <text x="146" y="56" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#09090B">~4 KB (-99%)</text>
+
+            <text x="4" y="84" font-family="Inter, sans-serif" font-size="8" fill="#71717A">Direct JSON calls skip heavy web page rendering and screenshot parsing.</text>
+          </svg>
+        </div>
+        <p class="anthropic-p"><strong>Lower AI bills for buyer apps.</strong> Assistant makers save 8x to 15x in AI token costs per order when calling simple JSON tools instead of reading page screenshots.</p>
+        <p class="anthropic-p"><strong>Fewer abandoned carts.</strong> Upfront tax, shipping, and stock holds remove surprise fees at the last step, which is the top reason both humans and bots quit checkout.</p>
+        <p class="anthropic-p"><strong>Fewer friendly-fraud disputes.</strong> Signed order approvals and network payment tokens cut bogus chargebacks and manual review time.</p>
+        <p class="anthropic-p"><strong>Accurate stock holds.</strong> Real-time inventory reservations over MCP prevent two bots from buying the last unit of a popular item at the same second.</p>
+        <p class="anthropic-p"><strong>Clean cross-border pricing.</strong> Built-in currency quotes inside ACP and AP2 stop hidden conversion markups from tripping a user's spend limit.</p>
       `,
       rightHtml: `
         ${renderTable({
-          kicker: 'BOARDROOM READINESS SCORECARD',
-          headers: ['Function', 'Immediate Priority', 'Verification Standard'],
+          kicker: 'ORDER COST: WEB SCRAPING VS STRUCTURED MCP',
+          headers: ['Metric', 'Web Scraping', 'Structured MCP / ACP'],
           rows: [
-            ['Engineering', 'Deploy MCP & ACP endpoints', '85%+ automated eval pass rate'],
-            ['Security / WAF', 'Allowlist signed agent IDs', 'Zero raw PAN / static keys'],
-            ['Merchandising', 'Complete JSON-LD attributes', '100% SKU feed accuracy'],
-            ['Legal / Risk', 'Archive Closed Mandate logs', 'UETA audit trail compliance'],
+            ['Data per checkout', '2.5 MB+ HTML/JS', '~4 KB JSON'],
+            ['Task completion rate', '32.1%', '86.8%'],
+            ['AI token cost', '8x - 15x baseline', '1x baseline'],
+            ['Double-order risk', 'High (retry loops)', '0.2% (RFC 7231)'],
           ],
         })}
-        <p class="anthropic-p"><strong>6. Legal &amp; UETA Audit Archiving.</strong> Retain signed mandate hashes, spend caps, and idempotency receipts for every autonomous transaction to support chargeback arbitration.</p>
-        <p class="anthropic-p"><strong>Closing synthesis.</strong> Agentic commerce is no longer an experimental chatbot feature. It is a structural upgrade to how software discovers, negotiates, and settles value across the open web.</p>
-        <p class="anthropic-p"><strong>Immediate 30-day action.</strong> Engineering and merchandising leads should run a baseline crawl of their own domain using public HTTP clients to verify JSON-LD completeness, robots.txt permissions, and checkout API latency.</p>
-        <p class="anthropic-p"><strong>Long-term competitive advantage.</strong> Early adopters that expose clean MCP tools and tokenized payment rails capture high-intent machine demand at a fraction of traditional customer acquisition cost.</p>
-        <p class="anthropic-p"><strong>Cross-functional ownership.</strong> Assign a single executive sponsor across engineering, security, and merchandising to track autonomous conversion and idempotency metrics weekly.</p>
-        <div style="background: var(--anthropic-ivory); border-left: 3px solid var(--anthropic-terracotta); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 4px;">
-          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Final Mandate</div>
-          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Organizations that build deterministic, cryptographically verifiable machine interfaces today will own the default distribution rails of 2030.</div>
+        <p class="anthropic-p"><strong>How fast it pays back.</strong> Mid-size and large stores that add JSON-LD feeds and ACP/MCP endpoints usually earn back engineering costs within two quarters through higher conversion and lighter server load.</p>
+        <p class="anthropic-p"><strong>Lower CDN and firewall load.</strong> Sending verified bots to cached 4KB JSON endpoints keeps sudden bot traffic spikes from slowing down the site for human shoppers during big sales.</p>
+        <p class="anthropic-p"><strong>Fewer support tickets.</strong> Machine-readable order status and return-label APIs let buyer apps answer post-order questions on their own, taking load off human support teams.</p>
+        <p class="anthropic-p"><strong>Selling niche catalog items.</strong> Complete product specs help bots find profitable, specialized SKUs that human shoppers miss in normal keyword search.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Cost effect</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Structured MCP endpoints cut data transfer by 99% while more than doubling automated checkout success.</div>
         </div>
       `,
       pageNum: 20,
+    }),
+
+    renderContentSpread({
+      chapterNum: 5,
+      title: 'Team readiness checklist',
+      leftHtml: `
+        <p class="anthropic-p"><strong>Shared team work.</strong> Getting a company ready for software buyers takes engineering, security, legal, and merchandising teams working off one shared checklist.</p>
+        <p class="anthropic-p"><strong>1. Product Feed Check.</strong> Make sure 100% of items include Schema.org JSON-LD price, stock, shipping, and return fields, and publish an <code>llms.txt</code> guide.</p>
+        <p class="anthropic-p"><strong>2. Checkout API Setup.</strong> Launch an authenticated MCP server and Stripe ACP-style checkout flow with mandatory RFC 7231 retry keys.</p>
+        <p class="anthropic-p"><strong>3. Tokenized Login &amp; Pay.</strong> Replace permanent API keys with short-lived OAuth tokens and turn on Visa TAP or Mastercard SPT payment rails.</p>
+        <p class="anthropic-p"><strong>4. Smart Firewall Rules.</strong> Update edge firewalls to welcome cryptographically signed buyer bots while slowing down unverified scrapers.</p>
+        <p class="anthropic-p"><strong>5. Automated Checkout Tests.</strong> Run test bots against staging APIs before releasing any price, tax, or cart code updates.</p>
+        <p class="anthropic-p"><strong>6. Short Stock Holds.</strong> Lock inventory for 120 seconds during active checkout steps so concurrent bots never oversell scarce items.</p>
+        <p class="anthropic-p"><strong>7. Locked Price Quotes.</strong> Include shipping, tax, and currency quotes inside the signed order hash so totals stay fixed through payment.</p>
+        <p class="anthropic-p"><strong>8. Edge Caching for Bots.</strong> Serve fast 4KB JSON product replies from CDN edges to cut main server traffic by 99% during busy sales.</p>
+        <p class="anthropic-p"><strong>9. Spend-Limit Kill Switches.</strong> Set automated alerts that cancel bot tokens within 5 seconds if spending moves abnormally fast.</p>
+      `,
+      rightHtml: `
+        ${renderTable({
+          kicker: 'TEAM READINESS SCORECARD',
+          headers: ['Team', 'First Priority', 'Target Standard'],
+          rows: [
+            ['Engineering', 'Launch MCP & ACP APIs', '85%+ checkout test pass'],
+            ['Security / WAF', 'Allow signed agent IDs', 'Zero raw card numbers'],
+            ['Merchandising', 'Fill JSON-LD attributes', '100% accurate SKU feed'],
+            ['Legal / Risk', 'Save signed order logs', 'Full UETA audit trail'],
+          ],
+        })}
+        <p class="anthropic-p"><strong>10. Save Legal Order Records.</strong> Archive signed approval hashes, spend caps, and retry receipts for every bot order so chargebacks are easy to settle.</p>
+        <p class="anthropic-p"><strong>Where things stand.</strong> Software shopping is no longer a side demo inside a chat window. It is becoming a standard way products are found, compared, and paid for online.</p>
+        <p class="anthropic-p"><strong>What to do in the next 30 days.</strong> Engineering and catalog leads should crawl their own public domain using basic HTTP requests to inspect JSON-LD coverage, <code>robots.txt</code> rules, and checkout API response times.</p>
+        <p class="anthropic-p"><strong>Lower ad spend.</strong> Stores that publish clean MCP tools and tokenized payments today win high-intent software buyers at much lower marketing cost.</p>
+        <p class="anthropic-p"><strong>One shared owner.</strong> Pick one executive sponsor across engineering, security, and merchandising to review bot conversion and retry safety every week.</p>
+        <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+          <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">2030 outlook</div>
+          <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Companies that build clean, verifiable APIs and payment rules today will be the easiest stores for software buyers to choose in 2030.</div>
+        </div>
+      `,
+      pageNum: 21,
     }),
   ];
 
@@ -608,7 +665,7 @@ export async function generateReport() {
     generatePreviews: true,
     previewDir: path.resolve(__dirname, 'previews'),
   });
-  console.log('✓ Generated 20-page Anthropic-style mini-book:', outputPath);
+  console.log('✓ Generated 20-page Notion-styled report:', outputPath);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,23 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
 
 :root {
-  /* Anthropic / Claude Palette */
-  --anthropic-terracotta: #334155;
-  --anthropic-terracotta-soft: #E2E8F0;
+  /* Notion Monochrome Palette */
+  --anthropic-terracotta: #18181B;
+  --anthropic-terracotta-soft: #F4F4F5;
   --anthropic-paper: #FFFFFF;
-  --anthropic-ivory: #F5F4EF;
-  --anthropic-sand: #DFDDD3;
-  --anthropic-ink: #141413;
-  --anthropic-ink-muted: #5C5B56;
-  --anthropic-border: #8C8B85;
-  --anthropic-border-light: #D5D4CC;
+  --anthropic-ivory: #FAFAF9;
+  --anthropic-sand: #F4F4F5;
+  --anthropic-ink: #09090B;
+  --anthropic-ink-muted: #71717A;
+  --anthropic-border: #D4D4D8;
+  --anthropic-border-light: #E4E4E7;
 
-  /* Chapter Divider Pastels */
+  /* Chapter Divider Editorial Colors */
   --anthropic-lavender: #CFCDE0;
   --anthropic-periwinkle: #9592C4;
   --anthropic-sage: #BCCBC4;
   --anthropic-teal-sage: #6A9D8C;
   --anthropic-stone: #C8C5B8;
+  --anthropic-mist: #CBD5E1;
 
   /* Typography */
   --font-serif: 'Newsreader', Georgia, serif;
@@ -43,6 +44,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--anthropic-border);
+  text-underline-offset: 2px;
+}
+
+.anthropic-sources {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  line-height: 1.4;
+  color: var(--anthropic-ink-muted);
+  margin-top: 2px;
+}
+
 .anthropic-page {
   width: 11in;
   height: 8.5in;
@@ -51,7 +67,7 @@ body {
   page-break-after: always;
   display: flex;
   flex-direction: column;
-  padding: 0.6in 0.75in 0.6in 0.75in;
+  padding: 0.72in 0.75in 0.6in 0.75in;
   background: var(--anthropic-paper);
 }
 
@@ -130,7 +146,7 @@ body {
   font-family: var(--font-serif);
   font-size: 11.2px;
   line-height: 1.58;
-  color: var(--anthropic-ink);
+  color: #27272A;
   text-align: left;
 }
 
@@ -141,7 +157,7 @@ body {
 /* 3. Chapter Divider */
 .anthropic-divider {
   justify-content: space-between;
-  padding: 0.6in 0.75in 0.6in 0.75in;
+  padding: 0.72in 0.75in 0.6in 0.75in;
 }
 
 .anthropic-divider-art {
@@ -218,7 +234,7 @@ body {
   font-family: var(--font-serif);
   font-size: 10.6px;
   line-height: 1.55;
-  color: var(--anthropic-ink);
+  color: #27272A;
   text-align: left;
 }
 

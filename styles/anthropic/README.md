@@ -1,32 +1,28 @@
-# Anthropic Style Consulting Report Theme
+# Anthropic + Notion Hybrid Editorial Design System
 
-A publication-grade executive report design system modeled directly on Anthropic's editorial report aesthetic (`11in × 8.5in` US Letter Landscape).
+A 20+ page landscape mini-book and executive research report system combining Anthropic-style editorial typography (`Newsreader` + `Inter`) and pastel chapter dividers with Notion's monochrome body palette.
 
-## Design Architecture
+## Design Rules
 
-- **Geometry**: US Letter Landscape (`11in × 8.5in` / `792pt × 612pt`)
+- **Geometry**: US Letter Landscape (`11in × 8.5in`), two-column editorial grid (`.anthropic-two-col`).
 - **Typography**:
-  - Display & Body Copy: `Newsreader` (Editorial Serif)
-  - Subheadings, Chapter Pills, TOC & Tables: `Inter` (Clean Sans-Serif)
-- **Color Palette**:
-  - Terracotta Cover & Primary Accent: `#D97757`
-  - Soft Terracotta: `#E4C2B3`
-  - Warm Ivory Container Fill: `#F5F4EF`
-  - Sand Table Header Fill: `#DFDDD3`
-  - Primary Ink: `#141413`
-  - Chapter Divider Pastels: Lavender (`#CFCDE0`), Periwinkle (`#9592C4`), Sage (`#BCCBC4`), Teal-Sage (`#6A9D8C`), Warm Stone (`#C8C5B8`)
-- **Signature Elements**:
-  - Full-bleed terracotta cover with starburst mark
-  - Pastel chapter dividers with organic hand-drawn `{ ... }` bracket illustrations
-  - Pill-shaped `Chapter N` badges (`1px solid #141413; border-radius: 999px;`)
-  - Rounded-corner tables (`border-radius: 8px`) with sand headers
+  - `Newsreader` (serif) for cover title, chapter titles, spread headlines, and body prose.
+  - `Inter` (sans-serif) for subtitles, pill badges, table headers/cells, diagram labels, and `Sources:` citations.
+- **Color System**:
+  - **Body Spreads (Notion Monochrome)**: `#FFFFFF` paper, `#FAFAF9` card fill, `#F4F4F5` table headers, `#09090B` primary ink, `#27272A` body prose, `#71717A` muted text, `#D4D4D8` / `#E4E4E7` borders.
+  - **Chapter Dividers (Editorial Pastels)**: Lavender (`#CFCDE0`), Periwinkle (`#9592C4`), Sage (`#BCCBC4`), Warm Stone (`#C8C5B8`), Slate Mist (`#CBD5E1`).
+- **Layout & Components**:
+  - **Cover**: Clean `#FFFFFF` background with `96px` Newsreader title, `24px` Inter subtitle, and `Hashtag Web3` brand footer.
+  - **Foreword**: Balanced 2-column prose ending with author sign-off (`authorName`, `authorTitle`).
+  - **Chapter Dividers**: `Chapter N` pill and title at top-left; `{ ... }` illustration at bottom-right.
+  - **Callout Cards**: Flat `1px` bordered rounded cards (`border-radius: 8px`) — never use a thick `border-left` accent stripe.
+  - **Citations**: Subtle underlined `Sources:` links beneath data tables (`.anthropic-sources`).
+- **Prose Rules (`veda.ng/noslop.md`)**:
+  - Plain, direct English with specific names, numbers, and mechanisms.
+  - Zero AI clichés (`shift`, `unlock`, `journey`, `ecosystem`, `From X to Y`, `Bottom Line`, `Key Takeaway`, `* Invariant`, `Final Mandate`) and zero em/en dashes (`—`, `–`).
 
 ## Usage
 
 ```bash
-# Scaffold a new Anthropic-style report
-npm run new:anthropic "My Report Topic"
-
-# Build the sample Anthropic-style report
 npm run build:anthropic
 ```
