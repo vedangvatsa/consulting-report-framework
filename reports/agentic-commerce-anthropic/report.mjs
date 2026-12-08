@@ -254,6 +254,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>No permanent card access.</strong> Keeping full credit card numbers out of agent memory ensures that even if a bot crashes or gets hacked, it cannot drain the buyer's account.</p>
         <p class="anthropic-p"><strong>Phone passkey locking.</strong> Digital wallets tie temporary bot tokens to the user's FIDO2 device lock, stopping stolen credentials from working on another machine.</p>
         <p class="anthropic-p"><strong>All-or-nothing multi-store carts.</strong> Split-capture tools cancel the entire batch cleanly if one merchant runs out of stock, preventing awkward partial shipments.</p>
+        <p class="anthropic-p"><strong>Per-merchant spend caps.</strong> Issuers can lock a token to one merchant category code (MCC) and one order total, blocking any extra add-on charges after checkout starts.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -425,6 +426,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Speed and AI compute cost.</strong> Browser-scraping bots burn 8x to 15x more AI tokens per order than MCP tools because they have to read huge page snapshots over and over.</p>
         <p class="anthropic-p"><strong>Clean error messages.</strong> When an MCP tool hits a problem, it sends a simple code like <code>OUT_OF_STOCK</code> so the bot recovers right away instead of getting stuck in a retry loop.</p>
         <p class="anthropic-p"><strong>What this means for builders.</strong> Exposing clean APIs makes checkouts more than twice as reliable while cutting AI running costs by over 80%.</p>
+        <p class="anthropic-p"><strong>Handling promo codes &amp; gift cards.</strong> Structured cart endpoints let bots apply discount codes in one deterministic call instead of guessing which text box accepts a coupon.</p>
         <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Benchmark finding</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Switching from web scraping (32.1%) to structured MCP tools (86.8%) more than doubles successful order completion.</div>
@@ -491,6 +493,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Exact taxes and import fees.</strong> Checkout APIs must figure out VAT, GST, and customs duties upfront before locking the final price quote.</p>
         <p class="anthropic-p"><strong>Clear supplier delivery rules.</strong> Business buyers write delivery deadlines and restocking fee terms directly into machine-readable vendor agreements.</p>
         <p class="anthropic-p"><strong>Emergency kill switches.</strong> Security teams need automated circuit breakers that cancel active bot tokens within 5 seconds if spending spikes unexpectedly.</p>
+        <p class="anthropic-p"><strong>Receipt &amp; tax archiving.</strong> Finance teams should store itemized order JSON, tax rates, and currency conversion receipts for at least seven years to match standard audit rules.</p>
       `,
       rightHtml: `
         ${renderTable({
@@ -507,6 +510,7 @@ export async function generateReport() {
         <p class="anthropic-p"><strong>Test every pricing change.</strong> Every update to pricing rules or cart steps should run through automated checkout tests before release so bots do not break in production.</p>
         <p class="anthropic-p"><strong>Regular executive reviews.</strong> Quarterly audits should compare automated order volume, retry conflicts, and chargeback rates against normal human checkouts.</p>
         <p class="anthropic-p"><strong>Vendor &amp; partner contracts.</strong> Legal teams should update merchant-of-record agreements to state clearly who handles refunds, damaged goods, and tax filings when an order starts inside a third-party assistant.</p>
+        <p class="anthropic-p"><strong>Customer support handoffs.</strong> Automated checkout flows should always include a direct link to human support so buyers can resolve damaged deliveries without fighting a chatbot.</p>
         <div style="background: var(--anthropic-ivory); border: 1px solid var(--anthropic-border-light); padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
           <div style="font-family: var(--font-sans); font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--anthropic-ink); margin-bottom: 3px;">Legal Rule</div>
           <div style="font-family: var(--font-serif); font-size: 9.8px; line-height: 1.45; color: var(--anthropic-ink);">Electronic agent orders are legally binding under UETA; saved approval logs and spend caps are essential protections.</div>
