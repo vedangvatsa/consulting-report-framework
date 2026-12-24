@@ -124,13 +124,13 @@ mark,
 .c-running-title {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--c-ink-muted);
 }
 
 .c-page-fraction {
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--c-ink-muted);
   font-variant-numeric: tabular-nums;
@@ -141,7 +141,7 @@ mark,
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--c-ink-muted);
   margin-top: 10px;
   flex-shrink: 0;
@@ -213,19 +213,19 @@ mark,
 
 .c-toc-row {
   display: grid;
-  grid-template-columns: 22px 1fr 22px;
+  grid-template-columns: 24px 1fr 24px;
   align-items: baseline;
-  padding: 4.5px 0;
+  padding: 6.5px 0;
   border-bottom: 1px solid var(--c-rule-light);
   font-family: var(--font-serif);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--c-ink-body);
 }
 
 .c-toc-row .c-toc-num,
 .c-toc-row .c-toc-pg {
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--c-ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -254,7 +254,7 @@ mark,
 
 .c-h1-num {
   font-family: var(--font-serif);
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 400;
   line-height: 1;
   color: var(--c-ink);
@@ -262,7 +262,7 @@ mark,
 
 .c-h1 {
   font-family: var(--font-serif);
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -271,7 +271,7 @@ mark,
 
 .c-h2 {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.25;
   color: var(--c-ink);
@@ -281,10 +281,10 @@ mark,
 
 .c-p {
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 14.8px;
   line-height: 1.48;
   color: var(--c-ink-body);
-  margin-bottom: 10px;
+  margin-bottom: 11px;
   text-align: left;
 }
 
@@ -304,7 +304,7 @@ mark,
 /* Mode 1: Main Column (~67%) + Right Margin Notes (~33%) */
 .c-layout-margin {
   display: grid;
-  grid-template-columns: 1fr 196px;
+  grid-template-columns: 1fr 206px;
   gap: 24px;
   flex: 1;
   min-height: 0;
@@ -324,8 +324,8 @@ mark,
 
 .c-margin-note {
   font-family: var(--font-serif);
-  font-size: 11.2px;
-  line-height: 1.42;
+  font-size: 12.6px;
+  line-height: 1.44;
   color: var(--c-ink-body);
 }
 
@@ -362,10 +362,10 @@ mark,
 .c-table-caption {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
   color: var(--c-ink-muted);
-  margin: 5px 0 2px 0;
+  margin: 5px 0 3px 0;
 }
 
 .c-table {
@@ -374,23 +374,23 @@ mark,
   border-top: 1.3px solid var(--c-rule);
   border-bottom: 1.3px solid var(--c-rule);
   font-family: var(--font-serif);
-  font-size: 11.5px;
-  line-height: 1.35;
+  font-size: 12.6px;
+  line-height: 1.38;
 }
 
 .c-table th {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
   color: var(--c-ink);
-  padding: 5px 6px;
+  padding: 6px 6px;
   border-bottom: 1px solid var(--c-rule);
 }
 
 .c-table td {
-  padding: 5.5px 6px;
+  padding: 6px 6px;
   color: var(--c-ink-body);
   vertical-align: top;
   border-bottom: 0.6px solid var(--c-rule-light);
@@ -419,57 +419,57 @@ mark,
 
 .c-rule-kicker {
   font-family: var(--font-sans);
-  font-size: 8.8px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--c-ink-muted);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .c-rule-body {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 12.2px;
-  line-height: 1.44;
+  font-size: 13.4px;
+  line-height: 1.46;
   color: var(--c-ink);
 }
 
 .c-outline-box {
   border: 1px solid var(--c-border);
   border-radius: 4px;
-  padding: 11px 13px;
-  margin: 8px 0;
+  padding: 12px 14px;
+  margin: 9px 0;
 }
 
 /* Horizontal Crisp Bar Chart */
 .c-chart-block {
-  margin: 8px 0 10px 0;
+  margin: 9px 0 11px 0;
 }
 
 .c-bar-row {
   display: grid;
-  grid-template-columns: 145px 1fr 44px;
+  grid-template-columns: 162px 1fr 56px;
   align-items: center;
   gap: 8px;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .c-bar-label {
   font-family: var(--font-serif);
-  font-size: 11px;
+  font-size: 12.2px;
   color: var(--c-ink-body);
 }
 
 .c-bar-track {
   width: 100%;
-  height: 13px;
+  height: 15px;
   display: flex;
   align-items: center;
 }
 
 .c-bar-fill {
-  height: 13px;
+  height: 15px;
   background: #ffffff;
   border: 1.1px solid var(--c-ink);
 }
@@ -484,8 +484,8 @@ mark,
 
 .c-bar-val {
   font-family: var(--font-sans);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: 11.8px;
+  font-weight: 600;
   color: var(--c-ink);
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -501,11 +501,11 @@ mark,
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  padding: 5.5px 0;
+  padding: 6.5px 0;
   border-bottom: 0.6px solid var(--c-rule-light);
   font-family: var(--font-serif);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 13.4px;
+  line-height: 1.42;
   color: var(--c-ink-body);
 }
 
@@ -530,7 +530,7 @@ mark,
   grid-template-columns: 78px 1fr;
   gap: 10px;
   font-family: var(--font-serif);
-  font-size: 11.8px;
+  font-size: 13px;
   line-height: 1.42;
   color: var(--c-ink-body);
 }
@@ -543,11 +543,11 @@ mark,
 /* Sources List */
 .c-sources-list {
   font-family: var(--font-serif);
-  font-size: 10px;
-  line-height: 1.45;
+  font-size: 11.4px;
+  line-height: 1.46;
   color: var(--c-ink-muted);
 }
 
 .c-sources-list p {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }

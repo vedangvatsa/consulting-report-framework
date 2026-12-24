@@ -173,12 +173,21 @@ export function renderSplitSlide({
   runningTitle,
   pageNum,
   totalSlides,
+  chapterNum = '',
   eyebrow = '',
   titleHtml,
   leftHtml,
   rightHtml,
-  handle = '@handle',
+  handle = '@vedangvatsa',
 }) {
+  const headerBlock = chapterNum
+    ? `<div class="c-h1-row">
+         <span class="c-h1-num">${chapterNum}</span>
+         <h2 class="c-h1">${titleHtml}</h2>
+       </div>`
+    : `${eyebrow ? `<div class="c-eyebrow">${eyebrow}</div>` : ''}
+       ${titleHtml ? `<h2 class="c-h1" style="margin-bottom: 14px;">${titleHtml}</h2>` : ''}`;
+
   return `
     <div class="carousel-slide">
       <div class="c-top-bar">
@@ -186,8 +195,7 @@ export function renderSplitSlide({
         <span class="c-page-fraction">${pageNum} / ${totalSlides}</span>
       </div>
 
-      ${eyebrow ? `<div class="c-eyebrow">${eyebrow}</div>` : ''}
-      ${titleHtml ? `<h2 class="c-h1" style="margin-bottom: 14px;">${titleHtml}</h2>` : ''}
+      ${headerBlock}
 
       <div class="c-layout-split">
         <div class="c-split-col">${leftHtml}</div>
@@ -287,11 +295,39 @@ export function renderRuleBox({ kicker = 'RULE', text }) {
 }
 
 export function renderOutlineBox({ kicker = 'CHECKLIST', items = [] }) {
-  const listHtml = items.map((item) => `<div style="margin-bottom: 4px;">-> ${item}</div>`).join('');
+  const listHtml = items.map((item) => `<div style="margin-bottom: 5px;">-> ${item}</div>`).join('');
   return `
     <div class="c-outline-box">
       <div class="c-rule-kicker">${kicker}</div>
-      <div style="font-family: var(--font-serif); font-size: 11.5px; line-height: 1.4; color: var(--c-ink-body);">${listHtml}</div>
+      <div style="font-family: var(--font-serif); font-size: 12.8px; line-height: 1.44; color: var(--c-ink-body);">${listHtml}</div>
+    </div>
+  `;
+}
+
+export function renderCompareDiagram({ leftTitle, leftRows = [], rightTitle, rightRows = [], caption = '' }) {
+  const renderRows = (rows, xOffset) =>
+    rows
+      .map((r, i) => {
+        const y = 36 + i * 24;
+        return `<rect x="${xOffset}" y="${y}" width="180" height="20" fill="${r.bg || '#ffffff'}" stroke="#111111" stroke-width="0.9"/>
+                <text x="${xOffset + 90}" y="${y + 13.5}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" font-weight="${r.bold ? '700' : '500'}" fill="#111111">${r.text}</text>`;
+      })
+      .join('');
+
+  return `
+    <div style="margin: 8px 0 10px 0;">
+      <svg viewBox="0 0 430 118" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="6" width="196" height="106" fill="#fafafa" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="102" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#111111">${leftTitle}</text>
+        ${renderRows(leftRows, 12)}
+
+        <text x="215" y="64" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#57606a">vs</text>
+
+        <rect x="230" y="6" width="196" height="106" fill="#fefce8" stroke="#111111" stroke-width="1.1"/>
+        <text x="328" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#111111">${rightTitle}</text>
+        ${renderRows(rightRows, 238)}
+      </svg>
+      ${caption ? `<div class="c-table-caption">${caption}</div>` : ''}
     </div>
   `;
 }

@@ -63,7 +63,7 @@ const __dirname = path.dirname(__filename);
 export async function generateReport() {
   const totalSlides = 3;
   const runningTitle = '${topic}';
-  const handle = '@hashtagweb3';
+  const handle = '@vedangvatsa';
 
   const slides = [
     renderCoverSlide({
