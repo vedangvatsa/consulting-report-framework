@@ -9,6 +9,7 @@
     "build:handbook": "node reports/agentic-commerce-handbook/report.mjs",
     "build:anthropic": "node reports/agentic-commerce-anthropic/report.mjs",
     "build:carousels": "node reports/agentic-commerce-carousels/report.mjs",
+    "build:seo-carousels": "node reports/seo-ai-agent-readiness-carousels/report.mjs",
     "build:bvod": "npm run build:mckinsey",
     "new:mckinsey": "node bvod-engine/cli.mjs new",
     "new:notion": "node styles/notion/notion-cli.mjs new",
