@@ -1,0 +1,553 @@
+/* Carousels Editorial Booklet Design System
+ * Synthesized from 3:4 X/LinkedIn field-guide & workbook carousels
+ * Palette: Crisp white textbook paper, high-contrast black ink, warm marker highlights, zero AI gradients
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap');
+
+:root {
+  --c-paper: #ffffff;
+  --c-ink: #111111;
+  --c-ink-body: #1f2328;
+  --c-ink-muted: #57606a;
+  --c-rule: #111111;
+  --c-rule-light: #e5e7eb;
+  --c-rule-card: #f1f5f9;
+  --c-border: #cbd5e1;
+
+  /* Editorial Marker Highlights */
+  --c-mark-yellow: #fde047;
+  --c-mark-yellow-soft: #fef08a;
+  --c-mark-pink: #fbcfe8;
+  --c-mark-mint: #bbf7d0;
+  --c-mark-blue: #bae6fd;
+  --c-mark-lavender: #ddd6fe;
+  --c-mark-peach: #fed7aa;
+
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@page {
+  size: 750px 1000px;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--c-ink-body);
+  background: var(--c-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #94a3b8;
+  text-underline-offset: 2px;
+}
+
+/* Portrait 3:4 Carousel Sheet (750px x 1000px) */
+.carousel-slide {
+  width: 750px;
+  height: 1000px;
+  padding: 36px 46px 32px 46px;
+  background: var(--c-paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+.carousel-slide:last-child {
+  page-break-after: auto;
+}
+
+/* Inline Highlighter Marks */
+mark,
+.hl-yellow {
+  background: var(--c-mark-yellow-soft);
+  color: var(--c-ink);
+  padding: 1px 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-pink {
+  background: var(--c-mark-pink);
+  color: var(--c-ink);
+  padding: 1px 3px;
+}
+
+.hl-mint {
+  background: var(--c-mark-mint);
+  color: var(--c-ink);
+  padding: 1px 3px;
+}
+
+.hl-blue {
+  background: var(--c-mark-blue);
+  color: var(--c-ink);
+  padding: 1px 3px;
+}
+
+.hl-lavender {
+  background: var(--c-mark-lavender);
+  color: var(--c-ink);
+  padding: 1px 3px;
+}
+
+.hl-peach {
+  background: var(--c-mark-peach);
+  color: var(--c-ink);
+  padding: 1px 3px;
+}
+
+/* Running Top & Bottom Chrome */
+.c-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.c-running-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--c-ink-muted);
+}
+
+.c-page-fraction {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--c-ink-muted);
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+/* Cover Slide */
+.c-cover-title {
+  font-family: var(--font-serif);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+  margin-bottom: 18px;
+}
+
+.c-cover-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1.5px solid var(--c-rule);
+  padding-top: 8px;
+  margin-bottom: 14px;
+}
+
+.c-cover-author {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.c-cover-edition {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--c-ink-muted);
+}
+
+.c-cover-lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 14px;
+  flex: 1;
+}
+
+.c-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 0.86;
+  padding-right: 3px;
+  padding-top: 3px;
+  color: var(--c-ink);
+}
+
+/* Contents Table on Cover */
+.c-toc-title {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--c-ink);
+  border-bottom: 1.4px solid var(--c-rule);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+}
+
+.c-toc-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 22px;
+  align-items: baseline;
+  padding: 4.5px 0;
+  border-bottom: 1px solid var(--c-rule-light);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  color: var(--c-ink-body);
+}
+
+.c-toc-row .c-toc-num,
+.c-toc-row .c-toc-pg {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-toc-row .c-toc-pg {
+  text-align: right;
+}
+
+/* Chapter & Section Headings */
+.c-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+  margin-bottom: 4px;
+}
+
+.c-h1-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.c-h1-num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--c-ink);
+}
+
+.c-h1 {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+}
+
+.c-h2 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--c-ink);
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+.c-p {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--c-ink-body);
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.c-p strong {
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+/* Slide Body Layouts */
+.c-body-flex {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Mode 1: Main Column (~67%) + Right Margin Notes (~33%) */
+.c-layout-margin {
+  display: grid;
+  grid-template-columns: 1fr 196px;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.c-main-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-margin-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.c-margin-note {
+  font-family: var(--font-serif);
+  font-size: 11.2px;
+  line-height: 1.42;
+  color: var(--c-ink-body);
+}
+
+.c-margin-note strong {
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+/* Mode 2: Balanced 2-Column Textbook Grid with Center Hairline */
+.c-layout-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.c-layout-split > .c-split-col:first-child {
+  border-right: 1px solid #d4d4d8;
+  padding-right: 22px;
+}
+
+.c-split-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Booktabs Academic Table */
+.c-table-wrap {
+  margin: 8px 0 10px 0;
+}
+
+.c-table-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--c-ink-muted);
+  margin: 5px 0 2px 0;
+}
+
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.3px solid var(--c-rule);
+  border-bottom: 1.3px solid var(--c-rule);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.c-table th {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 11px;
+  text-align: left;
+  color: var(--c-ink);
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.c-table td {
+  padding: 5.5px 6px;
+  color: var(--c-ink-body);
+  vertical-align: top;
+  border-bottom: 0.6px solid var(--c-rule-light);
+}
+
+.c-table tr:last-child td {
+  border-bottom: none;
+}
+
+.c-table td:first-child {
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.c-table tr.is-highlighted {
+  background: var(--c-mark-yellow-soft);
+}
+
+/* RULE & Outlined Workbook Cards (Zero left-accent stripe per noslop.md) */
+.c-rule-box {
+  background: var(--c-rule-card);
+  border-radius: 2px;
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+
+.c-rule-kicker {
+  font-family: var(--font-sans);
+  font-size: 8.8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+  margin-bottom: 5px;
+}
+
+.c-rule-body {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12.2px;
+  line-height: 1.44;
+  color: var(--c-ink);
+}
+
+.c-outline-box {
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  padding: 11px 13px;
+  margin: 8px 0;
+}
+
+/* Horizontal Crisp Bar Chart */
+.c-chart-block {
+  margin: 8px 0 10px 0;
+}
+
+.c-bar-row {
+  display: grid;
+  grid-template-columns: 145px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.c-bar-label {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--c-ink-body);
+}
+
+.c-bar-track {
+  width: 100%;
+  height: 13px;
+  display: flex;
+  align-items: center;
+}
+
+.c-bar-fill {
+  height: 13px;
+  background: #ffffff;
+  border: 1.1px solid var(--c-ink);
+}
+
+.c-bar-fill.is-solid {
+  background: var(--c-ink);
+}
+
+.c-bar-fill.is-yellow {
+  background: var(--c-mark-yellow);
+}
+
+.c-bar-val {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--c-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Square Checkbox List */
+.c-check-list {
+  list-style: none;
+  margin: 6px 0;
+}
+
+.c-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 5.5px 0;
+  border-bottom: 0.6px solid var(--c-rule-light);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--c-ink-body);
+}
+
+.c-check-item:last-child {
+  border-bottom: none;
+}
+
+.c-check-sq {
+  width: 11px;
+  height: 11px;
+  border: 1.1px solid var(--c-ink);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Bottom Exercise Band */
+.c-exercise {
+  border-top: 1.4px solid var(--c-rule);
+  padding-top: 9px;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: var(--c-ink-body);
+}
+
+.c-exercise-label {
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+/* Sources List */
+.c-sources-list {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--c-ink-muted);
+}
+
+.c-sources-list p {
+  margin-bottom: 4px;
+}
