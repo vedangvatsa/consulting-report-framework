@@ -47,7 +47,7 @@ export async function generateReport() {
           { label: '4.4x conv', bottomBar: true },
         ],
         bottomLabel: 'Discovery & action',
-        caption: 'Figure 0.1 Five technical inputs turn passive sites into readable and actionable sources.',
+        caption: 'Figure 1 Five technical inputs turn passive sites into readable and actionable sources.',
       }),
       introParagraphs: [
         'Search traffic is splitting into two groups. Ahrefs found Google AI Overviews cut #1 organic position clicks by 58%, yet Semrush measured visitors arriving from AI search converting roughly 4.4x better than standard organic traffic.',
@@ -90,7 +90,7 @@ export async function generateReport() {
             { text: 'Rebound: 1.3% -> 2.4% (Q1 2026)', bg: '#ffffff' },
             { text: '4.4x higher conversion (Semrush)', bg: '#fef08a', bold: true },
           ],
-          caption: 'Figure 1.1 Uncited organic clicks fall while cited AI referrals convert at 4.4x (2025-2026).',
+          caption: 'Figure 2 Uncited organic clicks fall while cited AI referrals convert at 4.4x (2025-2026).',
         })}
         ${renderBooktabsTable({
           captionAbove: 'Table 1.1 Three readers every modern web page serves',
@@ -133,7 +133,7 @@ export async function generateReport() {
             { label: 'YouTube share (Brand Radar)', pct: 24.5, valueLabel: '24.5%', variant: '' },
             { label: 'Reddit share (Brand Radar)', pct: 18.1, valueLabel: '18.1%', variant: '' },
           ],
-          caption: 'Figure 2.1 Citation recency, Top-10 overlap, and UGC domain share (Ahrefs & Seer 2026).',
+          caption: 'Figure 3 Citation recency, Top-10 overlap, and UGC domain share (Ahrefs & Seer 2026).',
         })}
         <p class="c-p">YouTube (24.5% Brand Radar share; 22.9% in Ahrefs Sep 2026 top-50 tracking) and Reddit (18.1%–18.5%) lead citations because video transcripts walk through tasks step by step and forum replies capture unfiltered product tradeoffs.</p>
         ${renderBooktabsTable({
@@ -178,7 +178,7 @@ export async function generateReport() {
             { label: 'Cite primary sources', pct: 55, valueLabel: '+27.5%', variant: 'solid' },
             { label: 'Keyword stuffing', pct: 16, valueLabel: '-8.0%', variant: '' },
           ],
-          caption: 'Figure 3.1 Word-count visibility change vs unoptimized baseline (KDD 2024).',
+          caption: 'Figure 4 Word-count visibility change vs unoptimized baseline (KDD 2024).',
         })}
         <p class="c-p"><strong>The rank-5 underdog boost.</strong> Adding external citations raised visibility by <strong>+115.1%</strong> for sources originally ranked fifth in traditional results, helping smaller publishers beat entrenched leaders.</p>
         <p class="c-p"><strong>Why stuffing fails.</strong> Repeating target phrases cuts factual density per token, hurting visibility by 8% compared to leaving the draft untouched.</p>
@@ -227,7 +227,7 @@ export async function generateReport() {
             { text: 'Pricing & links ready instantly', bg: '#ffffff' },
             { text: 'Googlebot + AI bots match 100%', bg: '#fef08a' },
           ],
-          caption: 'Figure 4.1 Why pure client-side React or Vue shells disappear from standalone AI crawlers.',
+          caption: 'Figure 5 Why pure client-side React or Vue shells disappear from standalone AI crawlers.',
         })}
         ${renderBooktabsTable({
           captionAbove: 'Table 4.1 Verification checks across render modes',
@@ -278,7 +278,7 @@ export async function generateReport() {
             { title: '2. Edge Convert', sub: '-80% to -99% tokens', highlight: true },
             { title: '3. Headers Sent', sub: 'Tokens + Signal ACL' },
           ],
-          caption: 'Figure 5.1 Cloudflare Markdown for Agents strips page chrome at the CDN edge.',
+          caption: 'Figure 6 Cloudflare Markdown for Agents strips page chrome at the CDN edge.',
         })}
         ${renderBooktabsTable({
           captionAbove: 'Table 5.1 Machine-readable text standards in production',

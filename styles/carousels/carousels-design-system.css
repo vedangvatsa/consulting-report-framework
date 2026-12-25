@@ -77,7 +77,7 @@ mark,
 .hl-yellow {
   background: var(--c-mark-yellow-soft);
   color: var(--c-ink);
-  padding: 1px 3px;
+  padding: 0 3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -85,31 +85,31 @@ mark,
 .hl-pink {
   background: var(--c-mark-pink);
   color: var(--c-ink);
-  padding: 1px 3px;
+  padding: 0 3px;
 }
 
 .hl-mint {
   background: var(--c-mark-mint);
   color: var(--c-ink);
-  padding: 1px 3px;
+  padding: 0 3px;
 }
 
 .hl-blue {
   background: var(--c-mark-blue);
   color: var(--c-ink);
-  padding: 1px 3px;
+  padding: 0 3px;
 }
 
 .hl-lavender {
   background: var(--c-mark-lavender);
   color: var(--c-ink);
-  padding: 1px 3px;
+  padding: 0 3px;
 }
 
 .hl-peach {
   background: var(--c-mark-peach);
   color: var(--c-ink);
-  padding: 1px 3px;
+  padding: 0 3px;
 }
 
 /* Running Top & Bottom Chrome */
@@ -150,9 +150,9 @@ mark,
 /* Cover Slide */
 .c-cover-title {
   font-family: var(--font-serif);
-  font-size: 54px;
+  font-size: 52px;
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.18;
   letter-spacing: -0.025em;
   color: var(--c-ink);
   margin-bottom: 18px;

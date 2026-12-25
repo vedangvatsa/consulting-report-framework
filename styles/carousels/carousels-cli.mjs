@@ -89,7 +89,7 @@ export async function generateReport() {
           { label: 'Receipts', bottomBar: true },
         ],
         bottomLabel: 'Outcomes',
-        caption: 'Figure 0.1 System structure from raw inputs to settled outcomes.',
+        caption: 'Figure 1 System structure from raw inputs to settled outcomes.',
       }),
       introParagraphs: [
         'Add your opening observation with concrete facts, dates, and mechanisms.',

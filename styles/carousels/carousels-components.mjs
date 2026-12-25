@@ -6,13 +6,13 @@
 export function renderCoverSlide({
   titleHtml,
   author = 'Author',
-  edition = 'A field guide, 2027 edition',
+  edition = '',
   diagramHtml = '',
   introParagraphs = [],
   tocTitle = 'Contents',
   tocItems = [],
-  handle = '@handle',
-  totalSlides = 10,
+  handle = '@vedangvatsa',
+  totalSlides = 8,
 }) {
   const introHtml = introParagraphs
     .map((p, idx) => `<p class="c-p ${idx === 0 ? 'c-dropcap' : ''}">${p}</p>`)
@@ -35,7 +35,7 @@ export function renderCoverSlide({
         <h1 class="c-cover-title">${titleHtml}</h1>
         <div class="c-cover-meta">
           <span class="c-cover-author">${author}</span>
-          <span class="c-cover-edition">${edition}</span>
+          ${edition ? `<span class="c-cover-edition">${edition}</span>` : ''}
         </div>
         ${diagramHtml}
       </div>
