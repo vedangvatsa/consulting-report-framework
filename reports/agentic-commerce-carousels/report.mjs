@@ -27,9 +27,9 @@ export async function generateReport() {
     renderCoverSlide({
       titleHtml: 'How <span class="hl-yellow">Agentic</span><br/><span class="hl-pink">Commerce</span> Works',
       author: 'Vedang Vatsa · @vedangvatsa',
-      edition: 'A field guide, late 2026 edition',
+      edition: 'Late 2026 field guide',
       diagramHtml: renderHubSpokeDiagram({
-        topLabel: 'What stores set up',
+        topLabel: 'Store inputs',
         topNodes: [
           { label: 'Clean prices', bottomBar: true },
           { label: 'Live stock', bottomBar: true },
@@ -38,7 +38,7 @@ export async function generateReport() {
           { label: 'Card token', bottomBar: true },
         ],
         centerTitle: 'One automated buying loop',
-        centerSubtitle: 'clear product specs, signed spend limits, and safe payment tokens',
+        centerSubtitle: 'clear specs, signed spend limits, and safe payment tokens',
         bottomNodes: [
           { label: 'Find item', bottomBar: true },
           { label: 'Compare', bottomBar: true },
@@ -46,24 +46,24 @@ export async function generateReport() {
           { label: 'Safe pay', bottomBar: true },
           { label: 'Receipt', bottomBar: true },
         ],
-        bottomLabel: 'What AI buyers do',
-        caption: 'Figure 0.1 Store feeds and payment rules control whether AI shoppers complete an order.',
+        bottomLabel: 'Bot actions',
+        caption: 'Figure 0.1 Store APIs and payment tokens determine whether software buyers finish orders.',
       }),
       introParagraphs: [
-        'Shopping software is starting to search stores, compare options, and place orders on behalf of buyers. McKinsey estimates AI assistants could guide $3T to $5T in global sales by 2030, with up to $1T in US retail.',
-        'At the same time, real adoption at checkout stays guarded. Okta surveyed 5,200 consumers in 2026 and found only 6% want AI buying with zero human approval.',
-        'Late 2026 saw major changes in production: OpenAI scaled back native ChatGPT checkout in March, Google launched Universal Cart in October, and Walmart opened its Agent Gateway in November.',
-        'This guide pulls verified numbers and 2026 pilots into plain steps for stores, builders, and card teams.',
+        'Shopping software now searches stores, compares specs, and builds carts. McKinsey estimates AI assistants could guide $3T to $5T in global sales by 2030, including up to $1T in US retail.',
+        'At payment, buyers stay strict. Okta surveyed 5,200 consumers in 2026 and found only 6% allow blind auto-buying.',
+        'Between March and November 2026, OpenAI scaled back in-chat checkout, Google launched Universal Cart, and Walmart opened its MCP Agent Gateway.',
+        'This deck compiles the 2025-2026 studies, protocols, live pilots, and payment rails in plain numbers.',
       ],
       tocTitle: 'Contents',
       tocItems: [
-        { num: 1, title: 'Shopper trust and brand loyalty in 2026', page: 2 },
+        { num: 1, title: 'Shopper trust and brand switching in 2026', page: 2 },
         { num: 2, title: 'Why browser bots fail real store websites', page: 3 },
-        { num: 3, title: 'The March 2026 OpenAI checkout pivot and rules', page: 4 },
-        { num: 4, title: 'Walmart open gateway vs Amazon walled garden', page: 5 },
-        { num: 5, title: 'Card tokens, wallets, and Coinbase x402 rails', page: 6 },
-        { num: 6, title: 'Store safety, prompt traps, and legal basics', page: 7 },
-        { num: 7, title: 'Mistakes, checklist, and verified sources', page: 8 },
+        { num: 3, title: 'March 2026 OpenAI checkout pivot & standards', page: 4 },
+        { num: 4, title: 'Walmart open gateway vs Amazon Alexa', page: 5 },
+        { num: 5, title: 'Card tokens, wallets, and Coinbase x402', page: 6 },
+        { num: 6, title: 'Prompt traps, bot rules, and refund proof', page: 7 },
+        { num: 7, title: 'Mistakes, checklist, and sources', page: 8 },
       ],
       handle: '@vedangvatsa',
       totalSlides,
@@ -76,40 +76,39 @@ export async function generateReport() {
       chapterNum: '1',
       titleHtml: 'Only <mark>6% of buyers</mark> allow blind AI orders',
       mainHtml: `
-        <p class="c-p">People happily let AI research products, then pause before handing over a card. Okta's 2026 Customer Identity Trends Report surveyed over 5,200 consumers and found <mark>only 6% want AI to decide and buy on its own with zero check-ins.</mark> Trust drops even further as order dollar size grows.</p>
+        <p class="c-p">Okta's 2026 Customer Identity Trends Report surveyed over 5,200 consumers globally and found <mark>only 6% want AI to make final purchases on its own.</mark> Willingness falls further as price increases.</p>
         ${renderBarChart({
           bars: [
-            { label: 'Full AI auto-buy (Okta 2026)', pct: 6, valueLabel: '6%', variant: '' },
-            { label: 'Regular item auto-reorder', pct: 8, valueLabel: '8%', variant: 'yellow' },
-            { label: 'Unsupervised buy under $25', pct: 7, valueLabel: '7%', variant: 'solid' },
-            { label: 'Unsupervised buy over $100', pct: 4, valueLabel: '4%', variant: '' },
+            { label: 'Full AI auto-buy', pct: 6, valueLabel: '6%', variant: '' },
+            { label: 'Repeat item reorder', pct: 8, valueLabel: '8%', variant: 'yellow' },
+            { label: 'Purchase under $25', pct: 7, valueLabel: '7%', variant: 'solid' },
+            { label: 'Purchase over $100', pct: 4, valueLabel: '4%', variant: '' },
           ],
-          caption: 'Figure 1.1 Share of consumers trusting AI to pay without asking (Okta, 5,200+ buyers).',
+          caption: 'Figure 1.1 Share of consumers trusting AI to pay unsupervised (Okta, 2026).',
         })}
         ${renderBooktabsTable({
-          captionAbove: 'Table 1.1 Verified retail demand and brand-switching numbers',
-          headers: ['Study / source', 'Observed number', 'Meaning for sellers'],
+          captionAbove: 'Table 1.1 Verified retail demand and brand-switching data',
+          headers: ['Study / source', 'Number', 'Finding'],
           highlightRowIndex: 1,
           rows: [
             ['McKinsey (2030)', '$3T to $5T global', 'Up to $1T guided in US B2C retail'],
-            ['Accenture FY26', '90% AI brand switch', 'North American AI users leave favorite brands'],
-            ['Amazon Rufus (BF)', '38%-40% -> 66% buys', 'Rufus sessions drove 2.7x to 3.5x conversion'],
-            ['Accenture FY26', '25% exec forecast', 'See AI agents as top future content audience'],
+            ['Accenture FY26', '90% switch rate', 'Frequent NA AI buyers leave old brands'],
+            ['Amazon Rufus (BF)', '40% -> 66% buys', 'Rufus sessions convert 2.7x to 3.5x higher'],
+            ['Accenture FY26', '25% exec share', 'Expect AI agents as top future content reader'],
           ],
         })}
-        <h3 class="c-h2">1.1 Human-in-the-loop raises comfort fast</h3>
-        <p class="c-p">Okta found shopper willingness jumps sharply when apps show a clear summary card to approve before payment, or guarantee an instant button to undo the order afterward.</p>
+        <h3 class="c-h2">1.1 Human confirmation changes the math</h3>
+        <p class="c-p">Okta reports buyer comfort rises sharply when checkout waits for one human tap before charging, or guarantees an instant undo button afterward.</p>
       `,
       marginNotes: [
-        '<strong>Why loyalty slips.</strong> When an assistant checks specs and price across dozens of stores, old habit brands lose unless prices, reviews, and delivery times stand out clearly.',
-        '<strong>Holiday proof.</strong> Sensor Tower data on Black Friday showed Amazon Rufus turned ~40% of app visits into roughly 66% of orders.',
-        '<strong>Hold, do not guess.</strong> Stage a filled cart for one-tap buyer confirmation instead of auto-charging cards over $25.',
+        '<strong>Why loyalty slips.</strong> Assistants rank sellers on unit price, clear specs, and delivery times instead of familiar brand logos.',
+        '<strong>Black Friday data.</strong> Sensor Tower tracked Rufus making up ~40% of Amazon app sessions while driving ~66% of purchases.',
+        '<strong>Category split.</strong> Low-cost repeat consumables automate before high-regret purchases over $100.',
         renderRuleBox({
           kicker: 'RULE',
-          text: 'Buyers grant automation when they can cap the dollar amount and cancel in one tap.',
+          text: 'Stage filled carts for one-tap confirmation once order totals pass $25.',
         }),
       ],
-      exerciseHtml: 'List your top 10 repeat products. Pick the low-price items where a buyer would accept auto-reorder with a $25 cap.',
       handle,
     }),
 
@@ -120,7 +119,7 @@ export async function generateReport() {
       chapterNum: '2',
       titleHtml: 'Why web bots <mark>fail 5 out of 6</mark> tasks',
       mainHtml: `
-        <p class="c-p">Stores without clean product feeds or cart APIs force AI bots to open a virtual web browser and click buttons like a human. Across public web benchmarks, browser bots fail more than 80% of multi-step tasks while humans finish 78% to 89%.</p>
+        <p class="c-p">Stores without product feeds or cart APIs force bots into headless browsers to click buttons. In two benchmark suites, GPT-4 models finished under 17% of real web tasks while humans finished 78% to 89%.</p>
         ${renderBarChart({
           bars: [
             { label: 'VisualWebArena human', pct: 89, valueLabel: '~89%', variant: 'solid' },
@@ -128,33 +127,30 @@ export async function generateReport() {
             { label: 'VisualWebArena GPT-4V', pct: 16.4, valueLabel: '16.4%', variant: 'yellow' },
             { label: 'WebArena GPT-4 (ICLR 24)', pct: 14.4, valueLabel: '14.4%', variant: 'yellow' },
           ],
-          caption: 'Figure 2.1 WebArena (Zhou et al.) and VisualWebArena (Koh et al.) task success rates.',
+          caption: 'Figure 2.1 Task completion across WebArena (Zhou et al.) and VisualWebArena (Koh et al.).',
         })}
-        <p class="c-p">Small screen surprises break bots right away. Cookie banners, rotating promo popups, nested size dropdowns, and anti-bot puzzles interrupt multi-step browser sessions before checkout completes.</p>
+        <p class="c-p">Cookie banners, promo popups, nested size pickers, and anti-bot checks interrupt visual browser sessions mid-checkout.</p>
         ${renderBooktabsTable({
-          captionAbove: 'Table 2.1 Why visual clicking breaks vs structured store APIs',
-          headers: ['Checkout task', 'Visual browser bot', 'Structured API / MCP'],
+          captionAbove: 'Table 2.1 Visual browser clicks vs clean store APIs',
+          headers: ['Task', 'Visual browser bot', 'Structured API / MCP'],
           highlightRowIndex: 2,
           rows: [
-            ['Pick size & color', 'Fails on nested dropdowns', 'Exact SKU attribute list'],
-            ['Check live stock', 'Blocked by late JS hydration', 'Single JSON count & reservation'],
-            ['Enter promo & tax', 'Guesses coupon box & totals', 'Calculates exact final price upfront'],
-            ['Handle page popup', 'Clicks wrong modal button', 'Skips page chrome completely'],
+            ['Variant pick', 'Breaks on nested dropdowns', 'Returns explicit SKU list'],
+            ['Stock check', 'Delayed JS load hides counts', 'Instant JSON stock hold'],
+            ['Promo & tax', 'Guesses coupon box & total', 'Exact final price in one call'],
+            ['Popups', 'Clicks wrong modal button', 'Reads structured state directly'],
           ],
         })}
-        <h3 class="c-h2">2.1 Store owners see bots hit a wall</h3>
-        <p class="c-p">Every browser step that loads slowly, asks for a login puzzle, or hides shipping cost until the last page drops bot checkout odds close to zero.</p>
       `,
       marginNotes: [
-        '<strong>Clean demo trap.</strong> Lab tests run without live fraud checks, changing tax rules, or surprise CAPTCHAs, so real store failure is harsher.',
-        '<strong>Why feeds fail too.</strong> Leaving out pack size, warranty length, or return terms makes assistants skip the item.',
-        '<strong>Clear error codes.</strong> An API can reply <code>OUT_OF_STOCK</code> cleanly instead of letting a bot loop.',
+        '<strong>Production gap.</strong> Academic sandboxes run without live fraud triggers, tax changes, or third-party CAPTCHAs.',
+        '<strong>Missing SKU fields.</strong> Omitting unit size, warranty terms, or return rules makes search agents skip the product.',
+        '<strong>Typed errors.</strong> An API can return <code>OUT_OF_STOCK</code> instead of looping inside a broken form.',
         renderRuleBox({
           kicker: 'RULE',
-          text: 'Never make buying software click visual buttons designed for human thumbs.',
+          text: 'Replace multi-step HTML forms with direct product and cart endpoints.',
         }),
       ],
-      exerciseHtml: 'Try completing an order on your own store using keyboard-only tabbing and notice every popup or dropdown that blocks flow.',
       handle,
     }),
 
@@ -165,45 +161,44 @@ export async function generateReport() {
       chapterNum: '3',
       titleHtml: 'The <span class="hl-yellow">March 2026</span> checkout pivot and protocols',
       leftHtml: `
-        <p class="c-p">In September 2025, OpenAI and Stripe launched ChatGPT Instant Checkout using the <strong>Agentic Commerce Protocol (ACP)</strong>, starting with US Etsy shops and promising a million Shopify stores.</p>
+        <p class="c-p">In September 2025, OpenAI and Stripe launched ChatGPT Instant Checkout using the <strong>Agentic Commerce Protocol (ACP)</strong>, starting with US Etsy shops and targeting Shopify merchants.</p>
         ${renderCompareDiagram({
           leftTitle: 'Sep 2025: In-Chat Buy',
           leftRows: [
             { text: 'Pay inside ChatGPT window', bg: '#ffffff' },
             { text: '~12 Shopify stores went live', bg: '#ffffff' },
-            { text: 'Low checkout conversion', bg: '#ffffff', bold: true },
+            { text: 'Low in-chat conversion', bg: '#ffffff', bold: true },
           ],
           rightTitle: 'Mar 2026: Store Checkout',
           rightRows: [
-            { text: 'ChatGPT focuses on discovery', bg: '#fef08a', bold: true },
-            { text: 'Buyers finish on store sites/apps', bg: '#ffffff' },
-            { text: 'Stores keep stock & promo control', bg: '#fef08a' },
+            { text: 'ChatGPT handles discovery', bg: '#fef08a', bold: true },
+            { text: 'Buyers pay on store sites/apps', bg: '#ffffff' },
+            { text: 'Stores retain stock & promos', bg: '#fef08a' },
           ],
           caption: 'Figure 3.1 Why OpenAI scaled back universal in-chat checkout in March 2026.',
         })}
-        <p class="c-p"><strong>Why stores resisted in-chat checkout.</strong> Shoppers wanted to check store promos, live stock, and loyalty perks directly, while merchants refused to give up the direct buyer relationship.</p>
-        <h3 class="c-h2">3.2 Connected store apps after March 2026</h3>
-        <p class="c-p">Post-March 2026, ChatGPT focuses on product research and discovery, passing buyers either straight to the merchant's site or to dedicated retail apps plugged into chat.</p>
+        <p class="c-p"><strong>Why native checkout stalled.</strong> Only roughly a dozen Shopify stores went live cleanly. Buyers wanted merchant promos and loyalty accounts directly, and retailers rejected giving up checkout ownership.</p>
+        <p class="c-p"><strong>Where traffic routes now.</strong> ChatGPT handles product research and hands shoppers directly to merchant storefronts or connected retail apps inside chat.</p>
       `,
       rightHtml: `
         ${renderBooktabsTable({
-          captionAbove: 'Table 3.1 Five open standards active across 2026 agentic stacks',
-          headers: ['Standard', 'Creators', 'What it handles'],
+          captionAbove: 'Table 3.1 Five open standards active across 2026 stacks',
+          headers: ['Protocol', 'Backers', 'Role'],
           highlightRowIndex: 1,
           rows: [
-            ['ACP', 'Stripe & OpenAI', 'Cart steps, tax, payment handoff'],
-            ['Google UCP', 'Google', 'Links store catalogs to Search & Gemini'],
-            ['AP2', 'Google & partners', 'Signed spend rules & escrow checks'],
-            ['x402', 'Coinbase / LF', 'HTTP 402 + USDC instant machine pay'],
-            ['MCP / WebMCP', 'Anthropic / AAIF', 'Direct tool calls via server or browser'],
+            ['ACP', 'Stripe & OpenAI', 'Cart init, tax, payment handoff'],
+            ['Google UCP', 'Google', 'Links catalogs to Search & Gemini'],
+            ['AP2', 'Google & partners', 'Signed spend bounds & escrow'],
+            ['x402', 'Coinbase / LF', 'HTTP 402 + USDC instant pay'],
+            ['MCP / WebMCP', 'Anthropic / AAIF', 'Server or browser tool calling'],
           ],
         })}
         ${renderRuleBox({
-          kicker: 'LESSON FROM MARCH 2026',
-          text: 'Assistants win at helping buyers pick products; stores win at running stock locks, discounts, and final checkout.',
+          kicker: 'MARCH 2026 EVIDENCE',
+          text: 'AI chat wins product research; merchants keep pricing, promotions, and final order capture.',
         })}
-        <h3 class="c-h2">3.1 Safe retries stop double billing</h3>
-        <p class="c-p">Stripe ACP uses an HTTP <code>Idempotency-Key</code> so if a bot retries an order after weak Wi-Fi, the server sends back the first saved receipt instead of charging the card twice.</p>
+        <h3 class="c-h2">3.1 Safe retries stop double charges</h3>
+        <p class="c-p">Stripe ACP requires an HTTP <code>Idempotency-Key</code>. If a bot retries checkout after a network timeout, the payment server returns the original receipt instead of charging twice.</p>
       `,
       handle,
     }),
@@ -215,34 +210,34 @@ export async function generateReport() {
       chapterNum: '4',
       titleHtml: 'Open gateways vs <span class="hl-pink">walled gardens</span> (late 2026)',
       leftHtml: `
-        <p class="c-p">In November 2026, retail leaders picked opposing paths. Walmart opened an MCP-based <strong>Agent Gateway (beta)</strong> with $50, $100, and $200 <strong>Agent Profiles</strong> routing third-party bots through its Sparky assistant.</p>
-        <p class="c-p">Amazon kept autonomous text ordering inside <strong>Alexa for Shopping</strong> (over 400M accounts, 8x growth in agentic features in 2026) on an invite waitlist, locking third-party bots out of its store.</p>
+        <p class="c-p">In November 2026, top US retailers split on access. Walmart opened an MCP-based <strong>Agent Gateway (beta)</strong> with $50, $100, and $200 <strong>Agent Profiles</strong> routing outside bots through Sparky.</p>
+        <p class="c-p">Amazon kept autonomous text ordering inside <strong>Alexa for Shopping</strong> (400M+ accounts, 8x growth in 2026) on an invite waitlist while blocking outside shopping agents.</p>
         ${renderOutlineBox({
-          kicker: 'MAJOR ROLLOUTS (OCT-NOV 2026)',
+          kicker: 'OCT-NOV 2026 PRODUCTION ROLLOUTS',
           items: [
-            'Google Universal Cart (Oct 15): Multi-store buy via Google Wallet for Nike, Sephora, Target, and Ulta Beauty.',
-            'Shopify Agentic Storefronts: Uses Shopify Catalog, agents.md, and /llms.txt for ChatGPT, Gemini, and Copilot.',
-            'Visa + BILL + Billtrust (Oct 20): First live B2B agent invoice payment pilot.',
-            'Cashfree WebMCP (Nov): Browser checkout cutting agent tokens by 40% (4-5x YoY growth).',
+            'Google Universal Cart (Oct 15): Multi-store buy via Google Wallet with Nike, Sephora, Target, and Ulta Beauty.',
+            'Shopify Agentic Storefronts: Exposes catalogs via Shopify Catalog, agents.md, and /llms.txt for ChatGPT, Gemini, and Copilot.',
+            'Visa + BILL + Billtrust (Oct 20): First live B2B invoice payment pilot.',
+            'Cashfree WebMCP (Nov): Browser checkout cutting agent token burn by 40%.',
           ],
         })}
       `,
       rightHtml: `
         ${renderBooktabsTable({
-          captionAbove: 'Table 4.1 Verified production numbers reported by operators in 2026',
-          headers: ['Platform', 'Reported metric', 'Setup model'],
+          captionAbove: 'Table 4.1 Operator numbers reported in late 2026',
+          headers: ['Platform', 'Metric', 'Architecture'],
           highlightRowIndex: 2,
           rows: [
-            ['Amazon Rufus', '2.7x-3.5x conversion', 'In-house assistant on Amazon catalog'],
-            ['Walmart Gateway', '$50/$100/$200 limits', 'Open MCP ingress via Sparky'],
-            ['firmly Ask Agent', '+18% conv, +23% AOV', '1-line JS embed across 11M merchants'],
-            ['Cashfree WebMCP', '-40% token burn', 'Browser-native MCP tool calls'],
+            ['Amazon Rufus', '2.7x-3.5x conversion', 'In-house assistant only'],
+            ['Walmart Gateway', '$50/$100/$200 caps', 'Open MCP ingress via Sparky'],
+            ['firmly Ask Agent', '+18% conv, +23% AOV', '1-line JS across 11M merchants'],
+            ['Cashfree WebMCP', '-40% token burn', 'Browser-native MCP checkout'],
           ],
         })}
-        <p class="c-p"><strong>Payment networks fund neutral tools.</strong> firmly raised a $15M Series A led by Squarepoint Capital with J.P. Morgan Payments, Mastercard, and Samsung NEXT to keep agent checkout credentials portable across any merchant.</p>
+        <p class="c-p"><strong>Networks back portable checkout.</strong> firmly raised a $15M Series A led by Squarepoint Capital with J.P. Morgan Payments, Mastercard, and Samsung NEXT so agent credentials work across merchants.</p>
         ${renderRuleBox({
-          kicker: 'MID-MARKET RULE',
-          text: 'Smaller merchants do not build custom protocol servers. Platforms like Shopify Storefronts, PayPal Agent Ready, and one-line JS embeds expose catalogs quickly.',
+          kicker: 'MID-MARKET PATH',
+          text: 'Small stores use Shopify Storefronts, PayPal Agent Ready, or one-line JS embeds instead of maintaining custom servers.',
         })}
       `,
       handle,
@@ -255,40 +250,39 @@ export async function generateReport() {
       chapterNum: '5',
       titleHtml: 'Card tokens, wallets, and <mark>Coinbase x402</mark>',
       mainHtml: `
-        <p class="c-p">Sharing a saved credit card number or password with an AI bot is dangerous. Payment networks and fintechs built temporary, single-purpose credentials that stop bots from spending past user limits.</p>
+        <p class="c-p">Giving a shopping bot a raw credit card number or account password creates direct breach risk. Card networks and fintechs built scoped credentials locked to one merchant and spend limit.</p>
         ${renderPipelineDiagram({
           steps: [
-            { title: '1. User sets limit', sub: '$50 cap + 1 store', highlight: true },
-            { title: '2. Network signs', sub: 'Token / HTTP 402' },
-            { title: '3. Safe settle', sub: 'Receipt + dispute log' },
+            { title: '1. Buyer sets cap', sub: '$50 + 1 store', highlight: true },
+            { title: '2. Network signs', sub: 'Token or HTTP 402' },
+            { title: '3. Safe settle', sub: 'Saved audit log' },
           ],
-          caption: 'Figure 5.1 Separating buyer permission from raw card numbers cuts fraud exposure.',
+          caption: 'Figure 5.1 Separating spend authority from raw PANs limits account exposure.',
         })}
         ${renderBooktabsTable({
-          captionAbove: 'Table 5.1 Live payment infrastructure built for software buyers (2025-2026)',
-          headers: ['Rail', 'How it checks the bot', 'Where it runs'],
-          highlightRowIndex: 3,
+          captionAbove: 'Table 5.1 Payment rails built for AI buyers (2025-2026)',
+          headers: ['Rail', 'Verification', 'Live status'],
+          highlightRowIndex: 4,
           rows: [
-            ['Mastercard Agent Pay', 'Agent token + passkey check', 'Live with Citi, US Bank & PayPal'],
-            ['Visa TAP', 'Signed RFC 9421 bot identity', 'Live in BILL B2B invoice pilot'],
-            ['PayPal Agent Ready', 'Braintree fraud & buyer shield', 'PayPal & Braintree merchants'],
-            ['Stripe Stablecoins', 'Single KYC + OUSD/Tempo', 'Expanded to 65 countries (Oct 2026)'],
+            ['Mastercard Agent Pay', 'Agent token + passkey', 'Live with Citi, US Bank, PayPal'],
+            ['Visa TAP', 'Signed RFC 9421 bot ID', 'Live in BILL B2B invoice pilot'],
+            ['PayPal Agent Ready', 'Braintree fraud & protection', 'Available to PayPal merchants'],
+            ['Stripe Stablecoins', 'Single KYC + OUSD/Tempo', '65 countries incl. 27 EU (Oct 2026)'],
             ['Coinbase x402', 'HTTP 402 + USDC on Base', 'Integrated with AP2 & AWS Bedrock'],
           ],
         })}
-        <h3 class="c-h2">5.1 Why stablecoins fit tiny bot purchases</h3>
-        <p class="c-p">Card rails carry base fees and chargeback overhead when a bot pays $0.02 for data or an API call. Revived by Coinbase in May 2025, <strong>x402</strong> handles instant sub-cent USDC payments via HTTP 402 across hundreds of millions of machine transactions.</p>
+        <h3 class="c-h2">5.1 Why x402 fits tiny bot purchases</h3>
+        <p class="c-p">Card base fees make $0.02 API or data buys unviable. Launched by Coinbase in May 2025, <strong>x402</strong> executes sub-cent USDC payments natively over HTTP 402.</p>
       `,
       marginNotes: [
-        '<strong>Open standards govern MCP &amp; x402.</strong> MCP, Agent Skills, and x402 moved into Linux Foundation stewardship in 2026.',
-        '<strong>Passkey confirmation.</strong> Mastercard Agent Pay and Visa Payment Passkeys let the buyer confirm big carts with one phone biometric tap.',
-        '<strong>B2B commercial cards.</strong> BILL and Billtrust match approved supplier invoices with virtual cards before money leaves.',
+        '<strong>Open governance.</strong> MCP, Agent Skills, and x402 moved into Linux Foundation stewardship in 2026.',
+        '<strong>Biometric step-up.</strong> Mastercard Agent Pay and Visa Payment Passkeys send large cart approvals to the buyer’s phone.',
+        '<strong>B2B invoices.</strong> BILL and Billtrust match approved supplier bills to virtual cards before settlement.',
         renderRuleBox({
-          kicker: 'SECURITY RULE',
-          text: 'Never store raw card numbers inside agent prompts or local server configs.',
+          kicker: 'RULE',
+          text: 'Never place raw card numbers or static API keys inside agent prompts.',
         }),
       ],
-      exerciseHtml: 'Check whether your payment gateway (Stripe, PayPal, Adyen, or Cashfree) supports tokenized agent wallets today.',
       handle,
     }),
 
@@ -297,36 +291,36 @@ export async function generateReport() {
       pageNum: 7,
       totalSlides,
       chapterNum: '6',
-      titleHtml: 'Protecting stores from <span class="hl-pink">prompt traps</span> and disputes',
+      titleHtml: 'Prompt traps, <span class="hl-pink">bot access</span>, and refund proof',
       leftHtml: `
-        <p class="c-p">Letting bots shop opens new safety headaches. Blocking every non-human request at the firewall turns away paying shoppers, while reading unverified store text blindly exposes buyers to hidden commands.</p>
+        <p class="c-p">Blanket firewall blocks reject real paying agents, while unguarded assistants reading untrusted product reviews risk falling for hidden prompt commands.</p>
         ${renderBooktabsTable({
-          captionAbove: 'Table 6.1 Key security risks and plain defenses',
-          headers: ['Risk', 'What happens', 'Fix'],
+          captionAbove: 'Table 6.1 Concrete attack vectors and fixes',
+          headers: ['Risk', 'Failure mode', 'Defense'],
           highlightRowIndex: 0,
           rows: [
-            ['Hidden text traps', 'Reviews hold secret instructions', 'Treat store copy as plain data, not commands'],
-            ['Price drift at pay', 'Cart price rises after approval', 'Lock price quote before asking to charge'],
-            ['Firewall blocks', 'WAF serves 403 to real buyers', 'Verify signed bot headers (Visa TAP / RFC 9421)'],
-            ['Runaway bot loop', 'Bot retries failed cart 50 times', 'Require retry keys + 5-second spend cutoff'],
+            ['Hidden text traps', 'Review injects spend instruction', 'Treat catalog text strictly as data'],
+            ['Price drift at pay', 'Total increases past user cap', 'Sign locked price quote upfront'],
+            ['WAF false blocks', 'Firewall sends 403 to real bots', 'Verify signed Visa TAP / RFC 9421 headers'],
+            ['Runaway retries', 'Bot submits duplicate orders', 'Require retry key + 5s spend cutoff'],
           ],
         })}
-        <p class="c-p"><strong>Catalog clarity matters first.</strong> Always list unit sizes, real shipping cost by region, tax estimates, and clear return terms in visible HTML and JSON-LD so bots calculate accurate totals upfront.</p>
+        <p class="c-p"><strong>List full total upfront.</strong> Publish pack units, regional shipping rates, taxes, and return rules in plain HTML and JSON-LD so assistants compute exact cost before payment.</p>
       `,
       rightHtml: `
-        <p class="c-p"><strong>Are bot purchases legally valid?</strong> Under US electronic contract rules (UETA and UCC), deals made by software count as binding when the buyer sets clear spending boundaries beforehand.</p>
+        <p class="c-p"><strong>Contract validity.</strong> Under US electronic contract rules (UETA and UCC), purchases executed by software agents are legally binding when the buyer authorized the spending bounds.</p>
         ${renderOutlineBox({
-          kicker: '4-STEP LAUNCH PLAN FOR MERCHANTS',
+          kicker: '4-STEP MERCHANT SETUP',
           items: [
-            'Audit feeds: Expose live stock, shipping fees, and return windows in plain HTML and JSON.',
-            'Filter smart bots: Stop blanket-blocking OAI-SearchBot, Claude-SearchBot, and signed agents.',
-            'Turn on store tools: Connect Shopify Storefronts, PayPal Agent Ready, or an MCP checkout gateway.',
-            'Keep order proof: Save buyer limit hashes, retry keys, and itemized tax records for disputes.',
+            'Feeds: Expose live stock, shipping cost, and return days in raw HTML and JSON.',
+            'Access: Separate unverified scrapers from OAI-SearchBot and signed buyers.',
+            'Checkout: Enable Shopify Storefronts, PayPal Agent Ready, or an MCP gateway.',
+            'Records: Log buyer approval caps, retry keys, and itemized tax receipts.',
           ],
         })}
         ${renderRuleBox({
-          kicker: 'REFUND & DISPUTE RULE',
-          text: 'Store the buyer approval limit, final price quote, and shipping tracking together so chargeback reviews resolve in minutes.',
+          kicker: 'DISPUTE PROOF RULE',
+          text: 'Bind each order ID to the buyer’s signed cap, locked price quote, and delivery tracking to resolve chargebacks cleanly.',
         })}
       `,
       handle,
@@ -340,41 +334,40 @@ export async function generateReport() {
       titleHtml: 'Mistakes, Checklist and Sources',
       leftHtml: `
         ${renderBooktabsTable({
-          captionAbove: 'Table 7.1 Six common mistakes and what works instead',
+          captionAbove: 'Table 7.1 Six rollout mistakes and direct fixes',
           headers: ['Mistake', 'Fix'],
           highlightRowIndex: 0,
           rows: [
-            ['Blocking all bots at firewall', 'Allow signed search & buyer agents'],
-            ['Forcing bots through JS popups', 'Serve raw HTML prices & clean cart APIs'],
-            ['Unbounded auto-buy with no cap', 'Set $25-$100 limit + instant undo option'],
-            ['Saving permanent card details', 'Use Visa TAP, Agent Pay, or x402 tokens'],
-            ['Hiding shipping fees until end', 'Expose taxes & shipping fees upfront'],
-            ['Ignoring duplicate order retries', 'Use idempotency retry keys on checkout'],
+            ['Blocking all bots at WAF', 'Allow signed search & buyer agents'],
+            ['JS-only prices & dropdowns', 'Serve raw HTML prices & SKU APIs'],
+            ['Auto-buy with no spend limit', 'Cap at $25-$100 + 1-tap cancel'],
+            ['Static cards on file', 'Use Visa TAP, Agent Pay, or x402'],
+            ['Late surprise shipping fees', 'Include shipping & tax before pay'],
+            ['No checkout retry lock', 'Require Idempotency-Key header'],
           ],
         })}
-        <h3 class="c-h2" style="margin-top: 10px;">Final Readiness Checklist</h3>
+        <h3 class="c-h2" style="margin-top: 10px;">Audit Checklist</h3>
         ${renderChecklist([
-          'Every product price, stock status, and return rule appears in plain HTML.',
-          'robots.txt and firewalls separate scrapers from signed buyer agents.',
-          'Checkout endpoints support retry keys and locked price quotes.',
-          'Payment rails run through Visa TAP, Mastercard Agent Pay, PayPal, or Stripe.',
-          'Buyers see clear limits before charging and instant receipts after.',
+          'Price, stock, and return policy exist in initial HTML.',
+          'robots.txt and WAF admit signed agents without 403 loops.',
+          'Checkout enforces retry keys and 60-120s price locks.',
+          'Payments use Visa TAP, Agent Pay, PayPal, Stripe, or x402.',
         ])}
       `,
       rightHtml: `
-        ${renderRuleBox({
-          kicker: 'THE RULES, IN ONE PLACE',
-          text: 'Keep product prices, stock, and shipping visible in plain code. Use spend-capped network tokens instead of raw cards. Let buyers confirm or undo big orders. Give bots clean APIs instead of modal popups.',
-        })}
-        <h3 class="c-h2" style="margin-top: 12px;">Verified Sources</h3>
+        <h3 class="c-h2" style="margin-top: 0;">Verified Primary Sources</h3>
         <div class="c-sources-list">
           <p>1. <a href="https://www.okta.com">Okta 2026 Customer Identity Trends</a> (5,200+ buyers): 6% full autonomy; 8% reorder; 7% &lt;$25; 4% &gt;$100.</p>
-          <p>2. <a href="https://www.mckinsey.com">McKinsey</a> &amp; <a href="https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Accenture-Agentic-Commerce-FY26-Unmissable-Report.pdf">Accenture FY26</a>: $3T-$5T by 2030 ($1T US); 90% AI brand switching; 25% agent content audience.</p>
-          <p>3. <a href="https://sensortower.com">Sensor Tower</a>: Amazon Rufus drove 38%-40% visits -&gt; ~66% buys (2.7x-3.5x conversion).</p>
-          <p>4. <a href="https://agenticcommerce.report">The Agentic Commerce Report (Issues 39, 42, 44)</a>: OpenAI Mar 2026 pivot, Google Universal Cart, Walmart Gateway ($50/$100/$200), Amazon Alexa (400M+ accts), firmly (+18% conv, +23% AOV), Cashfree WebMCP (-40% tokens).</p>
-          <p>5. <a href="https://corporate.visa.com/content/dam/VCOM/corporate/services/documents/vca-rise-of-agentic-commerce.pdf">Visa VCA</a>, Mastercard, PayPal, Stripe &amp; Coinbase: TAP + BILL pilot, Agent Pay, PayPal Agent Ready, Stripe Stablecoins (65 countries), x402.</p>
+          <p>2. <a href="https://www.mckinsey.com">McKinsey</a> &amp; <a href="https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy26/q3/Accenture-Agentic-Commerce-FY26-Unmissable-Report.pdf">Accenture FY26</a>: $3T-$5T by 2030 ($1T US); 90% AI brand switching; 25% exec forecast.</p>
+          <p>3. <a href="https://sensortower.com">Sensor Tower</a>: Amazon Rufus ~40% visits -&gt; ~66% buys (2.7x-3.5x conversion).</p>
+          <p>4. <a href="https://agenticcommerce.report">The Agentic Commerce Report (Issues 39, 42, 44)</a>: OpenAI Mar 2026 pivot, Google Universal Cart, Walmart Gateway, Amazon Alexa (400M+ accts), firmly (+18% conv, +23% AOV), Cashfree WebMCP (-40% tokens).</p>
+          <p>5. <a href="https://corporate.visa.com/content/dam/VCOM/corporate/services/documents/vca-rise-of-agentic-commerce.pdf">Visa VCA</a>, Mastercard, PayPal, Stripe &amp; Coinbase: TAP + BILL pilot, Agent Pay, Agent Ready, Stablecoins (65 countries), x402.</p>
           <p>6. WebArena (<a href="https://arxiv.org">ICLR 2024</a>) &amp; VisualWebArena (ACL 2024): 14.41% GPT-4 / 16.4% GPT-4V vs 78.24% / ~89% human.</p>
         </div>
+        ${renderRuleBox({
+          kicker: 'NOTE ON DATA',
+          text: 'Every stat above is tied directly to its 2024-2026 benchmark, operator log, or published survey.',
+        })}
         <div style="border-top: 2.5px solid #111111; width: 44px; margin: 14px auto 8px auto;"></div>
         <div style="text-align: center; font-family: var(--font-serif); font-size: 14px; color: var(--c-ink);">
           Clean feeds, capped tokens. <em>Keep checkout simple.</em>

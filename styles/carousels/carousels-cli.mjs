@@ -125,7 +125,6 @@ export async function generateReport() {
       marginNotes: [
         '<strong>Constraint.</strong> Short margin notes define terms or point to real exceptions.',
       ],
-      exerciseHtml: 'Audit one workflow end to end and write down where manual steps stall.',
       handle,
     }),
 
